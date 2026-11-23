@@ -193,22 +193,72 @@
       {
         "slug": "bournville",
         "name": "Bournville",
+        "customTemplate": "area-bournville.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Bournville",
+        "metaTitle": "House Removals Bournville, B30 | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Bournville, B30. Fixed quotes, careful handling of period homes, packing and storage. Call The Royals Removals on 07345 624506.",
         "primaryKeyword": "house removals bournville",
         "secondaryKeywords": [
           "house removals in bournville",
-          "house removal company bournville",
-          "house removal bournville",
-          "man with a van bournville"
+          "removals bournville",
+          "removal company bournville",
+          "house movers bournville",
+          "man and van bournville",
+          "removals bournville birmingham",
+          "house removals b30"
         ],
+        "dateModified": "2026-11-23",
+        "primaryImage": "/images/house-removals-boldmere-van-loading.jpg",
+        "areaServed": {
+          "@type": "Place",
+          "name": "Bournville, Birmingham",
+          "address": {
+            "@type": "PostalAddress",
+            "postalCode": "B30",
+            "addressLocality": "Birmingham",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "Birmingham"
+          }
+        },
         "nearbyAreas": [
           "selly-oak",
           "stirchley",
           "cotteridge",
           "kings-norton"
         ],
-        "propertyTypes": "a variety of terraced homes and traditional semis",
-        "accessNotes": "mostly unrestricted residential parking with easy van access",
-        "mainRoads": "local routes connecting to Birmingham"
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Bournville?",
+            "a": "<strong>House removals in Bournville cost from £400 – £700 for a 1-bed home up to £1,400 – £2,500+ when you have 5 or more bedrooms.</strong> Both are guide prices for local moves, and the quote is fixed once you agree it."
+          },
+          {
+            "q": "Can you move older or period homes in Bournville?",
+            "a": "<strong>Yes.</strong> Doors, banisters and floors are protected with blankets and wrap, and furniture is taken apart if a hall or staircase is too narrow. Fragile-only packing protects ornaments and glass."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes.</strong> Choose fragile-only packing (£80 – £200), partial packing (£100 – £300) or full packing (£200 – £800+). Storage is £80 – £150 a month for small, rising to £200 – £400 for large. <a href=\"/prices/\">See our packing and storage prices</a>."
+          },
+          {
+            "q": "Do you handle small moves and single items?",
+            "a": "<strong>Yes.</strong> An hourly man and van covers small moves, from £40 – £60 an hour with a 2-hour minimum. Single pieces, such as a wardrobe, are booked as a furniture removal."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes.</strong> Your move carries up to £50,000 of Goods in Transit (GIT) cover and up to £5 million of public liability cover. <a href=\"/insurance/\">Read about our insurance</a>."
+          },
+          {
+            "q": "Can you do short-notice removals in Bournville?",
+            "a": "<strong>Yes, as long as a crew is free on the day.</strong> Book 2–4 weeks ahead if you need a set date."
+          }
+        ],
+        "propertyTypes": "older homes in the conservation area, semis and flats",
+        "accessNotes": "quiet residential streets and visitor traffic near the Village Green",
+        "mainRoads": "Bristol Road (A38)"
       },
       {
         "slug": "brandwood",
@@ -519,7 +569,8 @@
           "billesley",
           "brandwood",
           "hall-green",
-          "kings-norton"
+          "kings-norton",
+          "bournville"
         ],
         "propertyTypes": "Edwardian and inter-war semi-detached homes with mature gardens",
         "accessNotes": "Vicarage Road and side streets are mostly unrestricted; high street has loading bays",
@@ -704,7 +755,8 @@
           "longbridge",
           "rubery",
           "cotteridge",
-          "harborne"
+          "harborne",
+          "bournville"
         ],
         "propertyTypes": "post-war semi-detached and inter-war terraced homes",
         "accessNotes": "Bristol Road South has restrictions; residential streets are mostly unrestricted",
@@ -1238,7 +1290,8 @@
           "bartley-green",
           "northfield",
           "rubery",
-          "harborne"
+          "harborne",
+          "bournville"
         ],
         "propertyTypes": "a mix of historic cottages and mid-century family homes",
         "accessNotes": "quiet cul-de-sacs perfect for large removal vehicles",
