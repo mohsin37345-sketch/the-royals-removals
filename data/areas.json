@@ -89,7 +89,8 @@
           "moseley",
           "sparkbrook",
           "highgate",
-          "birmingham-city-centre"
+          "birmingham-city-centre",
+          "kings-heath"
         ],
         "propertyTypes": "Victorian and Edwardian terraced houses",
         "accessNotes": "narrow terraced streets; permit parking zone on many roads — check before booking",
@@ -557,13 +558,37 @@
       {
         "slug": "kings-heath",
         "name": "Kings Heath",
+        "customTemplate": "area-kings-heath.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Kings Heath",
+        "metaTitle": "House Removals Kings Heath, B14 | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Kings Heath, B14. Fixed quotes, man and van for flats, packing and storage, 7 days a week. Call 07345 624506 for a free quote.",
         "primaryKeyword": "house removals kings heath",
         "secondaryKeywords": [
           "house removals in kings heath",
-          "house removal company kings heath",
-          "house removal kings heath",
-          "man with a van kings heath"
+          "removals kings heath",
+          "removal company kings heath",
+          "house movers kings heath",
+          "man and van kings heath",
+          "removals kings heath birmingham",
+          "house removals b14"
         ],
+        "dateModified": "2026-11-24",
+        "primaryImage": "/images/house-removals-barnt-green-van-loading.jpg",
+        "areaServed": {
+          "@type": "Place",
+          "name": "Kings Heath, Birmingham",
+          "address": {
+            "@type": "PostalAddress",
+            "postalCode": "B14",
+            "addressLocality": "Birmingham",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "Birmingham"
+          }
+        },
         "nearbyAreas": [
           "moseley",
           "billesley",
@@ -572,9 +597,35 @@
           "kings-norton",
           "bournville"
         ],
-        "propertyTypes": "Edwardian and inter-war semi-detached homes with mature gardens",
-        "accessNotes": "Vicarage Road and side streets are mostly unrestricted; high street has loading bays",
-        "mainRoads": "Vicarage Road, Alcester Road South (A435)"
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Kings Heath?",
+            "a": "<strong>House removals in Kings Heath are priced at £400 – £700 for a 1-bed home and £1,400 – £2,500+ for a 5-bed or larger house, on local moves.</strong> Smaller jobs suit a man and van at £40 – £60 an hour, or £60 – £95 with 2 men, from a 2-hour minimum."
+          },
+          {
+            "q": "Can you handle parking and loading on busy Kings Heath roads?",
+            "a": "<strong>Yes.</strong> Give us the address and the access with your quote request. On a restricted road, check the <a href=\"https://www.birmingham.gov.uk/info/20109/parking/2012/parking_dispensations\" rel=\"noopener\">Birmingham City Council parking dispensation</a> rules first."
+          },
+          {
+            "q": "Do you move flats and upper-floor apartments?",
+            "a": "<strong>Yes.</strong> Each flat move is quoted on the floor, the stairs or lift, and the distance from the front door to the van. Heavy pieces are best moved with 2 men and a van."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes.</strong> Packing is offered as fragile only (£80 – £200), partial (£100 – £300) or full (£200 – £800+). Storage costs £80 – £150 a month (small) up to £200 – £400 a month (large). <a href=\"/prices/\">View packing and storage prices</a>."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes.</strong> GIT cover reaches £50,000 per move, and public liability insurance reaches £5 million. <a href=\"/insurance/\">See how our insurance works</a>."
+          },
+          {
+            "q": "How soon can you do a move in Kings Heath?",
+            "a": "<strong>2–4 weeks of notice secures a set date.</strong> Short-notice removals are possible if a crew is available, and quotes come back within 15 minutes."
+          }
+        ],
+        "propertyTypes": "terraced houses, flats above shops and semi-detached family homes",
+        "accessNotes": "buses and through traffic on the High Street and Alcester Road",
+        "mainRoads": "Alcester Road (A435)"
       },
       {
         "slug": "kings-norton",
@@ -1210,7 +1261,8 @@
           "moseley",
           "sparkhill",
           "yardley-wood",
-          "shirley"
+          "shirley",
+          "kings-heath"
         ],
         "propertyTypes": "predominantly 1970s and 1980s residential estates",
         "accessNotes": "narrow residential streets with high on-street parking",
