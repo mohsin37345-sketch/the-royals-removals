@@ -63,7 +63,7 @@ function render(template, vars) {
 /** Build a full page by wrapping content in the layout */
 function buildPage(content, pageVars) {
   const layout = readTemplate('layout.html');
-  const headerHtml = render(readPartial('header.html'), pageVars);
+  const headerHtml = render(readPartial('header.html'), { ...pageVars, headerNavItems: getHeaderNavItems(), mobileNavItems: getMobileNavItems() });
   const footerHtml = render(readPartial('footer.html'), pageVars);
   const headHtml = render(readPartial('head.html'), pageVars);
   const schemaHtml = render(readPartial('schema.html'), pageVars);
@@ -110,6 +110,48 @@ function getCommonVars() {
     registrationNumber: config.business.registrationNumber,
     legalName: config.business.legalName,
   };
+}
+
+// Header (Next.js design): same links as getNavItems, new markup
+const RH_ICONS = {
+  '/prices/': '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/>',
+  '/reviews/': '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+  '/insurance/': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  '/blog/': '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+};
+const RH_SUB = [
+  { href: '/prices/', label: 'Prices' },
+  { href: '/reviews/', label: 'Reviews' },
+  { href: '/insurance/', label: 'Insurance' },
+  { href: '/blog/', label: 'Blog' },
+];
+const rhIcon = (href, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RH_ICONS[href]}</svg>`;
+const RH_CHEVRON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const RH_ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>';
+
+function getHeaderNavItems() {
+  const phoneTel = config.business.phone.replace(/\s/g, '');
+  return config.nav.map(n => {
+    if (n.href === '/about/') {
+      const tiles = RH_SUB.map(s => `<li><a href="${s.href}" class="rh__tile"><span class="rh__tile-ic">${rhIcon(s.href, 20)}</span><span class="rh__tile-t">${s.label}</span><span class="rh__tile-arr">${RH_ARROW}</span></a></li>`).join('');
+      return `<li class="rh__item rh__item--sub">
+                <div class="rh__row"><a href="${n.href}" class="rh__link">${n.label}</a><button type="button" class="rh__sub-btn" aria-label="${n.label} submenu" aria-expanded="false" aria-haspopup="true">${RH_CHEVRON}</button></div>
+                <div class="rh__panel"><div class="rh__panel-in"><ul class="rh__grid">${tiles}</ul><div class="rh__strip"><span><span class="rx-dot" aria-hidden="true"></span>${config.business.hours}</span><a href="tel:${phoneTel}">${config.business.phoneDisplay}</a></div></div></div>
+              </li>`;
+    }
+    return `<li class="rh__item"><div class="rh__row"><a href="${n.href}" class="rh__link">${n.label}</a></div></li>`;
+  }).join('\n              ');
+}
+
+function getMobileNavItems() {
+  return config.nav.map((n, i) => {
+    const num = `<span class="rh-menu__num">${String(i + 1).padStart(2, '0')}</span>`;
+    if (n.href === '/about/') {
+      const subs = RH_SUB.map(s => `<li><a href="${s.href}" class="rh-menu__sublink"><span class="rh-menu__subic">${rhIcon(s.href, 20)}</span>${s.label}</a></li>`).join('');
+      return `<li class="rh-menu__item" style="--i:${i}"><div class="rh-menu__row"><a href="${n.href}" class="rh-menu__link">${num}${n.label}</a><button type="button" class="rh-menu__subbtn" aria-label="${n.label} submenu" aria-expanded="false" aria-controls="rhMenuSub">${RH_CHEVRON.replace(/width="14" height="14"/, 'width="20" height="20"')}</button></div><ul class="rh-menu__sub" id="rhMenuSub">${subs}</ul></li>`;
+    }
+    return `<li class="rh-menu__item" style="--i:${i}"><div class="rh-menu__row"><a href="${n.href}" class="rh-menu__link">${num}${n.label}</a></div></li>`;
+  }).join('\n          ');
 }
 
 // Generate nav HTML from config
@@ -181,10 +223,113 @@ function copyStatic() {
   }
 }
 
+// ── Homepage preview (Next.js design) helpers ─────────────
+function homeRouteSvg(tone) {
+  const ink = tone === 'ink';
+  const stroke = ink ? '#0E1626' : '#F6F1E8';
+  const houseFill = ink ? '#FBF8F3' : '#152036';
+  const vanBody = ink ? '#0E1626' : '#F6F1E8';
+  const vanCab = ink ? '#1E2B45' : '#D8C29B';
+  const d = 'M128 112 C 330 112, 360 50, 600 60 S 860 114, 1058 94';
+  const house = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${stroke}" stroke-width="1.3" fill="none" stroke-linejoin="round"><ellipse cx="0" cy="2" rx="40" ry="4" fill="${stroke}" fill-opacity=".07" stroke="none"/><path d="M16 -40 V-52 H24 V-32" fill="${houseFill}"/><path d="M-28 0 V-32 L0 -56 L28 -32 V0 Z" fill="${houseFill}"/><path d="M-36 -26 L0 -60 L36 -26" stroke="#B08D57" stroke-width="1.6" stroke-linecap="round"/><path d="M-7 0 V-17 a7 7 0 0 1 14 0 V0" fill="#B08D57" fill-opacity=".18"/><rect x="-20" y="-30" width="9" height="9" rx="1"/><rect x="11" y="-30" width="9" height="9" rx="1"/>${inner}</g>`;
+  const trees = [0.17, 0.36, 0.55, 0.74, 0.88].map((t, i) => `<g data-tree="${t}" opacity=".55"><path d="M0 0 V-8" stroke="${stroke}" stroke-width="1.2"/>${i % 2 ? '<path d="M0 -26 L7 -8 H-7 Z" fill="#B08D57" fill-opacity=".25" stroke="#B08D57" stroke-width="1" stroke-linejoin="round"/>' : '<circle cx="0" cy="-14" r="7" fill="#B08D57" fill-opacity=".25" stroke="#B08D57" stroke-width="1"/>'}</g>`).join('');
+  const wheel = cx => `<g transform="translate(${cx} -3)"><circle r="4.6" fill="#0E1626" stroke="${ink ? '#FBF8F3' : '#F6F1E8'}" stroke-width="1.3"/><g class="nh-route__wheel"><path d="M-2.4 0 H2.4 M0 -2.4 V2.4" stroke="#B08D57" stroke-width="1"/></g></g>`;
+  return `<svg class="nh-route" viewBox="0 -28 1200 178" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet">${trees}
+        <path d="${d}" stroke="${stroke}" stroke-opacity=".05" stroke-width="22" stroke-linecap="round"/>
+        <path d="${d}" stroke="${stroke}" stroke-opacity=".1" stroke-width="12" stroke-linecap="round"/>
+        <path class="nh-route__path nh-route__dash" d="${d}" stroke="${ink ? '#FBF8F3' : '#F6F1E8'}" stroke-opacity=".9" stroke-width="1.2"/>
+        <path class="nh-route__trail" d="${d}" stroke="#B08D57" stroke-width="2.4" stroke-linecap="round" opacity=".85" style="stroke-dashoffset:2000"/>
+        ${house(74, 118, 1, '<g fill="#D8C29B" stroke="#8C6D3D" stroke-width="1"><rect x="30" y="-12" width="12" height="12" rx="1"/><rect x="44" y="-9" width="9" height="9" rx="1"/><rect x="33" y="-22" width="9" height="10" rx="1"/></g>')}
+        ${house(1126, 98, 1.08, '<g class="nh-route__glow" style="opacity:0;transition:opacity .4s" stroke="none"><rect x="-19.5" y="-29.5" width="8" height="8" fill="#D8C29B"/><rect x="11.5" y="-29.5" width="8" height="8" fill="#D8C29B"/><circle cx="0" cy="-82" r="13" fill="#B08D57" fill-opacity=".18"/></g><g stroke="none"><path d="M0 -70 c-6 -7 -9 -11 -9 -15.5 a9 9 0 0 1 18 0 c0 4.5 -3 8.5 -9 15.5z" fill="#B08D57"/><path d="M-4 -86.5 l1.6 3 2.4 -3.6 2.4 3.6 1.6 -3 v4.8 h-8z" fill="#FBF8F3"/></g>')}
+        <g class="nh-route__van" style="opacity:0"><ellipse cx="0" cy="1" rx="26" ry="3" fill="#0E1626" fill-opacity=".18"/><rect x="-27" y="-27" width="36" height="23" rx="3" fill="${vanBody}"/><path d="M9 -20 h10 a3 3 0 0 1 2.5 1.3 l5 7.3 V-4 H9 Z" fill="${vanCab}"/><path d="M12 -17.5 h6.5 l4.3 6.2 H12 z" fill="${ink ? '#D8C29B' : '#0E1626'}"/><rect x="-27" y="-8" width="54" height="2" fill="#B08D57"/><path d="M-13.5 -20.5 l2.2 4 3.3 -4.8 3.3 4.8 2.2 -4 v6.5 h-11z" fill="#B08D57"/><rect x="24" y="-9" width="3" height="2.5" rx=".8" fill="#F6F1E8"/>${wheel(-15)}${wheel(15)}</g>
+      </svg>`;
+}
+
+function homeBoxesSvg() {
+  const GROUND = 300, DX = 16, DY = 10;
+  const ROW1 = GROUND - 80, ROW2 = ROW1 - DY / 2 - 70, ROW3 = ROW2 - DY / 2 - 64;
+  const boxes = [
+    { x: 20, y: ROW1, w: 118, h: 80, mark: 'label', handle: true },
+    { x: 160, y: ROW1, w: 118, h: 80, mark: 'fragile', handle: true },
+    { x: 300, y: ROW1, w: 118, h: 80, mark: 'up', handle: true },
+    { x: 98, y: ROW2, w: 116, h: 70, mark: 'label', handle: true },
+    { x: 238, y: ROW2, w: 116, h: 70, mark: 'up' },
+    { x: 180, y: ROW3, w: 108, h: 64, royal: true },
+  ];
+  const C = { front: '#D9C3A0', top: '#E8D7B8', side: '#C3A77C', line: '#0E1626', tape: '#EFE3CC', tapeTop: '#F6EEDD' };
+  const R = { front: '#0E1626', top: '#1E2B45', side: '#070C16', ribbon: '#B08D57', ribbonTop: '#C9A56B' };
+  const delay = i => (0.35 + i * 0.24).toFixed(2);
+  const shape = b => {
+    const { x, y, w, h } = b; const c = b.royal ? R : C; const mid = x + w / 2;
+    const st = `stroke="${C.line}" stroke-opacity="${b.royal ? 0.9 : 0.45}" stroke-width="1.1" stroke-linejoin="round"`;
+    let s = `<path d="M${x + w} ${y} L${x + w + DX} ${y - DY} V${y + h - DY} L${x + w} ${y + h} Z" fill="${c.side}" ${st}/>`;
+    s += `<path d="M${x} ${y} L${x + DX} ${y - DY} H${x + w + DX} L${x + w} ${y} Z" fill="${c.top}" ${st}/>`;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="${c.front}" ${st}/>`;
+    s += `<path d="M${x + DX / 2} ${y - DY / 2} H${x + w + DX / 2}" stroke="${C.line}" stroke-opacity=".25" stroke-width=".9"/>`;
+    s += `<path d="M${mid - 8} ${y} L${mid - 8 + DX} ${y - DY} H${mid + 8 + DX} L${mid + 8} ${y} Z" fill="${b.royal ? R.ribbonTop : C.tapeTop}" opacity=".95"/>`;
+    s += `<rect x="${mid - 8}" y="${y}" width="16" height="${b.royal ? h : 16}" fill="${b.royal ? R.ribbon : C.tape}" opacity=".95"/>`;
+    if (b.royal) s += `<rect x="${x}" y="${y + h / 2 - 5}" width="${w}" height="10" fill="${R.ribbon}" opacity=".95"/>`;
+    if (b.handle) s += `<rect x="${mid - 15}" y="${y + 26}" width="30" height="7" rx="3.5" fill="${C.line}" fill-opacity=".55"/>`;
+    if (b.mark === 'label') s += `<rect x="${x + 12}" y="${y + h - 30}" width="34" height="20" rx="1.5" fill="#FBF8F3" stroke="${C.line}" stroke-opacity=".3" stroke-width=".8"/><path d="M${x + 16} ${y + h - 24} h22 M${x + 16} ${y + h - 19} h16 M${x + 16} ${y + h - 14} h19" stroke="${C.line}" stroke-opacity=".35" stroke-width=".9"/>`;
+    if (b.mark === 'fragile') s += `<g stroke="#8C6D3D" stroke-width="1.3" fill="none" stroke-linecap="round" transform="translate(${x + 24} ${y + h - 34})"><path d="M-6 0 h12 l-1.5 8 a4.5 4.5 0 0 1 -9 0 z"/><path d="M0 12.5 V20 M-4.5 20 h9"/><path d="M1.5 1 l-2.5 3.5 2 1.5 -2 3" stroke-width="1"/></g>`;
+    if (b.mark === 'up') s += `<g stroke="#8C6D3D" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(${x + w - 28} ${y + h - 14})"><path d="M-5 0 V-15 M-9 -11 l4 -4 4 4"/><path d="M5 0 V-15 M1 -11 l4 -4 4 4"/><path d="M-10 3 h20"/></g>`;
+    if (b.royal) s += `<g transform="translate(${mid} ${y + h / 2})"><circle r="17" fill="${R.front}" stroke="${R.ribbonTop}" stroke-width="1.2"/><path d="M-9 5 L-11 -6 L-4.5 -1 L0 -9 L4.5 -1 L11 -6 L9 5 Z" fill="#D8C29B" stroke="#D8C29B" stroke-width="1" stroke-linejoin="round"/><circle cx="0" cy="-9" r="1.4" fill="#D8C29B"/><circle cx="-11" cy="-6" r="1.2" fill="#D8C29B"/><circle cx="11" cy="-6" r="1.2" fill="#D8C29B"/></g>`;
+    return s;
+  };
+  const royal = boxes[5]; const landed = 0.35 + 5 * 0.24 + 0.52;
+  let out = `<svg class="nh-boxes nh-rv" viewBox="0 -14 450 334" aria-hidden="true"><defs><clipPath id="nhRoyalFront"><rect x="${royal.x}" y="${royal.y}" width="${royal.w}" height="${royal.h}" rx="1.5"/></clipPath><linearGradient id="nhShine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+  out += `<ellipse cx="228" cy="${GROUND + 6}" rx="222" ry="10" fill="#0E1626" fill-opacity=".05"/><line x1="4" y1="${GROUND}" x2="446" y2="${GROUND}" stroke="#0E1626" stroke-opacity=".25"/>`;
+  boxes.forEach((b, i) => {
+    out += `<ellipse class="nh-box-shadow" style="--d:${delay(i)}s" cx="${b.x + b.w / 2 + DX / 2}" cy="${b.y + b.h}" rx="${b.w / 2 + 4}" ry="4" fill="#0E1626" fill-opacity=".16"/>`;
+    out += `<g class="nh-box" style="--d:${delay(i)}s">${shape(b)}</g>`;
+  });
+  out += `<g clip-path="url(#nhRoyalFront)"><g transform="skewX(-18)"><rect class="nh-shine-rect" x="${royal.x + 20}" y="${royal.y - 10}" width="46" height="${royal.h + 20}" fill="url(#nhShine)"/></g></g>`;
+  [[royal.x + royal.w + 26, royal.y - 18, 1], [royal.x - 14, royal.y - 4, 0.7], [royal.x + royal.w / 2 + 8, royal.y - 30, 0.55]].forEach(([cx, cy, s], k) => {
+    out += `<path class="nh-spark" style="--d:${(landed + 0.3 + k * 0.35).toFixed(2)}s" d="M${cx} ${cy - 8 * s} L${cx + 2 * s} ${cy - 2 * s} L${cx + 8 * s} ${cy} L${cx + 2 * s} ${cy + 2 * s} L${cx} ${cy + 8 * s} L${cx - 2 * s} ${cy + 2 * s} L${cx - 8 * s} ${cy} L${cx - 2 * s} ${cy - 2 * s} Z" fill="#B08D57"/>`;
+  });
+  return out + '</svg>';
+}
+
+function homeAreasHtml() {
+  const SPOTS = { dudley: [-13, -2], sandwell: [-7, -4], walsall: [-6, -14], wolverhampton: [-20, -12], solihull: [12, 6], coventry: [30, 4], lichfield: [5, -26], redditch: [-2, 23], bromsgrove: [-9, 18], wythall: [1, 13], walmley: [9, -9], 'four-oaks': [5, -15], hollywood: [-3, 11], boldmere: [4, -9], 'barnt-green': [-5, 17], 'droitwich-spa': [-15, 27], alcester: [5, 30], tamworth: [19, -20], cannock: [-12, -25], 'royal-leamington-spa': [33, 21], nuneaton: [30, -13] };
+  const CX = 200, CY = 165, K = 5.2;
+  const [hub, ...rest] = regions;
+  const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>';
+  let routes = '', dots = '';
+  rest.forEach((r, i) => {
+    const [sx, sy] = SPOTS[r.slug] || [0, 0]; const x = CX + sx * K, y = CY + sy * K;
+    const mx = (CX + x) / 2 + (y - CY) * 0.12, my = (CY + y) / 2 - (x - CX) * 0.12;
+    const len = Math.ceil(Math.hypot(x - CX, y - CY) * 1.1 + 4);
+    routes += `<path class="nh-map__route" data-area="${r.slug}" style="--len:${len};--d:${(0.3 + i * 0.05).toFixed(2)}s" d="M${CX} ${CY} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>`;
+    dots += `<circle class="nh-map__halo" data-area="${r.slug}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10"/><circle class="nh-map__dot" data-area="${r.slug}" style="--d:${(0.8 + i * 0.05).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`;
+  });
+  const svg = `<svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><radialGradient id="nhMapGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#B08D57" stop-opacity=".28"/><stop offset="1" stop-color="#B08D57" stop-opacity="0"/></radialGradient><pattern id="nhMapGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#F6F1E8" stroke-opacity=".05"/></pattern></defs><rect width="400" height="330" fill="url(#nhMapGrid)"/><circle cx="${CX}" cy="${CY}" r="150" fill="url(#nhMapGlow)"/>${[40, 85, 130].map(r => `<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="#D8C29B" stroke-opacity=".14" stroke-dasharray="2 6"/>`).join('')}${routes}${dots}<circle class="nh-map__ping" cx="${CX}" cy="${CY}" r="9" fill="#B08D57"/><circle cx="${CX}" cy="${CY}" r="9" fill="#B08D57" stroke="#0E1626" stroke-width="2"/><path d="M${CX - 4.5} ${CY + 2.5} l-1-5.5 3 2 2.5-4 2.5 4 3-2 -1 5.5z" fill="#0E1626"/></svg>`;
+  const items = rest.map(r => `<li><a href="/areas/${r.slug}/" class="nh-area" data-area="${r.slug}"><span>${r.name}</span>${arrow}</a></li>`).join('\n          ');
+  return `<div class="nh-areas__grid">
+        <div class="nh-map nh-rv" style="--d:.15s">
+          <div class="nh-map__view">${svg}<span class="nh-map__label" data-hub="${hub.name}" data-to="" aria-hidden="true"></span></div>
+          <a href="/areas/${hub.slug}/" class="nh-map__hub"><span class="nh-map__hub-l"><span class="nh-map__pin" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span>${hub.name}</span><span class="nh-map__go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+        </div>
+        <ul class="nh-area-list">
+          ${items}
+          <li><a href="/areas/" class="nh-area nh-area--all">+ View All Areas</a></li>
+        </ul>
+      </div>`;
+}
+
+function homeFaqItemsHtml(faqs) {
+  return faqs.map((f, i) => `<div class="nh-faq__item nh-rv${i === 0 ? ' is-open' : ''}" style="--d:${(i * 0.05).toFixed(2)}s">
+          <button type="button" class="nh-faq__q" id="nh-faq-q-${i}" aria-expanded="${i === 0 ? 'true' : 'false'}" aria-controls="nh-faq-a-${i}"><span class="nh-faq__n nh-num" data-n="${String(i + 1).padStart(2, '0')}" aria-hidden="true"></span><span class="nh-faq__t">${f.question}</span><span class="nh-faq__tg" aria-hidden="true"></span></button>
+          <div class="nh-faq__a" id="nh-faq-a-${i}" role="region" aria-labelledby="nh-faq-q-${i}"><div><p>${f.answer}</p></div></div>
+        </div>`).join('\n        ');
+}
+
 // ── Build Homepage ────────────────────────────────────────
 function buildHomepage() {
   console.log('\n🏠 Building homepage...');
-  const tpl = readTemplate('homepage.html');
+  // Homepage template. To roll back to the previous design, change this to 'homepage.html'.
+  const HOME_TEMPLATE = 'homepage.html';
+  const tpl = readTemplate(HOME_TEMPLATE);
   // Build FAQ schema JSON-LD if homeFaqs exist
   const homeFaqs = config.homeFaqs || [];
   let homeFaqSchemaHtml = '';
@@ -262,6 +407,12 @@ function buildHomepage() {
     homeFaqSchema: homeFaqSchemaHtml,
     websiteSchema: websiteSchema,
     organizationSchema: organizationSchema,
+    // Parts of the redesigned homepage (homepage-next.html)
+    homeRouteInk: homeRouteSvg('ink'),
+    homeRouteIvory: homeRouteSvg('ivory'),
+    homeBoxes: homeBoxesSvg(),
+    homeAreas: homeAreasHtml(),
+    homeFaqItems: homeFaqItemsHtml(homeFaqs),
   };
   const content = render(tpl, vars);
   const html = buildPage(content, vars);
