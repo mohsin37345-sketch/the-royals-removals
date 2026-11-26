@@ -90,7 +90,8 @@
           "sparkbrook",
           "highgate",
           "birmingham-city-centre",
-          "kings-heath"
+          "kings-heath",
+          "edgbaston"
         ],
         "propertyTypes": "Victorian and Edwardian terraced houses",
         "accessNotes": "narrow terraced streets; permit parking zone on many roads — check before booking",
@@ -344,22 +345,74 @@
       {
         "slug": "edgbaston",
         "name": "Edgbaston",
+        "customTemplate": "area-edgbaston.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Edgbaston",
+        "metaTitle": "House Removals Edgbaston, B15 & B16 | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Edgbaston, B15 and B16. Apartments, large homes, pianos and student moves, with fixed quotes 7 days a week. Call 07345 624506.",
         "primaryKeyword": "house removals edgbaston",
         "secondaryKeywords": [
           "house removals in edgbaston",
-          "house removal company edgbaston",
-          "house removal edgbaston",
-          "man with a van edgbaston"
+          "removals edgbaston",
+          "removal company edgbaston",
+          "house movers edgbaston",
+          "man and van edgbaston",
+          "removals edgbaston birmingham",
+          "house removals b15",
+          "house removals b16"
         ],
+        "dateModified": "2026-11-26",
+        "primaryImage": "/images/house-removals-four-oaks-van-loading.jpg",
+        "areaServed": {
+          "@type": "Place",
+          "name": "Edgbaston, Birmingham",
+          "containedInPlace": {
+            "@type": "City",
+            "name": "Birmingham"
+          }
+        },
         "nearbyAreas": [
           "harborne",
           "selly-oak",
           "five-ways",
-          "birmingham-city-centre"
+          "birmingham-city-centre",
+          "ladywood",
+          "bournville",
+          "kings-heath"
         ],
-        "propertyTypes": "large Victorian and Edwardian detached and semi-detached homes, period mansion flats",
-        "accessNotes": "wide residential roads in outer Edgbaston; Hagley Road (A456) has loading restrictions during peak hours",
-        "mainRoads": "Hagley Road (A456), Pershore Road (A441)"
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Edgbaston?",
+            "a": "<strong>House removals in Edgbaston range from £400 – £700 for a 1-bed apartment to £1,400 – £2,500+ for a 5-bed house or larger, on a local move.</strong> Hourly man and van bookings cost £40 – £60 (1 man) or £60 – £95 (2 men), with a 2-hour minimum."
+          },
+          {
+            "q": "Can you move me out of an apartment block with lift or concierge rules?",
+            "a": "<strong>Yes.</strong> Send the building’s rules along with your quote request, and the move is planned around them. Our cover (£50,000 GIT, £5 million public liability) can be shared with the building."
+          },
+          {
+            "q": "Do you handle valuable furniture, antiques or pianos?",
+            "a": "<strong>Yes.</strong> Valuable and antique furniture is wrapped in blankets, and fragile-only packing protects glass and ornaments. Pianos are a special item under equipment removals. GIT cover is up to £50,000 per move, so tell us if your contents are worth more."
+          },
+          {
+            "q": "Do you offer packing and storage in Edgbaston?",
+            "a": "<strong>Yes.</strong> There are 3 packing levels: fragile only (£80 – £200), partial (£100 – £300) and full (£200 – £800+). Storage is priced monthly, from £80 – £150 for small to £200 – £400 for large. <a href=\"/prices/\">See packing and storage prices</a>."
+          },
+          {
+            "q": "Do you help students and hospital staff with short-notice moves?",
+            "a": "<strong>Yes, when a crew is free.</strong> We move 7 days a week, and booking 2–4 weeks ahead secures a set date."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes.</strong> GIT insurance protects each move up to £50,000, and public liability insurance runs to £5 million."
+          },
+          {
+            "q": "Do I need a parking permit for the removal van in Edgbaston?",
+            "a": "<strong>No, not when the van can park on your driveway.</strong> For a restricted or permit road, look at the <a href=\"https://www.birmingham.gov.uk/info/20109/parking/2012/parking_dispensations\" rel=\"noopener\">Birmingham City Council parking dispensation</a> first."
+          }
+        ],
+        "propertyTypes": "period villas, large family homes, apartment blocks and converted flats",
+        "accessNotes": "heavy traffic on Hagley Road and Bristol Road; lifts and building rules in apartment blocks",
+        "mainRoads": "Hagley Road (A456), Bristol Road (A38)"
       },
       {
         "slug": "erdington",
@@ -766,7 +819,8 @@
           "kings-heath",
           "balsall-heath",
           "sparkhill",
-          "hall-green"
+          "hall-green",
+          "edgbaston"
         ],
         "propertyTypes": "large Victorian semi-detached and terraced homes",
         "accessNotes": "Alcester Road has double yellows; side streets are mostly unrestricted residential",
