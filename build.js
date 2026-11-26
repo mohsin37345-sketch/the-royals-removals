@@ -63,7 +63,7 @@ function render(template, vars) {
 /** Build a full page by wrapping content in the layout */
 function buildPage(content, pageVars) {
   const layout = readTemplate('layout.html');
-  const headerHtml = render(readPartial('header.html'), pageVars);
+  const headerHtml = render(readPartial('header.html'), { ...pageVars, headerNavItems: getHeaderNavItems(), mobileNavItems: getMobileNavItems() });
   const footerHtml = render(readPartial('footer.html'), pageVars);
   const headHtml = render(readPartial('head.html'), pageVars);
   const schemaHtml = render(readPartial('schema.html'), pageVars);
@@ -110,6 +110,48 @@ function getCommonVars() {
     registrationNumber: config.business.registrationNumber,
     legalName: config.business.legalName,
   };
+}
+
+// Header (Next.js design): same links as getNavItems, new markup
+const RH_ICONS = {
+  '/prices/': '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/>',
+  '/reviews/': '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+  '/insurance/': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  '/blog/': '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+};
+const RH_SUB = [
+  { href: '/prices/', label: 'Prices' },
+  { href: '/reviews/', label: 'Reviews' },
+  { href: '/insurance/', label: 'Insurance' },
+  { href: '/blog/', label: 'Blog' },
+];
+const rhIcon = (href, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RH_ICONS[href]}</svg>`;
+const RH_CHEVRON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const RH_ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>';
+
+function getHeaderNavItems() {
+  const phoneTel = config.business.phone.replace(/\s/g, '');
+  return config.nav.map(n => {
+    if (n.href === '/about/') {
+      const tiles = RH_SUB.map(s => `<li><a href="${s.href}" class="rh__tile"><span class="rh__tile-ic">${rhIcon(s.href, 20)}</span><span class="rh__tile-t">${s.label}</span><span class="rh__tile-arr">${RH_ARROW}</span></a></li>`).join('');
+      return `<li class="rh__item rh__item--sub">
+                <div class="rh__row"><a href="${n.href}" class="rh__link">${n.label}</a><button type="button" class="rh__sub-btn" aria-label="${n.label} submenu" aria-expanded="false" aria-haspopup="true">${RH_CHEVRON}</button></div>
+                <div class="rh__panel"><div class="rh__panel-in"><ul class="rh__grid">${tiles}</ul><div class="rh__strip"><span><span class="rx-dot" aria-hidden="true"></span>${config.business.hours}</span><a href="tel:${phoneTel}">${config.business.phoneDisplay}</a></div></div></div>
+              </li>`;
+    }
+    return `<li class="rh__item"><div class="rh__row"><a href="${n.href}" class="rh__link">${n.label}</a></div></li>`;
+  }).join('\n              ');
+}
+
+function getMobileNavItems() {
+  return config.nav.map((n, i) => {
+    const num = `<span class="rh-menu__num">${String(i + 1).padStart(2, '0')}</span>`;
+    if (n.href === '/about/') {
+      const subs = RH_SUB.map(s => `<li><a href="${s.href}" class="rh-menu__sublink"><span class="rh-menu__subic">${rhIcon(s.href, 20)}</span>${s.label}</a></li>`).join('');
+      return `<li class="rh-menu__item" style="--i:${i}"><div class="rh-menu__row"><a href="${n.href}" class="rh-menu__link">${num}${n.label}</a><button type="button" class="rh-menu__subbtn" aria-label="${n.label} submenu" aria-expanded="false" aria-controls="rhMenuSub">${RH_CHEVRON.replace(/width="14" height="14"/, 'width="20" height="20"')}</button></div><ul class="rh-menu__sub" id="rhMenuSub">${subs}</ul></li>`;
+    }
+    return `<li class="rh-menu__item" style="--i:${i}"><div class="rh-menu__row"><a href="${n.href}" class="rh-menu__link">${num}${n.label}</a></div></li>`;
+  }).join('\n          ');
 }
 
 // Generate nav HTML from config
