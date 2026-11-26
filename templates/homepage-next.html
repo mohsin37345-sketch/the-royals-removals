@@ -393,6 +393,23 @@
     /* ── Reviews ── */
     .nh-reviews { background:var(--iv50); }
     .nh-reviews__widget { margin-top:48px; }
+    /* Elfsight Google Reviews widget, restyled to match (uses Elfsight's stable es- class names) */
+    .nh-reviews .es-review-background-container { border:1px solid rgba(14,22,38,.06) !important; border-radius:28px !important; background:#fff !important; box-shadow:0 1px 0 rgba(14,22,38,.04),0 20px 40px -24px rgba(14,22,38,.25) !important; transition:transform .5s var(--ease), box-shadow .5s !important; }
+    .nh-reviews .es-carousel-item:hover .es-review-background-container { transform:translateY(-4px); box-shadow:0 30px 60px -30px rgba(14,22,38,.35) !important; }
+    .nh-reviews .es-review-container { border-radius:28px !important; }
+    .nh-reviews .es-carousel-swiper-wrapper { padding:8px 0 28px !important; box-sizing:content-box !important; }    .nh-reviews .es-review-author-name { font-family:var(--disp) !important; font-size:1.15rem !important; font-weight:400 !important; color:var(--ink) !important; }
+    .nh-reviews .es-review-info-container, .nh-reviews .es-review-info-date { color:rgba(14,22,38,.5) !important; }
+    .nh-reviews .es-avatar-container { box-shadow:0 0 0 2px #fff, 0 0 0 3px rgba(176,141,87,.45); border-radius:50% !important; }
+    .nh-reviews .es-rating-item-filled svg, .nh-reviews .es-rating-item-filled svg * { fill:var(--gold) !important; color:var(--gold) !important; }
+    .nh-reviews .es-rating-item-unfilled svg, .nh-reviews .es-rating-item-unfilled svg * { fill:rgba(176,141,87,.25) !important; }
+    .nh-reviews .es-review-content, .nh-reviews .es-text-shortener { color:rgba(14,22,38,.75) !important; font-size:.98rem !important; line-height:1.7 !important; }
+    .nh-reviews .es-text-shortener-control { margin-top:6px; color:var(--gold-d) !important; font-size:.875rem !important; font-weight:600 !important; text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:2px; text-underline-offset:4px; }
+    .nh-reviews .es-text-shortener-control:hover { color:var(--ink) !important; }
+    .nh-reviews .es-carousel-arrow-control { width:48px !important; height:48px !important; background:var(--ink) !important; color:var(--gold-l) !important; box-shadow:0 16px 32px -16px rgba(14,22,38,.55) !important; opacity:1 !important; transition:background .3s, color .3s, transform .3s !important; }
+    .nh-reviews .es-carousel-arrow-control:hover { background:var(--gold) !important; color:var(--ink) !important; transform:scale(1.06); }
+    .nh-reviews .es-carousel-arrow-control svg, .nh-reviews .es-carousel-arrow-control svg * { fill:currentColor !important; }
+    .nh-reviews .es-bullets-control-item { background:rgba(14,22,38,.18) !important; opacity:1 !important; transition:width .3s, background .3s !important; }
+    .nh-reviews .es-bullets-control-item-active { width:22px !important; border-radius:999px !important; background:var(--gold) !important; }
 
     /* ── Logistics + strip ── */
     .nh-logistics { overflow:hidden; background:var(--champ); padding-bottom:0; }
