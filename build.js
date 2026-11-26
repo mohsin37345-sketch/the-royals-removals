@@ -327,7 +327,9 @@ function homeFaqItemsHtml(faqs) {
 // ── Build Homepage ────────────────────────────────────────
 function buildHomepage() {
   console.log('\n🏠 Building homepage...');
-  const tpl = readTemplate('homepage.html');
+  // Homepage template. To roll back to the previous design, change this to 'homepage.html'.
+  const HOME_TEMPLATE = 'homepage-next.html';
+  const tpl = readTemplate(HOME_TEMPLATE);
   // Build FAQ schema JSON-LD if homeFaqs exist
   const homeFaqs = config.homeFaqs || [];
   let homeFaqSchemaHtml = '';
@@ -405,26 +407,16 @@ function buildHomepage() {
     homeFaqSchema: homeFaqSchemaHtml,
     websiteSchema: websiteSchema,
     organizationSchema: organizationSchema,
-  };
-  const content = render(tpl, vars);
-  const html = buildPage(content, vars);
-  writePage('index.html', html);
-
-  // Preview of the redesigned homepage: same text, vars and schema; noindex and kept out of the sitemap
-  const previewVars = {
-    ...vars,
-    noindex: true,
+    // Parts of the redesigned homepage (homepage-next.html)
     homeRouteInk: homeRouteSvg('ink'),
     homeRouteIvory: homeRouteSvg('ivory'),
     homeBoxes: homeBoxesSvg(),
     homeAreas: homeAreasHtml(),
     homeFaqItems: homeFaqItemsHtml(homeFaqs),
   };
-  const previewHtml = buildPage(render(readTemplate('homepage-next.html'), previewVars), previewVars);
-  const previewPath = path.join(DIST, 'home-preview', 'index.html');
-  ensureDir(path.dirname(previewPath));
-  fs.writeFileSync(previewPath, previewHtml, 'utf8');
-  console.log('  ✓ home-preview/index.html (noindex, not in sitemap)');
+  const content = render(tpl, vars);
+  const html = buildPage(content, vars);
+  writePage('index.html', html);
 }
 
 // ── Build Service Pages ───────────────────────────────────
