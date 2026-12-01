@@ -351,6 +351,12 @@
     .wm-area-group li { font-size:.95rem; line-height:1.55; color:#5c544a; }
     .wm-area-group li strong { color:#1A1714; }
     .wm-area-group a { font-weight:600; color:#1A1714; text-decoration:underline; text-decoration-color:#E8A020; text-decoration-thickness:2px; text-underline-offset:3px; }
+    .bg-svc-extra { display:grid; gap:20px; margin-top:22px; }
+    @media (min-width: 900px) { .bg-svc-extra { grid-template-columns:1fr 1fr; } }
+    .bg-svc-extra > div { padding:28px 30px; border:1px dashed rgba(232,160,32,.55); border-radius:22px; background:rgba(232,160,32,.05); }
+    .bg-svc-extra h3 { margin:0 0 10px; font-size:1.15rem; }
+    .bg-svc-extra p { margin:0; font-size:.95rem; line-height:1.65; color:#5c544a; }
+    .bg-svc-extra p strong { color:#1A1714; }
     .bg-ins { max-width:860px; margin:0 auto; text-align:center; }
     .bg-ins p { margin:16px 0 0; }
   </style>
@@ -511,24 +517,36 @@
           <a href="/services/packing-services/">Packing services <span aria-hidden="true">→</span></a>
         </div>
         <div class="wm-svc">
-          <div class="wm-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1714" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/><path d="M15 3l4 0 0 4" /></svg></div>
-          <h3>Downsizing Moves in Bromsgrove</h3>
-          <p><strong>Downsizing moves bring together 3 services: packing, dismantling and rebuilding furniture, and storage for items that will not fit the new home.</strong> List the rooms that are moving and the pieces staying put, and you only pay for what goes.</p>
-        </div>
-        <div class="wm-svc">
           <div class="wm-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1714" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
           <h3>Office Removals in Bromsgrove</h3>
-          <p><strong>Office removals in Bromsgrove relocate desks, chairs, files and IT equipment following an agreed order of work.</strong> Weekend dates help, if a weekday move would halt trading. Shops and stock rooms fall under commercial removals.</p>
-          <span class="wm-svc-links"><a href="/services/office-relocation-services/">Office relocation <span aria-hidden="true">→</span></a> <a href="/services/commercial-removals-services/">Commercial removals <span aria-hidden="true">→</span></a></span>
+          <p><strong>Office removals in Bromsgrove relocate desks, chairs, files and IT equipment following an agreed order of work.</strong> Weekend dates help, if a weekday move would halt trading.</p>
+          <a href="/services/office-relocation-services/">Office relocation <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="wm-svc">
+          <div class="wm-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1714" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8M10 21v-5h4v5"/></svg></div>
+          <h3>Commercial Removals in Bromsgrove</h3>
+          <p><strong>Commercial removals in Bromsgrove cover shops and stock rooms.</strong> Shelving, stock and shop fittings are wrapped and loaded the same way as a home, on any day of the week.</p>
+          <a href="/services/commercial-removals-services/">Commercial removals <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="wm-svc">
+          <div class="wm-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1714" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></svg></div>
+          <h3>Equipment Removals in Bromsgrove</h3>
+          <p><strong>Equipment removals take 5 heavy or bulky items, among them pianos, safes, American-style fridges, pool tables and gym equipment.</strong> Name the item and describe the access at both addresses when you ask for a quote.</p>
+          <a href="/services/equipment-removals-services/">Equipment removals <span aria-hidden="true">→</span></a>
         </div>
         <div class="wm-svc">
           <div class="wm-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1714" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
-          <h3>Equipment and Student Removals</h3>
-          <p><strong>Equipment removals take 5 heavy or bulky items, among them pianos, safes, American-style fridges, pool tables and gym equipment.</strong> Student removals shift a room’s contents between halls, shared houses and home, charged by the hour.</p>
-          <span class="wm-svc-links"><a href="/services/equipment-removals-services/">Equipment removals <span aria-hidden="true">→</span></a> <a href="/services/student-removals-services/">Student removals <span aria-hidden="true">→</span></a></span>
+          <h3>Student Removals in Bromsgrove</h3>
+          <p><strong>Student removals shift a room’s contents between halls, shared houses and home.</strong> Each booking is hourly, from a 2-hour minimum.</p>
+          <a href="/services/student-removals-services/">Student removals <span aria-hidden="true">→</span></a>
         </div>
-        <div class="wm-svc">
-          <div class="wm-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1714" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v12H3z"/><path d="M7 21v-8h10v8M7 17h10"/></svg></div>
+      </div>
+      <div class="bg-svc-extra">
+        <div>
+          <h3>Downsizing Moves in Bromsgrove</h3>
+          <p><strong>Downsizing moves bring together 3 services: packing, dismantling and rebuilding furniture, and storage for items that will not fit the new home.</strong> List the rooms that are moving and the pieces staying put, and you only pay for what goes.</p>
+        </div>
+        <div>
           <h3>Removals and Storage in Bromsgrove</h3>
           <p><strong>Storage can be added to any Bromsgrove move: we collect your items into storage and deliver them back once the new home is ready.</strong> Prices per month: £80 – £150 small, £100 – £200 medium, £200 – £400 large.</p>
         </div>
