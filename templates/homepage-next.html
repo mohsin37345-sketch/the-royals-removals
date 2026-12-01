@@ -65,7 +65,7 @@
     .nh-slogan svg { color:var(--ink); }
     .nh-h1 { margin:24px 0 0; font-family:var(--disp); font-weight:300; line-height:.95; letter-spacing:-.035em; color:var(--ink); }
     .nh-h1__l { display:block; overflow:hidden; padding:.08em 0 .12em; margin:-.08em 0 -.12em; }
-    .nh-h1__l > span { display:block; transform:translateY(110%); animation:nh-rise 1s var(--ease) forwards; animation-delay:var(--d); }
+    .nh-h1__l > span { display:block; }
     @keyframes nh-rise { to { transform:none; } }
     .nh-h1__big { font-size:clamp(2.6rem,8.6vw,7rem); }
     .nh-h1__gold { position:relative; display:inline-block; font-style:italic; color:#957443; }
@@ -83,8 +83,7 @@
     .nh-tick { display:grid; place-items:center; flex-shrink:0; width:20px; height:20px; margin-top:2px; border-radius:50%; background:rgba(176,141,87,.15); box-shadow:inset 0 0 0 1px rgba(176,141,87,.5); color:var(--gold-d); }
     .nh-ctas { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:40px; }
     .nh-wa { position:relative; display:grid; place-items:center; color:#25D366; }
-    .nh-wa::before { content:""; position:absolute; width:28px; height:28px; border-radius:50%; background:rgba(37,211,102,.25); animation:nh-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
-    .nh-btn--ghost:hover .nh-wa { color:var(--iv); }
+        .nh-btn--ghost:hover .nh-wa { color:var(--iv); }
     @keyframes nh-ping { 75%,100% { transform:scale(1.8); opacity:0; } }
     .nh-badges { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:40px; padding-top:24px; border-top:1px solid rgba(14,22,38,.1); }
     .nh-google { display:inline-flex; align-items:center; gap:12px; padding:10px 16px; border-radius:999px; background:#fff; box-shadow:var(--card); text-decoration:none; transition:transform .3s; }
@@ -97,14 +96,14 @@
     .nh-arch-wrap { position:relative; width:100%; max-width:520px; margin-left:auto; }
     .nh-orbit { position:absolute; inset:-20px; width:calc(100% + 40px); height:calc(100% + 40px); z-index:2; pointer-events:none; display:none; }
     @media (min-width:640px){ .nh-orbit { display:block; } }
-    .nh-photo { position:relative; aspect-ratio:4/5; width:100%; overflow:hidden; background:var(--ink); box-shadow:var(--soft); clip-path:inset(100% 0 0 0 round 999px 999px 28px 28px); animation:nh-unveil 1.4s var(--ease) .25s forwards; }
+    .nh-photo { position:relative; aspect-ratio:4/5; width:100%; overflow:hidden; background:var(--ink); box-shadow:var(--soft); border-radius:999px 999px 28px 28px; }
     @keyframes nh-unveil { to { clip-path:inset(0 0 0 0 round 999px 999px 28px 28px); } }
-    .nh-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.06); }
+    .nh-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .nh-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(14,22,38,.6),transparent 50%); }
     .nh-photo__frame { position:absolute; inset:12px; z-index:1; border:1px solid rgba(246,241,232,.3); border-radius:999px 999px 20px 20px; }
     .nh-chips { position:absolute; inset:0; z-index:3; pointer-events:none; display:none; }
     @media (min-width:640px){ .nh-chips { display:block; } }
-    .nh-chip { position:absolute; display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:16px; background:rgba(255,255,255,.92); box-shadow:var(--soft); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); opacity:0; animation:nh-chip-in .8s var(--ease) forwards, nh-bob 5s ease-in-out infinite; animation-delay:var(--d), calc(var(--d) + 1s); }
+    .nh-chip { position:absolute; display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:16px; background:rgba(255,255,255,.92); box-shadow:var(--soft); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); opacity:0; animation:nh-chip-in .8s var(--ease) forwards; animation-delay:var(--d); }
     .nh-chip--dark { background:rgba(14,22,38,.92); color:var(--iv); }
     @keyframes nh-chip-in { from { opacity:0; transform:translateY(20px) scale(.8); } to { opacity:1; transform:none; } }
     @keyframes nh-bob { 0%,100% { translate:0 0; } 50% { translate:0 -6px; } }
@@ -118,7 +117,7 @@
     .nh-chip--c { right:-8px; top:52%; display:none; }
     @media (min-width:1024px){ .nh-chip--a { left:-56px; } .nh-chip--b { right:-16px; } .nh-chip--c { display:flex; } }
     @media (min-width:1280px){ .nh-chip--c { right:-32px; } }
-    .nh-callcard { position:relative; z-index:4; width:92%; max-width:400px; margin:-96px auto 0; padding:24px; border:1px solid rgba(14,22,38,.05); border-radius:28px; background:rgba(251,248,243,.96); box-shadow:var(--soft); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); opacity:0; animation:nh-fade 1s var(--ease) .9s forwards; transform:translateY(40px); }
+    .nh-callcard { position:relative; z-index:4; width:92%; max-width:400px; margin:-96px auto 0; padding:24px; border:1px solid rgba(14,22,38,.05); border-radius:28px; background:rgba(251,248,243,.96); box-shadow:var(--soft); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); }
     @media (min-width:640px){ .nh-callcard { padding:28px; } }
     @media (min-width:1024px){ .nh-callcard { position:absolute; left:-96px; bottom:-24px; margin:0; } }
     @media (min-width:1280px){ .nh-callcard { left:-128px; } }
@@ -138,7 +137,7 @@
     .nh-dark .nh-field label { color:rgba(246,241,232,.6); }
     .nh-route { display:block; width:100%; height:auto; margin-top:48px; overflow:visible; }
     @media (min-width:1024px){ .nh-route { margin-top:64px; } }
-    .nh-route__dash { stroke-dasharray:4 8; animation:nh-dash 1.6s linear infinite; }
+    .nh-route__dash { stroke-dasharray:4 8; }
     @keyframes nh-dash { to { stroke-dashoffset:-24; } }
 
     /* ── Trust bar ── */
@@ -317,10 +316,10 @@
     .is-in .nh-box-shadow { animation:nh-shadow .52s ease-in forwards; animation-delay:var(--d); }
     @keyframes nh-shadow { to { opacity:1; transform:none; } }
     .nh-spark { opacity:0; transform-box:fill-box; transform-origin:center; }
-    .is-in .nh-spark { animation:nh-spark 3.8s infinite; animation-delay:var(--d); }
+    .is-in .nh-spark { animation:nh-spark 1.6s 1 forwards; animation-delay:var(--d); }
     @keyframes nh-spark { 0% { opacity:0; transform:scale(0); } 18% { opacity:1; transform:scale(1); } 37%,100% { opacity:0; transform:scale(0); } }
     .nh-shine-rect { transform:translateX(-60px); }
-    .is-in .nh-shine-rect { animation:nh-shine 4.3s ease-in-out 2.4s infinite; }
+    .is-in .nh-shine-rect { animation:nh-shine 1.4s ease-in-out 2.4s 1 forwards; }
     @keyframes nh-shine { 0% { transform:translateX(-60px); } 26%,100% { transform:translateX(260px); } }
 
     /* ── Insurance ── */
@@ -372,7 +371,7 @@
     .nh-map__dot.is-on { fill:#D8C29B; r:4.5; }
     .nh-map__halo { fill:#B08D57; fill-opacity:.25; opacity:0; }
     .nh-map__halo.is-on { opacity:1; }
-    .nh-map__ping { transform-box:fill-box; transform-origin:center; animation:nh-mping 2.4s cubic-bezier(0,0,.2,1) infinite; }
+    .nh-map__ping { display:none; }
     @keyframes nh-mping { 0% { transform:scale(1); opacity:.6; } 100% { transform:scale(2.6); opacity:0; } }
     .nh-map__label { position:absolute; left:20px; top:20px; padding:8px 16px; border:1px solid rgba(246,241,232,.1); border-radius:999px; background:rgba(14,22,38,.8); font-size:.875rem; pointer-events:none; }
     .nh-map__label::before { content:attr(data-hub); color:rgba(246,241,232,.5); }
@@ -402,6 +401,7 @@
     .nh-reviews .es-review-background-container { border:1px solid rgba(14,22,38,.06) !important; border-radius:28px !important; background:#fff !important; box-shadow:0 1px 0 rgba(14,22,38,.04),0 20px 40px -24px rgba(14,22,38,.25) !important; transition:transform .5s var(--ease), box-shadow .5s !important; }
     .nh-reviews .es-carousel-item:hover .es-review-background-container { transform:translateY(-4px); box-shadow:0 30px 60px -30px rgba(14,22,38,.35) !important; }
     .nh-reviews .es-review-container { border-radius:28px !important; }
+    .nh-reviews .es-skeleton, .nh-reviews .es-skeleton *, .nh-reviews [class*="Skeleton__"], .nh-reviews [class*="Avatar__Background"] { animation:none !important; }
     .nh-reviews .es-carousel-item { padding:6px 0 34px !important; box-sizing:border-box !important; }
     .nh-reviews .es-widget-background-container, .nh-reviews .es-background-base, .nh-reviews .es-background-overlay { background:transparent !important; }    .nh-reviews .es-review-author-name { font-family:var(--disp) !important; font-size:1.15rem !important; font-weight:400 !important; color:var(--ink) !important; }
     .nh-reviews .es-review-info-container, .nh-reviews .es-review-info-date { color:rgba(14,22,38,.5) !important; }
@@ -511,22 +511,11 @@
   <section class="nh-hero" id="home">
     <div class="nh-hero__bg" aria-hidden="true">
       <div class="nh-hero__glow"></div>
-      <svg class="nh-hero__rings" viewBox="0 0 600 600" fill="none"><circle cx="300" cy="300" r="290" stroke="#B08D57" stroke-opacity=".25" stroke-dasharray="2 10"/><circle cx="300" cy="300" r="240" stroke="#B08D57" stroke-opacity=".18"/><circle cx="300" cy="10" r="5" fill="#B08D57"/><circle cx="60" cy="300" r="3" fill="#B08D57" fill-opacity=".6"/></svg>
-      <span class="nh-speck" style="left:6%;top:78%;width:4px;height:4px;animation-duration:11s"></span>
-      <span class="nh-speck" style="left:14%;top:30%;width:3px;height:3px;animation-delay:2.5s;animation-duration:13s"></span>
-      <span class="nh-speck" style="left:24%;top:88%;width:5px;height:5px;animation-delay:1.2s;animation-duration:12s"></span>
-      <span class="nh-speck" style="left:38%;top:12%;width:3px;height:3px;animation-delay:4s;animation-duration:14s"></span>
-      <span class="nh-speck" style="left:47%;top:64%;width:4px;height:4px;animation-delay:.6s;animation-duration:10s"></span>
-      <span class="nh-speck" style="left:55%;top:22%;width:3px;height:3px;animation-delay:3.1s;animation-duration:15s"></span>
-      <span class="nh-speck" style="left:63%;top:84%;width:5px;height:5px;animation-delay:1.8s;animation-duration:12s"></span>
-      <span class="nh-speck" style="left:72%;top:40%;width:3px;height:3px;animation-delay:5s;animation-duration:13s"></span>
-      <span class="nh-speck" style="left:81%;top:70%;width:4px;height:4px;animation-delay:2.2s;animation-duration:11s"></span>
-      <span class="nh-speck" style="left:90%;top:18%;width:3px;height:3px;animation-delay:.4s;animation-duration:14s"></span>
     </div>
 
     <div class="nh-wrap nh-hero__grid">
       <div class="nh-hero__copy">
-        <p class="nh-slogan nh-fade" style="--d:.55s"><svg class="nh-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/></svg>We Move It Like Royalty</p>
+        <p class="nh-slogan"><svg class="nh-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/></svg>We Move It Like Royalty</p>
         <h1 class="nh-h1">
           <span class="nh-h1__l nh-h1__big"><span style="--d:.15s">Professional</span></span>
           <span class="nh-h1__l nh-h1__big"><span style="--d:.45s"><span class="nh-h1__gold">Removal Services<svg viewBox="0 0 600 24" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M4 16 C 120 4, 260 22, 380 10 S 560 8, 596 14" stroke="#B08D57" stroke-width="3" stroke-linecap="round"/></svg></span></span></span>
@@ -536,16 +525,16 @@
           From your first box to the last piece of furniture — as trusted movers across the West Midlands, The Royals Removals delivers a stress-free, carefully handled move you can rely on. Your dedicated regional moving company for meticulous and professional care.
         </p>
         <ul class="nh-checks">
-          <li class="nh-fade" style="--d:.9s"><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Fully insured &amp; vetted professional team</span></li>
-          <li class="nh-fade" style="--d:1.02s"><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Free no-obligation quotes in minutes</span></li>
-          <li class="nh-fade" style="--d:1.14s"><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Same-day response &amp; flexible move dates</span></li>
-          <li class="nh-fade" style="--d:1.26s"><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Careful handling &amp; damage protection guarantee</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Fully insured &amp; vetted professional team</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Free no-obligation quotes in minutes</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Same-day response &amp; flexible move dates</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Careful handling &amp; damage protection guarantee</span></li>
         </ul>
-        <div class="nh-ctas nh-fade" style="--d:.79s">
-          <a href="/get-a-quote/" class="nh-btn nh-btn--ink nh-shine"><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8C29B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Get a Quote<svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+        <div class="nh-ctas">
+          <a href="/get-a-quote/" class="nh-btn nh-btn--ink"><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8C29B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Get a Quote<svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
           <a href="{{whatsapp}}" class="nh-btn nh-btn--ghost" target="_blank"><span class="nh-wa" aria-hidden="true"><svg class="nh-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="position:relative"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413z"/></svg></span>WhatsApp Us</a>
         </div>
-        <div class="nh-badges nh-fade" style="--d:.87s">
+        <div class="nh-badges">
           <a href="https://maps.app.goo.gl/kka4CMmj98foBFqT8?g_st=iw" target="_blank" rel="noopener noreferrer" class="nh-google">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
             <span class="nh-google__name">Google Reviews</span>
@@ -561,9 +550,8 @@
 
       <div class="nh-visual">
         <div class="nh-arch-wrap">
-          <svg class="nh-orbit" viewBox="0 0 520 650" fill="none" preserveAspectRatio="none" aria-hidden="true"><path id="nhArchOrbit" d="M10 640 V260 A250 250 0 0 1 510 260 V640" stroke="#B08D57" stroke-opacity=".35" stroke-dasharray="3 9"/><circle r="5" fill="#B08D57"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#nhArchOrbit"/></animateMotion></circle></svg>
           <div class="nh-photo">
-            <img src="/images/the-royals-removals-birmingham.webp" alt="The Royals Removals Birmingham" width="1080" height="1350" fetchpriority="high" />
+            <picture><source media="(max-width: 767px)" type="image/avif" srcset="/images/the-royals-removals-birmingham-640.avif" /><source media="(max-width: 767px)" type="image/webp" srcset="/images/the-royals-removals-birmingham-640.webp" /><source type="image/avif" srcset="/images/the-royals-removals-birmingham.avif" /><img src="/images/the-royals-removals-birmingham.webp" alt="The Royals Removals Birmingham" width="960" height="1280" fetchpriority="high" /></picture>
             <span class="nh-photo__frame" aria-hidden="true"></span>
           </div>
         </div>
@@ -702,9 +690,9 @@
     <div class="nh-wrap nh-about__grid">
       <div class="nh-about__media">
         <div class="nh-about__frame" aria-hidden="true"></div>
-        <div class="nh-about__photo"><img src="/images/the-royals-removals-birmingham12.webp" alt="The Royals Removals professional team in West Midlands" loading="lazy" decoding="async" data-parallax="8" /></div>
+        <div class="nh-about__photo"><img src="/images/the-royals-removals-birmingham12.webp" alt="The Royals Removals professional team in West Midlands" loading="lazy" decoding="async" /></div>
         <div class="nh-about__chip nh-rv" style="--d:.4s" aria-hidden="true"><span class="nh-chip__ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><span><span class="nh-chip__s" data-t="Fully Insured"></span><span class="nh-chip__t" data-t="Comprehensive protection"></span></span></div>
-        <svg class="nh-seal" viewBox="0 0 200 200" aria-hidden="true" data-rotate="1"><circle cx="100" cy="100" r="96" fill="#0E1626"/><circle cx="100" cy="100" r="78" fill="none" stroke="#D8C29B" stroke-opacity=".5" stroke-dasharray="2 7"/><circle cx="100" cy="100" r="44" fill="none" stroke="#B08D57" stroke-opacity=".35"/><path d="M78 114 L74 88 L88 99 L100 80 L112 99 L126 88 L122 114 Z" fill="#B08D57"/><path d="M78 121 H122" stroke="#B08D57" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="80" r="3" fill="#D8C29B"/><circle cx="74" cy="88" r="2.5" fill="#D8C29B"/><circle cx="126" cy="88" r="2.5" fill="#D8C29B"/></svg>
+        <svg class="nh-seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#0E1626"/><circle cx="100" cy="100" r="78" fill="none" stroke="#D8C29B" stroke-opacity=".5" stroke-dasharray="2 7"/><circle cx="100" cy="100" r="44" fill="none" stroke="#B08D57" stroke-opacity=".35"/><path d="M78 114 L74 88 L88 99 L100 80 L112 99 L126 88 L122 114 Z" fill="#B08D57"/><path d="M78 121 H122" stroke="#B08D57" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="80" r="3" fill="#D8C29B"/><circle cx="74" cy="88" r="2.5" fill="#D8C29B"/><circle cx="126" cy="88" r="2.5" fill="#D8C29B"/></svg>
       </div>
       <div class="nh-about__copy">
         <h2 class="nh-h2 nh-rv">Removals Services We Offer Across <br/><span class="nh-gold">Birmingham &amp; the West Midlands</span></h2>
@@ -850,7 +838,6 @@
       </div>
       <div class="nh-reviews__widget">
         <!-- Elfsight Google Reviews | Untitled Google Reviews -->
-        <script src="https://elfsightcdn.com/platform.js" async></script>
         <div class="elfsight-app-cf0dc61d-cfbd-4c38-8ed3-fda4c2ca02f9" data-elfsight-app-lazy></div>
       </div>
     </div>
@@ -884,10 +871,10 @@
   <!-- ===== IMAGE FEATURE STRIP ===== -->
   <section class="nh-strip">
     <div class="nh-wrap nh-strip__grid">
-      <div class="nh-strip__item" data-parallax="-20"><img src="/images/the-royals-removals-birmingham2.webp" alt="Premium removals van Birmingham" loading="lazy" decoding="async" /></div>
-      <div class="nh-strip__item" data-parallax="40"><img src="/images/the-royals-removals-birmingham6.webp" alt="Professional movers team" loading="lazy" decoding="async" /><p>Professional &amp; Trusted Team</p></div>
-      <div class="nh-strip__item" data-parallax="-20"><img src="/images/the-royals-removals-birmingham8.webp" alt="Professional packing service" loading="lazy" decoding="async" /></div>
-      <div class="nh-strip__item" data-parallax="40"><img src="/images/the-royals-removals-birmingham10.webp" alt="Beautiful Birmingham home" loading="lazy" decoding="async" /><p>Serving Birmingham &amp; Beyond</p></div>
+      <div class="nh-strip__item"><img src="/images/the-royals-removals-birmingham2.webp" alt="Premium removals van Birmingham" loading="lazy" decoding="async" /></div>
+      <div class="nh-strip__item"><img src="/images/the-royals-removals-birmingham6.webp" alt="Professional movers team" loading="lazy" decoding="async" /><p>Professional &amp; Trusted Team</p></div>
+      <div class="nh-strip__item"><img src="/images/the-royals-removals-birmingham8.webp" alt="Professional packing service" loading="lazy" decoding="async" /></div>
+      <div class="nh-strip__item"><img src="/images/the-royals-removals-birmingham10.webp" alt="Beautiful Birmingham home" loading="lazy" decoding="async" /><p>Serving Birmingham &amp; Beyond</p></div>
     </div>
   </section>
 
@@ -910,7 +897,7 @@
 
   <!-- ===== FINAL CTA ===== -->
   <section class="nh-sec nh-cta nh-dark" id="cta">
-    <div class="nh-cta__bg" data-parallax="10"><img src="/images/modern_home_exterior.png" alt="Beautiful home" loading="lazy" decoding="async" /></div>
+    <div class="nh-cta__bg"><img src="/images/modern_home_exterior.png" alt="Beautiful home" loading="lazy" decoding="async" /></div>
     <div class="nh-wrap">
       <div class="nh-cta__grid">
         <div>
@@ -984,6 +971,15 @@
       });
     });
 
+    /* Google reviews widget: load its script only when the reviews section is near */
+    (function () {
+      var w = root.querySelector('.nh-reviews__widget'); if (!w) return;
+      var load = function () { if (load.done) return; load.done = true; var s = document.createElement('script'); s.src = 'https://elfsightcdn.com/platform.js'; s.async = true; document.body.appendChild(s); };
+      if (!('IntersectionObserver' in window)) { load(); return; }
+      var wio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { wio.disconnect(); load(); } }, { rootMargin: '0px 0px -15% 0px' });
+      wio.observe(w);
+    })();
+
     /* Areas map highlight */
     var map = root.querySelector('.nh-map'), label = root.querySelector('.nh-map__label');
     function setArea(slug, name) {
@@ -1000,44 +996,32 @@
     });
     var list = root.querySelector('.nh-area-list'); if (list) list.addEventListener('mouseleave', function () { setArea(null); });
 
-    /* Scroll-driven: process van, parallax */
+    /* How It Works: the van drives the route once, pausing at each step, when the section comes into view */
     var steps = document.getElementById('nhSteps');
     var stepEls = steps ? steps.querySelectorAll('.nh-step') : [];
     var wheels = steps ? steps.querySelectorAll('.nh-wheel') : [];
-    var para = root.querySelectorAll('[data-parallax]');
-    var seal = root.querySelector('[data-rotate]');
-    var S = [0, .1, .28, .4, .58, .7, .88, 1], R = [0, 0, 1/3, 1/3, 2/3, 2/3, 1, 1];
-    function lerpMap(v) { for (var i = 1; i < S.length; i++) { if (v <= S[i]) { var t = (v - S[i-1]) / (S[i] - S[i-1]); return R[i-1] + (R[i] - R[i-1]) * t; } } return 1; }
-    var cur = 0, ticking = false;
-    function frame() {
-      ticking = false;
-      var vh = window.innerHeight;
-      if (steps) {
-        var r = steps.getBoundingClientRect();
-        var start = vh * .8, end = vh * .45;
-        var prog = Math.min(1, Math.max(0, (start - r.top) / (r.height + start - end)));
-        var target = lerpMap(prog);
-        cur += (target - cur) * .18; if (Math.abs(target - cur) < .001) cur = target;
-        steps.style.setProperty('--p', cur.toFixed(4));
-        var reached = Math.min(3, Math.floor(cur * 3 + .04));
-        stepEls.forEach(function (s, i) { s.classList.toggle('is-on', reached >= i); s.classList.toggle('is-done', reached > i); });
-        wheels.forEach(function (w) { w.setAttribute('transform', 'rotate(' + (cur * 2400).toFixed(1) + ')'); });
-        if (cur !== target) request();
-      }
-      para.forEach(function (el) {
-        var b = el.getBoundingClientRect(); if (b.bottom < -200 || b.top > vh + 200) return;
-        var p = (vh - b.top) / (vh + b.height); var amt = parseFloat(el.getAttribute('data-parallax'));
-        var y = (p - .5) * 2 * amt;
-        if (el.tagName === 'IMG') el.style.setProperty('--py', y.toFixed(1) + '%'); else el.style.setProperty('--py', (Math.abs(amt) > 15 ? y.toFixed(1) + 'px' : y.toFixed(1) + '%'));
-      });
-      if (seal) { var sb = seal.getBoundingClientRect(); seal.style.setProperty('--rot', (((vh - sb.top) / (vh + sb.height)) * 120).toFixed(1) + 'deg'); }
+    function setSteps(p) {
+      steps.style.setProperty('--p', p.toFixed(4));
+      var reached = Math.min(3, Math.floor(p * 3 + .04));
+      stepEls.forEach(function (s, i) { s.classList.toggle('is-on', reached >= i); s.classList.toggle('is-done', reached > i); });
+      wheels.forEach(function (w) { w.setAttribute('transform', 'rotate(' + (p * 2400).toFixed(1) + ')'); });
     }
-    function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-    if (!reduce) { window.addEventListener('scroll', request, { passive: true }); window.addEventListener('resize', request); }
-    request();
-    if (reduce && steps) { steps.style.setProperty('--p', 1); stepEls.forEach(function (s) { s.classList.add('is-on', 'is-done'); }); }
+    if (steps) {
+      if (reduce || !('IntersectionObserver' in window)) { setSteps(1); }
+      else {
+        setSteps(0);
+        var T = [0, .14, .3, .44, .6, .74, .9, 1], P = [0, 0, 1/3, 1/3, 2/3, 2/3, 1, 1];
+        var at = function (v) { for (var i = 1; i < T.length; i++) { if (v <= T[i]) { var k = (v - T[i-1]) / (T[i] - T[i-1]); k = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; return P[i-1] + (P[i] - P[i-1]) * k; } } return 1; };
+        var sio = new IntersectionObserver(function (es) {
+          if (!es[0].isIntersecting) return; sio.disconnect();
+          var t0 = null, DUR = 5200;
+          (function run(ts) { if (t0 === null) t0 = ts; var v = Math.min(1, (ts - t0) / DUR); setSteps(at(v)); if (v < 1) requestAnimationFrame(run); })(performance.now());
+        }, { rootMargin: '0px 0px -25% 0px' });
+        sio.observe(steps);
+      }
+    }
 
-    /* Route journey: van drives from the old home to the new one */
+    /* Route journey: the van drives from the old home to the new one once, then parks */
     root.querySelectorAll('.nh-route').forEach(function (svg) {
       var path = svg.querySelector('.nh-route__path'), trail = svg.querySelector('.nh-route__trail'), van = svg.querySelector('.nh-route__van'), glow = svg.querySelector('.nh-route__glow');
       var rwheels = svg.querySelectorAll('.nh-route__wheel');
@@ -1053,12 +1037,16 @@
         var spin = (d / 4.2) * (180 / Math.PI); rwheels.forEach(function (w) { w.setAttribute('transform', 'rotate(' + spin + ')'); });
         glow.style.opacity = Math.max(0, (p - .9) / .1);
       }
-      if (reduce) { place(1); return; }
+      if (reduce || !('IntersectionObserver' in window)) { place(1); return; }
       place(0);
-      var visible = false, t0 = null, DUR = 9000, PAUSE = 2400;
+      var DUR = 6500;
       function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-      function loop(ts) { if (!visible) { t0 = null; return; } if (t0 === null) t0 = ts; var e = (ts - t0) % (DUR + PAUSE); place(e > DUR ? 1 : ease(e / DUR)); requestAnimationFrame(loop); }
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) requestAnimationFrame(loop); }, { rootMargin: '-10% 0px' }).observe(svg);
+      var rio = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; rio.disconnect();
+        var t0 = null;
+        (function run(ts) { if (t0 === null) t0 = ts; var v = Math.min(1, (ts - t0) / DUR); place(ease(v)); if (v < 1) requestAnimationFrame(run); })(performance.now());
+      }, { rootMargin: '-10% 0px' });
+      rio.observe(svg);
     });
   })();
   </script>

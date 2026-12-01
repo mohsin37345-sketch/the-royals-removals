@@ -328,7 +328,7 @@ function homeFaqItemsHtml(faqs) {
 function buildHomepage() {
   console.log('\n🏠 Building homepage...');
   // Homepage template. To roll back to the previous design, change this to 'homepage.html'.
-  const HOME_TEMPLATE = 'homepage.html';
+  const HOME_TEMPLATE = 'homepage-next.html';
   const tpl = readTemplate(HOME_TEMPLATE);
   // Build FAQ schema JSON-LD if homeFaqs exist
   const homeFaqs = config.homeFaqs || [];
@@ -414,7 +414,14 @@ function buildHomepage() {
     homeAreas: homeAreasHtml(),
     homeFaqItems: homeFaqItemsHtml(homeFaqs),
   };
-  const content = render(tpl, vars);
+  // Compress the homepage's own inline styles (comments and spacing only; rules unchanged)
+  const minifyCss = css => css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+  const content = render(tpl, vars).replace(/<style>([\s\S]*?)<\/style>/, (m, css) => `<style>${minifyCss(css)}</style>`);
   const html = buildPage(content, vars);
   writePage('index.html', html);
 }
