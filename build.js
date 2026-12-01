@@ -328,7 +328,7 @@ function homeFaqItemsHtml(faqs) {
 function buildHomepage() {
   console.log('\n🏠 Building homepage...');
   // Homepage template. To roll back to the previous design, change this to 'homepage.html'.
-  const HOME_TEMPLATE = 'homepage.html';
+  const HOME_TEMPLATE = 'homepage-next.html';
   const tpl = readTemplate(HOME_TEMPLATE);
   // Build FAQ schema JSON-LD if homeFaqs exist
   const homeFaqs = config.homeFaqs || [];
