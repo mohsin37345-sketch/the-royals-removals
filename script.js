@@ -261,6 +261,10 @@
   const form = document.getElementById('quoteForm');
   if (form) {
 
+  // The updated quote page marks its form with data-quick="1": item lists become optional there
+  const QUICK = form.dataset.quick === '1';
+  const OPTIONAL_ITEM_STEPS = [3, 'furniture-2', 'office-2', 'packing-2', 'equip-2', 'storage-2', 'comm-2'];
+
   const FLOW_HOUSE = [1, 2, 3, 'contact'];
   const FLOW_FURNITURE = [1, 'furniture-1', 'furniture-2', 'simple'];
   const FLOW_PIANO = [1, 'piano-1', 'piano-contact'];
@@ -394,6 +398,7 @@
   }
 
   function validate(stepId) {
+    if (QUICK && OPTIONAL_ITEM_STEPS.includes(stepId)) return true;
     let errElId, valid = true;
 
     if (stepId === 1) {

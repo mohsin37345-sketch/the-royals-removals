@@ -1338,6 +1338,16 @@ function buildSupportingPages() {
     const content = render(tpl, vars);
     const html = buildPage(content, vars);
     writePage(`${meta.slug}/index.html`, html);
+
+    // Updated quote form, previewed at /get-a-quote-new/: noindex and kept out of the sitemap
+    if (page === 'get-a-quote' && fs.existsSync(path.join(TEMPLATES, 'get-a-quote-new.html'))) {
+      const pv = { ...vars, noindex: true };
+      const previewHtml = buildPage(render(readTemplate('get-a-quote-new.html'), pv), pv);
+      const previewPath = path.join(DIST, 'get-a-quote-new', 'index.html');
+      ensureDir(path.dirname(previewPath));
+      fs.writeFileSync(previewPath, previewHtml, 'utf8');
+      console.log('  ✓ get-a-quote-new/index.html (noindex, not in sitemap)');
+    }
   });
 }
 
