@@ -1,0 +1,322 @@
+  <style>
+    .qf-optional { margin:4px 0 14px; padding:12px 16px; border-radius:12px; background:rgba(232,160,32,.08); border:1px solid rgba(232,160,32,.3); font-size:.9rem; line-height:1.5; color:#5c544a; }
+    .qf-trust { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin-top:16px; padding-top:14px; border-top:1px solid rgba(26,23,20,.08); font-size:.85rem; color:#5c544a; }
+    .qf-trust b { color:#E8A020; font-weight:400; letter-spacing:1px; }
+    .qf-trust a { font-weight:600; color:#1A1714; text-decoration:underline; text-decoration-color:#25D366; text-decoration-thickness:2px; text-underline-offset:3px; }
+    .fixed-btn--left { display:none !important; }
+    @media (max-width: 767px) {
+      .inner-hero { padding:22px 0 10px !important; min-height:0 !important; }
+      .inner-hero__h1 { font-size:1.9rem !important; margin-bottom:8px !important; }
+      .inner-hero__sub { font-size:.95rem !important; line-height:1.5 !important; margin:0 !important; }
+      .inner-hero + .section, .inner-hero ~ .section { padding-top:12px !important; }
+    }
+    /* ── Quote page in the new homepage design (scoped to .qx; form behaviour unchanged) ── */
+    .qx {
+      --gold-1: #B08D57; --gold-2: #D8C29B; --gold-3: #8C6D3D;
+      --gold-grad: linear-gradient(135deg, #B08D57 0%, #C9A876 100%);
+      --gold-grad-btn: linear-gradient(135deg, #B08D57 0%, #C9A876 100%);
+      --dark: #0E1626; --dark-2: #1E2B45; --mid-grey: #5F646E; --light-grey: #ECE4D6;
+      --border: rgba(14,22,38,.1); --glass-bg: #fff; --glass-border: rgba(14,22,38,.06);
+      --shadow-sm: 0 1px 0 rgba(14,22,38,.04), 0 10px 24px -18px rgba(14,22,38,.3);
+      --shadow-md: 0 1px 0 rgba(14,22,38,.04), 0 20px 40px -24px rgba(14,22,38,.3);
+      --shadow-lg: 0 30px 60px -30px rgba(14,22,38,.35);
+      --shadow-gold: 0 16px 32px -16px rgba(176,141,87,.55);
+      --radius-sm: 14px; --radius-md: 20px; --radius-lg: 28px; --radius-xl: 32px;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --qx-ink: #0E1626; --qx-iv: #F6F1E8; --qx-iv50: #FBF8F3; --qx-champ: #EFE6D5; --qx-gold: #B08D57; --qx-gold-l: #D8C29B; --qx-gold-text: #957443;
+      background: var(--qx-iv50); color: var(--qx-ink);
+    }
+    .qx .breadcrumb-bar { position: relative; z-index: 1; background: transparent; border-bottom: 0; }
+    .qx .gold-text { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--qx-gold-text) !important; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 300; }
+
+    /* Hero */
+    .qx .inner-hero { position: relative; overflow: visible; padding: 64px 0 40px; background: transparent; text-align: left; }
+    .qx { position: relative; overflow: hidden; }
+    .qx .inner-hero::before { content: ""; position: absolute; left: 30%; top: -18rem; width: 34rem; height: 34rem; margin-left: -17rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(216,194,155,.4), rgba(216,194,155,0)); pointer-events: none; }
+    .qx .inner-hero .container { position: relative; }
+    .qx .inner-hero__h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.03em; color: var(--qx-ink); margin: 0 0 18px; }
+    .qx .inner-hero__h1 .gold-text { font-size: inherit; }
+    .qx .inner-hero__sub { max-width: 40rem; margin: 0; font-size: 1.08rem; line-height: 1.7; color: rgba(14,22,38,.7); }
+    .qx .inner-hero + .section, .qx .section { background: transparent; }
+    .qx .inner-hero + .section { padding-top: 24px; }
+    .qx .form-card__title, .qx .form-step__heading { line-height: 1.2; }
+
+    /* Form card */
+    .qx .form-card, .qx .form-card.glass-card { position: relative; background: #fff; border: 1px solid rgba(14,22,38,.05); border-radius: 32px; box-shadow: 0 30px 60px -30px rgba(14,22,38,.35); backdrop-filter: none; }
+    .qx .form-card::before { background: linear-gradient(90deg, var(--qx-gold-l), var(--qx-gold), #8C6D3D) !important; height: 3px !important; border-radius: 32px 32px 0 0; }
+    .qx .form-card__title { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 2rem; letter-spacing: -.01em; color: var(--qx-ink); }
+    .qx .form-card__subtitle { color: rgba(14,22,38,.62); }
+    .qx .form-step__heading { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 1.5rem; color: var(--qx-ink); }
+    .qx .form-step__sub { color: rgba(14,22,38,.62); }
+
+    /* Progress */
+    .qx .form-progress__num { background: var(--qx-iv50); border: 1px solid rgba(14,22,38,.15); color: rgba(14,22,38,.6); font-family: 'Fraunces', Georgia, serif; font-style: italic; }
+    .qx .form-progress__step.active .form-progress__num { background: var(--qx-ink); border-color: var(--qx-ink); color: var(--qx-gold-l); box-shadow: 0 0 0 4px rgba(176,141,87,.18); }
+    .qx .form-progress__step.done .form-progress__num { background: var(--qx-gold); border-color: var(--qx-gold); color: var(--qx-ink); }
+    .qx .form-progress__step.active .form-progress__label { color: var(--qx-ink); }
+    .qx .form-progress__bar-wrap { background: var(--qx-champ); }
+    .qx .form-progress__bar { background: linear-gradient(90deg, var(--qx-gold-l), var(--qx-gold), #8C6D3D); }
+
+    /* Buttons */
+    .qx .btn--gold { background: var(--qx-gold) !important; color: var(--qx-ink) !important; border: 0; border-radius: 999px; box-shadow: none; font-weight: 600; transition: background .3s, box-shadow .35s, transform .3s; }
+    .qx .btn--gold:hover { background: var(--qx-gold-l) !important; box-shadow: 0 16px 32px -16px rgba(14,22,38,.55); transform: none; }
+    .qx .btn--outline { background: transparent; border: 1px solid rgba(14,22,38,.15); color: var(--qx-ink); border-radius: 999px; }
+    .qx .btn--outline:hover { background: var(--qx-ink); border-color: var(--qx-ink); color: var(--qx-iv); }
+
+    /* Choice cards */
+    .qx .service-select-card__inner, .qx .additional-service-card__inner, .qx .piano-type-card__inner, .qx .move-date-option__label { background: #fff; border: 1px solid rgba(14,22,38,.1); border-radius: 16px; box-shadow: none; }
+    .qx .service-select-card__inner:hover, .qx .additional-service-card__inner:hover, .qx .piano-type-card__inner:hover { border-color: var(--qx-gold); box-shadow: 0 1px 0 rgba(14,22,38,.04), 0 20px 40px -24px rgba(14,22,38,.25); }
+    .qx .service-select-card input:checked + .service-select-card__inner,
+    .qx .additional-service-card input:checked + .additional-service-card__inner,
+    .qx .piano-type-card input:checked + .piano-type-card__inner { border-color: var(--qx-gold); background: rgba(176,141,87,.07); box-shadow: 0 0 0 2px var(--qx-gold); }
+    .qx .service-select-card__label, .qx .additional-service-card__label { color: var(--qx-ink); font-weight: 600; }
+    .qx .move-details__section { background: #fff; border: 1px solid rgba(14,22,38,.07); border-radius: 22px; }
+    .qx .move-details__section-title { font-family: 'Fraunces', Georgia, serif; font-weight: 400; color: var(--qx-ink); }
+
+    /* Fields */
+    .qx .form-input, .qx .form-select { border: 1px solid #E3DACB; border-radius: 14px; background-color: #fff; color: var(--qx-ink); }
+    .qx .form-input:focus, .qx .form-select:focus { border-color: var(--qx-gold); box-shadow: 0 0 0 3px rgba(176,141,87,.18); outline: none; }
+    .qx .form-label { color: var(--qx-ink); font-weight: 600; }
+    .qx .req { color: var(--qx-gold-text); }
+
+    /* Item lists */
+    .qx .inventory-room-tab { border-radius: 14px; }
+    .qx .inventory-room-tab.active { background: var(--qx-ink); border-color: var(--qx-ink); }
+    .qx .inventory-room-tab.active .inventory-room-tab__label { color: var(--qx-iv); }
+    .qx .inventory-item__add:hover { color: var(--qx-ink); background: rgba(176,141,87,.12); }
+
+    /* Sidebar: dark card */
+    .qx .quote-page-sidebar .glass-card { background: var(--qx-ink) !important; color: var(--qx-iv); border: 0; border-radius: 32px; box-shadow: 0 30px 60px -30px rgba(14,22,38,.45); backdrop-filter: none; }
+    .qx .quote-page-sidebar h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 1.6rem; color: var(--qx-iv); }
+    .qx .quote-page-sidebar .sidebar-benefits li { color: rgba(246,241,232,.82); border-color: rgba(246,241,232,.1); }
+    .qx .quote-page-sidebar hr { border-color: rgba(246,241,232,.12) !important; }
+    .qx .quote-page-sidebar strong { color: var(--qx-iv); }
+    .qx .quote-page-sidebar p { color: rgba(246,241,232,.7) !important; }
+    .qx .quote-page-sidebar .sidebar-trust-badge__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(176,141,87,.18); box-shadow: inset 0 0 0 1px rgba(176,141,87,.4); font-size: 1.1rem; }
+    .qx .quote-page-sidebar .btn--gold { width: 100%; }
+
+    /* Optional note and reassurance row */
+    .qx .qf-optional { background: rgba(176,141,87,.08); border-color: rgba(176,141,87,.3); color: rgba(14,22,38,.72); }
+    .qx .qf-trust { border-top-color: rgba(14,22,38,.08); color: rgba(14,22,38,.68); }
+    .qx .qf-trust b { color: var(--qx-gold); }
+    @media (max-width: 767px) {
+      .qx .inner-hero { padding: 22px 0 10px !important; }
+      .qx .inner-hero__h1 { font-size: 2.3rem !important; }
+    }
+
+    /* ── Short one-screen form ── */
+    .qx .qs-card { position: relative; padding: 36px; background: #fff; border: 1px solid rgba(14,22,38,.05); border-radius: 32px; box-shadow: 0 30px 60px -30px rgba(14,22,38,.35); }
+    .qx .qs-card::before { content: ""; position: absolute; left: 32px; right: 32px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--qx-gold-l), var(--qx-gold), #8C6D3D); }
+    @media (max-width: 640px) { .qx .qs-card { padding: 26px 18px; border-radius: 26px; } }
+    .qx .qs-head { text-align: center; margin-bottom: 22px; }
+    .qx .qs-title { margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 2rem; line-height: 1.2; color: var(--qx-ink); }
+    .qx .qs-sub { margin: 6px 0 0; color: rgba(14,22,38,.62); }
+    .qx .qs-group { margin: 0 0 18px; padding: 0; border: 0; }
+    .qx .qs-label, .qx .qs-field > label { display: block; margin: 0 0 8px; font-size: .9rem; font-weight: 600; color: var(--qx-ink); }
+    .qx .qs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .qx .qs-chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .qx .qs-chip span { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border: 1px solid rgba(14,22,38,.14); border-radius: 999px; background: #fff; font-size: .9rem; font-weight: 500; color: var(--qx-ink); cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+    .qx .qs-chip span:hover { border-color: var(--qx-gold); }
+    .qx .qs-chip input:checked + span { background: var(--qx-ink); border-color: var(--qx-ink); color: var(--qx-iv); }
+    .qx .qs-chip input:focus-visible + span { outline: 2px solid var(--qx-gold); outline-offset: 2px; }
+    .qx .qs-row { display: grid; gap: 14px; margin-bottom: 14px; }
+    @media (min-width: 640px) { .qx .qs-row { grid-template-columns: 1fr 1fr; } .qx .qs-row--3 { grid-template-columns: 1fr 1fr 1fr; } }
+    .qx .qs-field { position: relative; }
+    .qx .qs-input { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #E3DACB; border-radius: 14px; background: #fff; font: inherit; font-size: .95rem; color: var(--qx-ink); transition: border-color .2s, box-shadow .2s; }
+    .qx .qs-input:focus { outline: none; border-color: var(--qx-gold); box-shadow: 0 0 0 3px rgba(176,141,87,.18); }
+    .qx textarea.qs-input { min-height: 90px; resize: vertical; }
+    .qx .qs-input.is-bad { border-color: #c0392b; }
+    .qx .qs-check { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: .88rem; color: rgba(14,22,38,.75); cursor: pointer; }
+    .qx .qs-check input { width: 18px; height: 18px; accent-color: #0E1626; }
+    .qx .qs-more { margin: 6px 0 16px; border: 1px dashed rgba(176,141,87,.55); border-radius: 16px; background: rgba(176,141,87,.05); }
+    .qx .qs-more summary { padding: 14px 18px; font-weight: 600; color: var(--qx-ink); cursor: pointer; list-style: none; }
+    .qx .qs-more summary::-webkit-details-marker { display: none; }
+    .qx .qs-more summary::before { content: "+"; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 10px; border-radius: 50%; background: var(--qx-ink); color: var(--qx-gold-l); font-weight: 400; }
+    .qx .qs-more[open] summary::before { content: "−"; }
+    .qx .qs-more summary span { font-weight: 400; color: rgba(14,22,38,.55); }
+    .qx .qs-more__body { padding: 0 18px 18px; }
+    .qx .qs-extras { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 14px; }
+    .qx .qs-error { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: rgba(192,57,43,.07); color: #a93226; font-size: .9rem; }
+    .qx .qs-submit { width: 100%; min-height: 56px; border: 0; border-radius: 999px; background: var(--qx-gold); color: var(--qx-ink); font: inherit; font-size: 1.02rem; font-weight: 600; cursor: pointer; transition: background .3s, box-shadow .35s; }
+    .qx .qs-submit:hover { background: var(--qx-gold-l); box-shadow: 0 16px 32px -16px rgba(14,22,38,.55); }
+    .qx .qs-submit:disabled { opacity: .7; cursor: wait; }
+    .qx .qs-privacy { margin: 10px 0 0; text-align: center; font-size: .8rem; color: rgba(14,22,38,.55); }
+    .qx .qs-switch { margin: 18px 0 0; text-align: center; font-size: .92rem; }
+    .qx .qs-switch button { border: 0; background: none; padding: 4px; font: inherit; font-weight: 600; color: var(--qx-ink); text-decoration: underline; text-decoration-color: var(--qx-gold); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+  </style>
+<div class="qx">
+  <!-- Breadcrumb -->
+  <section class="breadcrumb-bar">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li class="active">Get a Quote</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+    <section class="inner-hero">
+    <div class="container">
+      <h1 class="inner-hero__h1">Get Your Free <span class="gold-text">Quote</span></h1>
+      <p class="inner-hero__sub">Select your service, share your details, and we'll get back to you within 15 minutes. No obligation, and your quote is fixed once agreed.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="quote-page-grid">
+        <div class="quote-page-form" id="quote-form">
+          <div class="qs-card" id="quickQuote">
+            <div class="qs-head">
+              <h2 class="qs-title">Let's Get Your <span class="gold-text">Move On</span></h2>
+              <p class="qs-sub">Whatever you're moving, we've got a van for that.</p>
+            </div>
+            <form id="quickQuoteForm" novalidate>
+              <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
+              <fieldset class="qs-group">
+                <legend class="qs-label">What do you need help with? <span class="req">*</span></legend>
+                <div class="qs-chips">
+                  <label class="qs-chip"><input type="radio" name="Service" value="House removals" checked /><span>House removals</span></label>
+                  <label class="qs-chip"><input type="radio" name="Service" value="Man and van" /><span>Man and van</span></label>
+                  <label class="qs-chip"><input type="radio" name="Service" value="Furniture & appliance delivery" /><span>Furniture &amp; appliance delivery</span></label>
+                  <label class="qs-chip"><input type="radio" name="Service" value="Office removals" /><span>Office removals</span></label>
+                  <label class="qs-chip"><input type="radio" name="Service" value="Packing services" /><span>Packing services</span></label>
+                  <label class="qs-chip"><input type="radio" name="Service" value="Student removals" /><span>Student removals</span></label>
+                  <label class="qs-chip"><input type="radio" name="Service" value="Commercial removals" /><span>Commercial removals</span></label>
+                  <label class="qs-chip"><input type="radio" name="Service" value="Equipment & machinery" /><span>Equipment &amp; machinery</span></label>
+                  <label class="qs-chip"><input type="radio" name="Service" value="Storage services" /><span>Storage services</span></label>
+                  <label class="qs-chip"><input type="radio" name="Service" value="Piano delivery" /><span>Piano delivery</span></label>
+                </div>
+              </fieldset>
+              <div class="qs-row">
+                <div class="qs-field"><label for="qsFrom">Moving from <span class="req">*</span></label><input type="text" id="qsFrom" name="pickupAddress" class="qs-input" placeholder="Postcode or address" autocomplete="off" required /></div>
+                <div class="qs-field"><label for="qsTo">Moving to <span class="req">*</span></label><input type="text" id="qsTo" name="deliveryAddress" class="qs-input" placeholder="Postcode or address" autocomplete="off" required /></div>
+              </div>
+              <div class="qs-row">
+                <div class="qs-field"><label for="qsSize">Property size</label>
+                  <select id="qsSize" name="pickupPropertyType" class="qs-input">
+                    <option value="">Select property size</option>
+                    <option>Studio</option><option>1 Bed Flat</option><option>2 Bed Flat</option><option>3 Bed Flat</option><option>4+ Bed Flat</option>
+                    <option>1 Bed House</option><option>2 Bed House</option><option>3 Bed House</option><option>4+ Bed House</option><option>5+ Bed House</option>
+                    <option>Flatshare</option><option>Storage Unit</option><option>Office or business</option><option>Single items</option>
+                  </select>
+                </div>
+                <div class="qs-field"><label for="qsDate">Move date</label><input type="date" id="qsDate" name="moveDate" class="qs-input" />
+                  <label class="qs-check"><input type="checkbox" id="qsNoDate" /> <span>I don't have a date yet</span></label>
+                </div>
+              </div>
+              <div class="qs-row qs-row--3">
+                <div class="qs-field"><label for="qsName">Full Name <span class="req">*</span></label><input type="text" id="qsName" name="fullName" class="qs-input" placeholder="James Smith" autocomplete="name" required /></div>
+                <div class="qs-field"><label for="qsPhone">Phone Number <span class="req">*</span></label><input type="tel" id="qsPhone" name="phone" class="qs-input" placeholder="07700 900123" autocomplete="tel" required /></div>
+                <div class="qs-field"><label for="qsEmail">Email <span class="req">*</span></label><input type="email" id="qsEmail" name="email" class="qs-input" placeholder="james@example.com" autocomplete="email" required /></div>
+              </div>
+              <details class="qs-more">
+                <summary>Add more details <span>(optional)</span></summary>
+                <div class="qs-more__body">
+                  <p class="qs-label">Additional services</p>
+                  <div class="qs-extras">
+                    <label class="qs-check"><input type="checkbox" name="additionalServices" value="Packing" /> <span>Packing</span></label>
+                    <label class="qs-check"><input type="checkbox" name="additionalServices" value="Dismantling & Reassembly" /> <span>Dismantling &amp; Reassembly</span></label>
+                    <label class="qs-check"><input type="checkbox" name="additionalServices" value="Storage" /> <span>Storage</span></label>
+                  </div>
+                  <label class="qs-label" for="qsNotes">Anything else we should know?</label>
+                  <textarea id="qsNotes" name="Notes" class="qs-input" rows="3" placeholder="Items, stairs, lifts, parking or anything else"></textarea>
+                </div>
+              </details>
+              <p class="qs-error" id="qsError" hidden>Please choose a service and fill in the fields marked *.</p>
+              <button type="submit" class="qs-submit" id="qsSubmit"><span class="qs-submit__t">👑 Get My Free Quote</span><span class="qs-submit__l" hidden>Sending…</span></button>
+              <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="{{whatsapp}}" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
+              <p class="qs-privacy">🔒 Your information is secure &amp; never shared</p>
+            </form>
+            <div class="qs-success" id="qsSuccess" hidden>
+              <div class="quote-success">
+                <div class="quote-success__icon">✅</div>
+                <h3 class="quote-success__title">Quote Request Received!</h3>
+                <p class="quote-success__subtitle">Thank you! A member of our team will contact you shortly.</p>
+                <div class="quote-success__options">
+                  <div class="quote-success__option"><div class="quote-success__option-icon">📞</div><h4>15-Minute Callback</h4><p>Sit back — we'll call you within <strong>15 minutes</strong> with your personalised quote.</p></div>
+                  <div class="quote-success__option quote-success__option--highlighted"><div class="quote-success__option-icon">⚡</div><h4>Need It Quicker?</h4><p>Call us directly for a <strong>quote over the phone</strong> right now:</p><a href="tel:{{phoneTel}}" class="btn btn--gold btn--full quote-success__phone-btn">📞 {{phoneDisplay}}</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-page-sidebar">
+          <div class="glass-card" style="padding:2rem;">
+            <h3>Why Choose Us?</h3>
+            <ul class="sidebar-benefits">
+              <li>✓ Free, no-obligation quote</li>
+              <li>✓ Reply within 15 minutes</li>
+              <li>✓ Fully insured moves</li>
+              <li>✓ Fixed quote once agreed</li>
+              <li>✓ Professional, experienced team</li>
+              <li>✓ 7 days a week availability</li>
+            </ul>
+            <hr style="border-color:rgba(191,155,48,0.2);margin:1.5rem 0;" />
+            <div class="sidebar-trust-badges">
+              <div class="sidebar-trust-badge">
+                <span class="sidebar-trust-badge__icon">🛡️</span>
+                <div>
+                  <strong>£50k Complimentary Cover</strong>
+                  <p style="font-size: 0.8rem; color: var(--mid-grey); margin-top: 2px;">Goods in transit insurance included</p>
+                </div>
+              </div>
+              <div class="sidebar-trust-badge">
+                <span class="sidebar-trust-badge__icon">⭐</span>
+                <div>
+                  <strong>5-Star Rated</strong>
+                  <p style="font-size: 0.8rem; color: var(--mid-grey); margin-top: 2px;">5.0 on Google</p>
+                </div>
+              </div>
+            </div>
+            <hr style="border-color:rgba(191,155,48,0.2);margin:1.5rem 0;" />
+            <h3>Need Help Now?</h3>
+            <p style="margin-bottom:1rem;">Call us directly for a quote over the phone:</p>
+            <a href="tel:{{phoneTel}}" class="btn btn--gold btn--full">📞 {{phoneDisplay}}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <script>
+  (function () {
+    var f = document.getElementById('quickQuoteForm'); if (!f) return;
+    var noDate = document.getElementById('qsNoDate'), date = document.getElementById('qsDate');
+    noDate.addEventListener('change', function () { date.disabled = noDate.checked; if (noDate.checked) date.value = ''; });
+    function ac() { if (window.rrPostcodeAutocomplete) { window.rrPostcodeAutocomplete(document.getElementById('qsFrom')); window.rrPostcodeAutocomplete(document.getElementById('qsTo')); } }
+    if (document.readyState === 'complete') ac(); else window.addEventListener('load', ac);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('qsError'), ok = true;
+      ['qsFrom', 'qsTo', 'qsName', 'qsPhone', 'qsEmail'].forEach(function (id) {
+        var el = document.getElementById(id), v = el.value.trim();
+        var bad = !v || (id === 'qsEmail' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        el.classList.toggle('is-bad', bad); if (bad) ok = false;
+      });
+      var svc = f.querySelector('input[name="Service"]:checked'); if (!svc) ok = false;
+      err.hidden = ok; if (!ok) { err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      if (f.querySelector('input[name="botcheck"]').checked) return;
+      var p = { _subject: 'New Quote Request: ' + svc.value + ' (quick form)', Service: svc.value };
+      Array.prototype.forEach.call(f.querySelectorAll('input, select, textarea'), function (el) {
+        if (!el.name || el.name === 'Service' || el.name === 'botcheck' || el.name === 'additionalServices') return;
+        if (el.value && el.value.trim()) p[el.name] = el.value.trim();
+      });
+      p.dateChoice = noDate.checked || !date.value ? 'noDate' : 'hasDate';
+      var extras = Array.prototype.map.call(f.querySelectorAll('input[name="additionalServices"]:checked'), function (c) { return c.value; });
+      if (extras.length) p.Additional_Services = extras.join(', ');
+      var btn = document.getElementById('qsSubmit');
+      btn.disabled = true; btn.querySelector('.qs-submit__t').hidden = true; btn.querySelector('.qs-submit__l').hidden = false;
+      window.rrSendLead(p).then(function () {
+        f.hidden = true; var s = document.getElementById('qsSuccess'); s.hidden = false; s.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }).catch(function (x) {
+        btn.disabled = false; btn.querySelector('.qs-submit__t').hidden = false; btn.querySelector('.qs-submit__l').hidden = true;
+        alert(x.message || 'There was a problem submitting your request. Please call us directly.');
+      });
+    });
+  })();
+  </script>

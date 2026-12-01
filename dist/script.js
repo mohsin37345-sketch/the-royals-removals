@@ -12,6 +12,28 @@
   // Make.com webhook for Slack forwarding & countdown reminders
   const MAKE_WEBHOOK = 'https://hook.eu1.make.com/838q63uv1gxtcvj5jypyqr9rjiadx36b';
 
+  /* Shared helpers for the quick quote forms: send a lead to email and Make.com
+     (same destinations and format as the main quote form), and postcode lookup. */
+  window.rrSendLead = function (payload) {
+    const { _subject, ...fields } = payload;
+    const emailPromise = fetch(WEB3FORMS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.assign({ access_key: WEB3FORMS_KEY, subject: _subject, from_name: 'The Royals Removals Website' }, fields))
+    }).then(res => res.json()).then(data => { if (!data || !data.success) throw new Error((data && data.message) || 'Web3Forms error'); return data; });
+    const makePromise = fetch(MAKE_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({}, payload, { _inventoryText: payload.Inventory_Items || '' }))
+    }).then(res => { if (!res.ok) throw new Error('Make.com network error'); });
+    return Promise.allSettled([emailPromise, makePromise]).then(results => {
+      const failed = results.filter(r => r.status === 'rejected');
+      failed.forEach(r => console.warn('Form delivery failed:', r.reason));
+      if (failed.length === results.length) throw new Error('There was a problem submitting your request. Please call us on 07345 624506.');
+    });
+  };
+  window.rrPostcodeAutocomplete = function (el) { initPostcodeAutocomplete(el); };
+
   /* ─────────────────────────────────────────────
      UK POSTCODE AUTOCOMPLETE
   ───────────────────────────────────────────── */
