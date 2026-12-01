@@ -65,7 +65,7 @@
     .nh-slogan svg { color:var(--ink); }
     .nh-h1 { margin:24px 0 0; font-family:var(--disp); font-weight:300; line-height:.95; letter-spacing:-.035em; color:var(--ink); }
     .nh-h1__l { display:block; overflow:hidden; padding:.08em 0 .12em; margin:-.08em 0 -.12em; }
-    .nh-h1__l > span { display:block; transform:translateY(110%); animation:nh-rise 1s var(--ease) forwards; animation-delay:var(--d); }
+    .nh-h1__l > span { display:block; }
     @keyframes nh-rise { to { transform:none; } }
     .nh-h1__big { font-size:clamp(2.6rem,8.6vw,7rem); }
     .nh-h1__gold { position:relative; display:inline-block; font-style:italic; color:#957443; }
@@ -117,7 +117,7 @@
     .nh-chip--c { right:-8px; top:52%; display:none; }
     @media (min-width:1024px){ .nh-chip--a { left:-56px; } .nh-chip--b { right:-16px; } .nh-chip--c { display:flex; } }
     @media (min-width:1280px){ .nh-chip--c { right:-32px; } }
-    .nh-callcard { position:relative; z-index:4; width:92%; max-width:400px; margin:-96px auto 0; padding:24px; border:1px solid rgba(14,22,38,.05); border-radius:28px; background:rgba(251,248,243,.96); box-shadow:var(--soft); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); opacity:0; animation:nh-fade 1s var(--ease) .9s forwards; transform:translateY(40px); }
+    .nh-callcard { position:relative; z-index:4; width:92%; max-width:400px; margin:-96px auto 0; padding:24px; border:1px solid rgba(14,22,38,.05); border-radius:28px; background:rgba(251,248,243,.96); box-shadow:var(--soft); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); }
     @media (min-width:640px){ .nh-callcard { padding:28px; } }
     @media (min-width:1024px){ .nh-callcard { position:absolute; left:-96px; bottom:-24px; margin:0; } }
     @media (min-width:1280px){ .nh-callcard { left:-128px; } }
@@ -515,7 +515,7 @@
 
     <div class="nh-wrap nh-hero__grid">
       <div class="nh-hero__copy">
-        <p class="nh-slogan nh-fade" style="--d:.55s"><svg class="nh-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/></svg>We Move It Like Royalty</p>
+        <p class="nh-slogan"><svg class="nh-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/></svg>We Move It Like Royalty</p>
         <h1 class="nh-h1">
           <span class="nh-h1__l nh-h1__big"><span style="--d:.15s">Professional</span></span>
           <span class="nh-h1__l nh-h1__big"><span style="--d:.45s"><span class="nh-h1__gold">Removal Services<svg viewBox="0 0 600 24" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M4 16 C 120 4, 260 22, 380 10 S 560 8, 596 14" stroke="#B08D57" stroke-width="3" stroke-linecap="round"/></svg></span></span></span>
@@ -525,16 +525,16 @@
           From your first box to the last piece of furniture — as trusted movers across the West Midlands, The Royals Removals delivers a stress-free, carefully handled move you can rely on. Your dedicated regional moving company for meticulous and professional care.
         </p>
         <ul class="nh-checks">
-          <li class="nh-fade" style="--d:.9s"><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Fully insured &amp; vetted professional team</span></li>
-          <li class="nh-fade" style="--d:1.02s"><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Free no-obligation quotes in minutes</span></li>
-          <li class="nh-fade" style="--d:1.14s"><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Same-day response &amp; flexible move dates</span></li>
-          <li class="nh-fade" style="--d:1.26s"><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Careful handling &amp; damage protection guarantee</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Fully insured &amp; vetted professional team</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Free no-obligation quotes in minutes</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Same-day response &amp; flexible move dates</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Careful handling &amp; damage protection guarantee</span></li>
         </ul>
-        <div class="nh-ctas nh-fade" style="--d:.79s">
+        <div class="nh-ctas">
           <a href="/get-a-quote/" class="nh-btn nh-btn--ink"><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8C29B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Get a Quote<svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
           <a href="{{whatsapp}}" class="nh-btn nh-btn--ghost" target="_blank"><span class="nh-wa" aria-hidden="true"><svg class="nh-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="position:relative"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413z"/></svg></span>WhatsApp Us</a>
         </div>
-        <div class="nh-badges nh-fade" style="--d:.87s">
+        <div class="nh-badges">
           <a href="https://maps.app.goo.gl/kka4CMmj98foBFqT8?g_st=iw" target="_blank" rel="noopener noreferrer" class="nh-google">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
             <span class="nh-google__name">Google Reviews</span>
@@ -551,7 +551,7 @@
       <div class="nh-visual">
         <div class="nh-arch-wrap">
           <div class="nh-photo">
-            <img src="/images/the-royals-removals-birmingham.webp" alt="The Royals Removals Birmingham" width="1080" height="1350" fetchpriority="high" />
+            <picture><source media="(max-width: 767px)" type="image/avif" srcset="/images/the-royals-removals-birmingham-640.avif" /><source media="(max-width: 767px)" type="image/webp" srcset="/images/the-royals-removals-birmingham-640.webp" /><source type="image/avif" srcset="/images/the-royals-removals-birmingham.avif" /><img src="/images/the-royals-removals-birmingham.webp" alt="The Royals Removals Birmingham" width="960" height="1280" fetchpriority="high" /></picture>
             <span class="nh-photo__frame" aria-hidden="true"></span>
           </div>
         </div>
@@ -838,7 +838,6 @@
       </div>
       <div class="nh-reviews__widget">
         <!-- Elfsight Google Reviews | Untitled Google Reviews -->
-        <script src="https://elfsightcdn.com/platform.js" async></script>
         <div class="elfsight-app-cf0dc61d-cfbd-4c38-8ed3-fda4c2ca02f9" data-elfsight-app-lazy></div>
       </div>
     </div>
@@ -971,6 +970,15 @@
         item.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
+
+    /* Google reviews widget: load its script only when the reviews section is near */
+    (function () {
+      var w = root.querySelector('.nh-reviews__widget'); if (!w) return;
+      var load = function () { if (load.done) return; load.done = true; var s = document.createElement('script'); s.src = 'https://elfsightcdn.com/platform.js'; s.async = true; document.body.appendChild(s); };
+      if (!('IntersectionObserver' in window)) { load(); return; }
+      var wio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { wio.disconnect(); load(); } }, { rootMargin: '1200px 0px' });
+      wio.observe(w);
+    })();
 
     /* Areas map highlight */
     var map = root.querySelector('.nh-map'), label = root.querySelector('.nh-map__label');

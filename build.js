@@ -414,7 +414,14 @@ function buildHomepage() {
     homeAreas: homeAreasHtml(),
     homeFaqItems: homeFaqItemsHtml(homeFaqs),
   };
-  const content = render(tpl, vars);
+  // Compress the homepage's own inline styles (comments and spacing only; rules unchanged)
+  const minifyCss = css => css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+  const content = render(tpl, vars).replace(/<style>([\s\S]*?)<\/style>/, (m, css) => `<style>${minifyCss(css)}</style>`);
   const html = buildPage(content, vars);
   writePage('index.html', html);
 }
