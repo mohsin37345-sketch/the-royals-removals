@@ -1338,6 +1338,7 @@ function buildSupportingPages() {
     const content = render(tpl, vars);
     const html = buildPage(content, vars);
     writePage(`${meta.slug}/index.html`, html);
+
   });
 }
 

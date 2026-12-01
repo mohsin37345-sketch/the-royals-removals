@@ -90,7 +90,132 @@
   </div>
 
   <main id="main">
-      <!-- Breadcrumb -->
+      <style>
+    .qf-optional { margin:4px 0 14px; padding:12px 16px; border-radius:12px; background:rgba(232,160,32,.08); border:1px solid rgba(232,160,32,.3); font-size:.9rem; line-height:1.5; color:#5c544a; }
+    .qf-trust { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin-top:16px; padding-top:14px; border-top:1px solid rgba(26,23,20,.08); font-size:.85rem; color:#5c544a; }
+    .qf-trust b { color:#E8A020; font-weight:400; letter-spacing:1px; }
+    .qf-trust a { font-weight:600; color:#1A1714; text-decoration:underline; text-decoration-color:#25D366; text-decoration-thickness:2px; text-underline-offset:3px; }
+    .fixed-btn--left { display:none !important; }
+    @media (max-width: 767px) {
+      .inner-hero { padding:22px 0 10px !important; min-height:0 !important; }
+      .inner-hero__h1 { font-size:1.9rem !important; margin-bottom:8px !important; }
+      .inner-hero__sub { font-size:.95rem !important; line-height:1.5 !important; margin:0 !important; }
+      .inner-hero + .section, .inner-hero ~ .section { padding-top:12px !important; }
+    }
+    /* ── Quote page in the new homepage design (scoped to .qx; form behaviour unchanged) ── */
+    .qx {
+      --gold-1: #B08D57; --gold-2: #D8C29B; --gold-3: #8C6D3D;
+      --gold-grad: linear-gradient(135deg, #B08D57 0%, #C9A876 100%);
+      --gold-grad-btn: linear-gradient(135deg, #B08D57 0%, #C9A876 100%);
+      --dark: #0E1626; --dark-2: #1E2B45; --mid-grey: #5F646E; --light-grey: #ECE4D6;
+      --border: rgba(14,22,38,.1); --glass-bg: #fff; --glass-border: rgba(14,22,38,.06);
+      --shadow-sm: 0 1px 0 rgba(14,22,38,.04), 0 10px 24px -18px rgba(14,22,38,.3);
+      --shadow-md: 0 1px 0 rgba(14,22,38,.04), 0 20px 40px -24px rgba(14,22,38,.3);
+      --shadow-lg: 0 30px 60px -30px rgba(14,22,38,.35);
+      --shadow-gold: 0 16px 32px -16px rgba(176,141,87,.55);
+      --radius-sm: 14px; --radius-md: 20px; --radius-lg: 28px; --radius-xl: 32px;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --qx-ink: #0E1626; --qx-iv: #F6F1E8; --qx-iv50: #FBF8F3; --qx-champ: #EFE6D5; --qx-gold: #B08D57; --qx-gold-l: #D8C29B; --qx-gold-text: #957443;
+      background: var(--qx-iv50); color: var(--qx-ink);
+    }
+    .qx .breadcrumb-bar { position: relative; z-index: 1; background: transparent; border-bottom: 0; }
+    .qx .gold-text { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--qx-gold-text) !important; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 300; }
+
+    /* Hero */
+    .qx .inner-hero { position: relative; overflow: visible; padding: 64px 0 40px; background: transparent; text-align: left; }
+    .qx { position: relative; overflow: hidden; }
+    .qx .inner-hero::before { content: ""; position: absolute; left: 30%; top: -18rem; width: 34rem; height: 34rem; margin-left: -17rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(216,194,155,.4), rgba(216,194,155,0)); pointer-events: none; }
+    .qx .inner-hero .container { position: relative; }
+    .qx .inner-hero__h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.03em; color: var(--qx-ink); margin: 0 0 18px; }
+    .qx .inner-hero__h1 .gold-text { font-size: inherit; }
+    .qx .inner-hero__sub { max-width: 40rem; margin: 0; font-size: 1.08rem; line-height: 1.7; color: rgba(14,22,38,.7); }
+    .qx .inner-hero + .section, .qx .section { background: transparent; }
+    .qx .inner-hero + .section { padding-top: 24px; }
+    .qx .form-card__title, .qx .form-step__heading { line-height: 1.2; }
+
+    /* Form card */
+    .qx .form-card, .qx .form-card.glass-card { position: relative; background: #fff; border: 1px solid rgba(14,22,38,.05); border-radius: 32px; box-shadow: 0 30px 60px -30px rgba(14,22,38,.35); backdrop-filter: none; }
+    .qx .form-card::before { background: linear-gradient(90deg, var(--qx-gold-l), var(--qx-gold), #8C6D3D) !important; height: 3px !important; border-radius: 32px 32px 0 0; }
+    .qx .form-card__title { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 2rem; letter-spacing: -.01em; color: var(--qx-ink); }
+    .qx .form-card__subtitle { color: rgba(14,22,38,.62); }
+    .qx .form-step__heading { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 1.5rem; color: var(--qx-ink); }
+    .qx .form-step__sub { color: rgba(14,22,38,.62); }
+
+    /* Progress */
+    .qx .form-progress__num { background: var(--qx-iv50); border: 1px solid rgba(14,22,38,.15); color: rgba(14,22,38,.6); font-family: 'Fraunces', Georgia, serif; font-style: italic; }
+    .qx .form-progress__step.active .form-progress__num { background: var(--qx-ink); border-color: var(--qx-ink); color: var(--qx-gold-l); box-shadow: 0 0 0 4px rgba(176,141,87,.18); }
+    .qx .form-progress__step.done .form-progress__num { background: var(--qx-gold); border-color: var(--qx-gold); color: var(--qx-ink); }
+    .qx .form-progress__step.active .form-progress__label { color: var(--qx-ink); }
+    .qx .form-progress__bar-wrap { background: var(--qx-champ); }
+    .qx .form-progress__bar { background: linear-gradient(90deg, var(--qx-gold-l), var(--qx-gold), #8C6D3D); }
+
+    /* Buttons */
+    .qx .btn--gold { background: var(--qx-gold) !important; color: var(--qx-ink) !important; border: 0; border-radius: 999px; box-shadow: none; font-weight: 600; transition: background .3s, box-shadow .35s, transform .3s; }
+    .qx .btn--gold:hover { background: var(--qx-gold-l) !important; box-shadow: 0 16px 32px -16px rgba(14,22,38,.55); transform: none; }
+    .qx .btn--outline { background: transparent; border: 1px solid rgba(14,22,38,.15); color: var(--qx-ink); border-radius: 999px; }
+    .qx .btn--outline:hover { background: var(--qx-ink); border-color: var(--qx-ink); color: var(--qx-iv); }
+
+    /* Choice cards */
+    .qx .service-select-card__inner, .qx .additional-service-card__inner, .qx .piano-type-card__inner, .qx .move-date-option__label { background: #fff; border: 1px solid rgba(14,22,38,.1); border-radius: 16px; box-shadow: none; }
+    .qx .service-select-card__inner:hover, .qx .additional-service-card__inner:hover, .qx .piano-type-card__inner:hover { border-color: var(--qx-gold); box-shadow: 0 1px 0 rgba(14,22,38,.04), 0 20px 40px -24px rgba(14,22,38,.25); }
+    .qx .service-select-card input:checked + .service-select-card__inner,
+    .qx .additional-service-card input:checked + .additional-service-card__inner,
+    .qx .piano-type-card input:checked + .piano-type-card__inner { border-color: var(--qx-gold); background: rgba(176,141,87,.07); box-shadow: 0 0 0 2px var(--qx-gold); }
+    .qx .service-select-card__label, .qx .additional-service-card__label { color: var(--qx-ink); font-weight: 600; }
+    .qx .move-details__section { background: #fff; border: 1px solid rgba(14,22,38,.07); border-radius: 22px; }
+    .qx .move-details__section-title { font-family: 'Fraunces', Georgia, serif; font-weight: 400; color: var(--qx-ink); }
+
+    /* Fields */
+    .qx .form-input, .qx .form-select { border: 1px solid #E3DACB; border-radius: 14px; background-color: #fff; color: var(--qx-ink); }
+    .qx .form-input:focus, .qx .form-select:focus { border-color: var(--qx-gold); box-shadow: 0 0 0 3px rgba(176,141,87,.18); outline: none; }
+    .qx .form-label { color: var(--qx-ink); font-weight: 600; }
+    .qx .req { color: var(--qx-gold-text); }
+
+    /* Item lists */
+    .qx .inventory-room-tab { border-radius: 14px; }
+    .qx .inventory-room-tab.active { background: var(--qx-ink); border-color: var(--qx-ink); }
+    .qx .inventory-room-tab.active .inventory-room-tab__label { color: var(--qx-iv); }
+    .qx .inventory-item__add:hover { color: var(--qx-ink); background: rgba(176,141,87,.12); }
+
+    /* Sidebar: dark card */
+    .qx .quote-page-sidebar .glass-card { background: var(--qx-ink) !important; color: var(--qx-iv); border: 0; border-radius: 32px; box-shadow: 0 30px 60px -30px rgba(14,22,38,.45); backdrop-filter: none; }
+    .qx .quote-page-sidebar h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 1.6rem; color: var(--qx-iv); }
+    .qx .quote-page-sidebar .sidebar-benefits li { color: rgba(246,241,232,.82); border-color: rgba(246,241,232,.1); }
+    .qx .quote-page-sidebar hr { border-color: rgba(246,241,232,.12) !important; }
+    .qx .quote-page-sidebar strong { color: var(--qx-iv); }
+    .qx .quote-page-sidebar p { color: rgba(246,241,232,.7) !important; }
+    .qx .quote-page-sidebar .sidebar-trust-badge__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(176,141,87,.18); box-shadow: inset 0 0 0 1px rgba(176,141,87,.4); font-size: 1.1rem; }
+    .qx .quote-page-sidebar .btn--gold { width: 100%; }
+
+    /* Optional note and reassurance row */
+    .qx .qf-optional { background: rgba(176,141,87,.08); border-color: rgba(176,141,87,.3); color: rgba(14,22,38,.72); }
+    .qx .qf-trust { border-top-color: rgba(14,22,38,.08); color: rgba(14,22,38,.68); }
+    .qx .qf-trust b { color: var(--qx-gold); }
+    @media (max-width: 767px) {
+      .qx .inner-hero { padding: 22px 0 10px !important; }
+      .qx .inner-hero__h1 { font-size: 2.3rem !important; }
+    }
+
+    /* ── Step-by-step form: drawn icons, larger tiles, step label, live summary ── */
+    .qx .qx-ic { display: grid !important; place-items: center; width: 44px !important; height: 44px !important; border-radius: 12px; background: var(--qx-ink); color: var(--qx-gold-l); font-size: 0 !important; flex-shrink: 0; }
+    .qx .move-details__section-icon.qx-ic { width: 36px !important; height: 36px !important; border-radius: 10px; }
+    .qx .move-details__section-icon.qx-ic svg { width: 18px; height: 18px; }
+    .qx .additional-service-card__icon.qx-ic { width: 36px !important; height: 36px !important; }
+    .qx .additional-service-card__icon.qx-ic svg { width: 18px; height: 18px; }
+    @media (min-width: 700px) {
+      .qx #serviceSelectGrid { grid-template-columns: repeat(3, 1fr) !important; }
+      .qx .service-select-card__inner { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; min-height: 128px; }
+    }
+    .qx .service-select-card input:checked + .service-select-card__inner .qx-ic { background: var(--qx-gold); color: var(--qx-ink); }
+    .qx .qx-steplabel { margin: 0 0 10px; text-align: center; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: .95rem; color: var(--qx-gold-text); }
+    .qx .qx-summary { margin: 14px 0 0; padding: 10px 16px; border-radius: 12px; background: var(--qx-iv50); border: 1px solid rgba(14,22,38,.06); font-size: .88rem; color: rgba(14,22,38,.75); text-align: center; }
+    .qx .qx-summary b { color: var(--qx-ink); }
+    .qx .form-step.active { animation: qx-step .45s cubic-bezier(.22,1,.36,1); }
+    @keyframes qx-step { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .qx .form-step.active { animation: none; } }
+  </style>
+<div class="qx">
+  <!-- Breadcrumb -->
   <section class="breadcrumb-bar">
     <div class="container">
       <nav aria-label="Breadcrumb">
@@ -105,7 +230,7 @@
     <section class="inner-hero">
     <div class="container">
       <h1 class="inner-hero__h1">Get Your Free <span class="gold-text">Quote</span></h1>
-      <p class="inner-hero__sub">Select your service, share your details, and we'll get back to you within 15 minutes. No obligation, no hidden fees.</p>
+      <p class="inner-hero__sub">Select your service, share your details, and we'll get back to you within 15 minutes. No obligation, and your quote is fixed once agreed.</p>
     </div>
   </section>
 
@@ -119,6 +244,7 @@
               <p class="form-card__subtitle">Whatever you're moving, we've got a van for that.</p>
             </div>
 
+            <p class="qx-steplabel" id="qxStepLabel" aria-live="polite"></p>
             <div class="form-progress">
               <div class="form-progress__steps" id="progressSteps">
                 <div class="form-progress__step active" data-step="1">
@@ -280,9 +406,10 @@
               <div class="form-progress__bar-wrap">
                 <div class="form-progress__bar" id="progressBar"></div>
               </div>
+            <p class="qx-summary" id="qxSummary" hidden></p>
             </div>
 
-            <form id="quoteForm" novalidate>
+            <form id="quoteForm" novalidate data-quick="1">
               <!-- STEP 1: Service Selection -->
               <div class="form-step active" id="step-1">
                 <h3 class="form-step__heading">What do you need help with?</h3>
@@ -291,77 +418,70 @@
                   <label class="service-select-card">
                     <input type="radio" name="service" value="House removals" />
                     <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">🏠</span>
+                      <span class="service-select-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
                       <span class="service-select-card__label">House removals</span>
                     </span>
                   </label>
                   <label class="service-select-card">
                     <input type="radio" name="service" value="Furniture & appliance delivery" />
                     <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">🛋️</span>
+                      <span class="service-select-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg></span>
                       <span class="service-select-card__label">Furniture & appliance delivery</span>
                     </span>
                   </label>
                   <label class="service-select-card">
                     <input type="radio" name="service" value="Office removals" />
                     <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">🏢</span>
+                      <span class="service-select-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>
                       <span class="service-select-card__label">Office removals</span>
                     </span>
                   </label>
                   <label class="service-select-card">
                     <input type="radio" name="service" value="Storage services" />
                     <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">📦</span>
+                      <span class="service-select-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
                       <span class="service-select-card__label">Storage services</span>
                     </span>
                   </label>
                   <label class="service-select-card">
                     <input type="radio" name="service" value="Man and van" />
                     <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">🚐</span>
+                      <span class="service-select-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
                       <span class="service-select-card__label">Man and van</span>
                     </span>
                   </label>
                   <label class="service-select-card">
                     <input type="radio" name="service" value="Packing services" />
                     <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">🗃️</span>
+                      <span class="service-select-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9M10 14h4"/></svg></span>
                       <span class="service-select-card__label">Packing services</span>
                     </span>
                   </label>
                   <label class="service-select-card">
                     <input type="radio" name="service" value="Student removals" />
                     <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">🎓</span>
+                      <span class="service-select-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
                       <span class="service-select-card__label">Student removals</span>
                     </span>
                   </label>
                   <label class="service-select-card">
                     <input type="radio" name="service" value="Commercial removals" />
                     <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">🏭</span>
+                      <span class="service-select-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20V9l6 4V9l6 4V4h6v16z"/><path d="M6 17h2M11 17h2M16 17h2"/></svg></span>
                       <span class="service-select-card__label">Commercial removals</span>
                     </span>
                   </label>
                   <label class="service-select-card">
                     <input type="radio" name="service" value="Equipment & machinery" />
                     <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">⚙️</span>
+                      <span class="service-select-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
                       <span class="service-select-card__label">Equipment & machinery</span>
-                    </span>
-                  </label>
-                  <label class="service-select-card">
-                    <input type="radio" name="service" value="Clearance" />
-                    <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">🧹</span>
-                      <span class="service-select-card__label">Clearance</span>
                     </span>
                   </label>
                   <label class="service-select-card">
                     <input type="radio" name="service" value="Piano delivery" />
                     <span class="service-select-card__inner">
-                      <span class="service-select-card__icon">🎹</span>
+                      <span class="service-select-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6 6v7M10 6v7M14 6v7M18 6v7"/></svg></span>
                       <span class="service-select-card__label">Piano delivery</span>
                     </span>
                   </label>
@@ -379,7 +499,7 @@
                   <!-- Pickup -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📍</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
                       Pickup Details
                     </h3>
                     <div class="move-details__fields">
@@ -413,7 +533,7 @@
                   <!-- Delivery -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📦</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
                       Delivery Details
                     </h3>
                     <div class="move-details__fields">
@@ -455,7 +575,7 @@
                 <!-- Additional Services Section (Furniture) -->
                 <div class="move-details__section" id="furnitureAdditionalServicesSection">
                   <h3 class="move-details__section-title">
-                    <span class="move-details__section-icon">💼</span>
+                    <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg></span>
                     Additional services <span class="req" style="color: var(--mid-grey); font-size: 0.85rem; font-weight: normal; margin-left: 5px;">(optional)</span>
                   </h3>
                   <p class="form-step__sub" style="margin-bottom:12px;">Select the services you need (you can choose multiple)</p>
@@ -463,36 +583,22 @@
                     <label class="additional-service-card">
                       <input type="checkbox" name="furnitureAdditionalServices" value="Packing" />
                       <span class="additional-service-card__inner">
-                        <span class="additional-service-card__icon">📦</span>
+                        <span class="additional-service-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
                         <span class="additional-service-card__label">Packing</span>
-                      </span>
-                    </label>
-                    <label class="additional-service-card">
-                      <input type="checkbox" name="furnitureAdditionalServices" value="Unpacking" />
-                      <span class="additional-service-card__inner">
-                        <span class="additional-service-card__icon">📭</span>
-                        <span class="additional-service-card__label">Unpacking</span>
                       </span>
                     </label>
                     <label class="additional-service-card">
                       <input type="checkbox" name="furnitureAdditionalServices" value="Dismantling & Reassembly" />
                       <span class="additional-service-card__inner">
-                        <span class="additional-service-card__icon">🔧</span>
+                        <span class="additional-service-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L4 12l8-8z"/></svg></span>
                         <span class="additional-service-card__label">Dismantling &amp; Reassembly</span>
                       </span>
                     </label>
                     <label class="additional-service-card">
                       <input type="checkbox" name="furnitureAdditionalServices" value="Storage" />
                       <span class="additional-service-card__inner">
-                        <span class="additional-service-card__icon">🏬</span>
+                        <span class="additional-service-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-6 9 6v12H3z"/><path d="M7 21v-8h10v8M7 17h10"/></svg></span>
                         <span class="additional-service-card__label">Storage</span>
-                      </span>
-                    </label>
-                    <label class="additional-service-card">
-                      <input type="checkbox" name="furnitureAdditionalServices" value="Cleaning" />
-                      <span class="additional-service-card__inner">
-                        <span class="additional-service-card__icon">🧹</span>
-                        <span class="additional-service-card__label">Cleaning</span>
                       </span>
                     </label>
                   </div>
@@ -514,6 +620,7 @@
                   <!-- The Javascript will render the search input, category dropdowns, and selected item summary here -->
                 </div>
 
+                <p class="qf-optional"><span aria-hidden="true">💡</span> Adding items is optional. Press <strong>Next</strong> to skip, and tell us what is moving when we call.</p>
                 <div class="form-step__error hidden" id="err-furniture-2">Please add at least one item to proceed.</div>
                 <div class="form-step__actions">
                   <button type="button" class="btn btn--outline step-back">← Back</button>
@@ -527,7 +634,7 @@
                   <!-- Pickup Section -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📍</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
                       Pickup details
                     </h3>
                     <div class="move-details__fields">
@@ -581,7 +688,7 @@
                   <!-- Delivery Section -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📦</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
                       Delivery details
                     </h3>
                     <div class="move-details__fields">
@@ -635,7 +742,7 @@
                   <!-- Additional Services Section -->
                   <div class="move-details__section" id="additionalServicesSection">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">💼</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg></span>
                       Additional services <span class="req" style="color: var(--mid-grey); font-size: 0.85rem; font-weight: normal; margin-left: 5px;">(optional)</span>
                     </h3>
                     <p class="form-step__sub" style="margin-bottom:12px;">Select the services you need (you can choose multiple)</p>
@@ -643,36 +750,22 @@
                       <label class="additional-service-card">
                         <input type="checkbox" name="additionalServices" value="Packing" />
                         <span class="additional-service-card__inner">
-                          <span class="additional-service-card__icon">📦</span>
+                          <span class="additional-service-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
                           <span class="additional-service-card__label">Packing</span>
-                        </span>
-                      </label>
-                      <label class="additional-service-card">
-                        <input type="checkbox" name="additionalServices" value="Unpacking" />
-                        <span class="additional-service-card__inner">
-                          <span class="additional-service-card__icon">📭</span>
-                          <span class="additional-service-card__label">Unpacking</span>
                         </span>
                       </label>
                       <label class="additional-service-card">
                         <input type="checkbox" name="additionalServices" value="Dismantling & Reassembly" />
                         <span class="additional-service-card__inner">
-                          <span class="additional-service-card__icon">🔧</span>
+                          <span class="additional-service-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L4 12l8-8z"/></svg></span>
                           <span class="additional-service-card__label">Dismantling &amp; Reassembly</span>
                         </span>
                       </label>
                       <label class="additional-service-card">
                         <input type="checkbox" name="additionalServices" value="Storage" />
                         <span class="additional-service-card__inner">
-                          <span class="additional-service-card__icon">🏬</span>
+                          <span class="additional-service-card__icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-6 9 6v12H3z"/><path d="M7 21v-8h10v8M7 17h10"/></svg></span>
                           <span class="additional-service-card__label">Storage</span>
-                        </span>
-                      </label>
-                      <label class="additional-service-card">
-                        <input type="checkbox" name="additionalServices" value="Cleaning" />
-                        <span class="additional-service-card__inner">
-                          <span class="additional-service-card__icon">🧹</span>
-                          <span class="additional-service-card__label">Cleaning</span>
                         </span>
                       </label>
                     </div>
@@ -682,7 +775,7 @@
                   <!-- Move Date Section -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📅</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
                       Estimated move date
                     </h3>
                     <div class="move-date-options">
@@ -1105,6 +1198,7 @@
                   <span>💡 You can add or modify items till 24 hours before your move</span>
                 </div>
 
+                <p class="qf-optional"><span aria-hidden="true">💡</span> Adding items is optional. Press <strong>Next</strong> to skip, and tell us what is moving when we call.</p>
                 <div class="form-step__error hidden" id="err-3">Please add at least one item to your inventory.</div>
                 <div class="form-step__actions">
                   <button type="button" class="btn btn--outline step-back">← Back</button>
@@ -1140,6 +1234,7 @@
                     <span class="btn__loader hidden" id="btnLoaderSimple">Sending…</span>
                   </button>
                 </div>
+                <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="https://wa.me/447345624506" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
               </div>
 
               <!-- STEP 4: Contact Details (House Removals) -->
@@ -1166,6 +1261,7 @@
                     <span class="btn__loader hidden" id="btnLoader">Sending…</span>
                   </button>
                 </div>
+                <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="https://wa.me/447345624506" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
               </div>
 
               <!-- PIANO STEP 1: Piano Type + Addresses -->
@@ -1177,7 +1273,7 @@
                   <!-- Piano Type Selection -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">🎹</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6 6v7M10 6v7M14 6v7M18 6v7"/></svg></span>
                       Select Your Piano Type
                     </h3>
                     <div class="piano-type-grid" id="pianoTypeGrid">
@@ -1228,7 +1324,7 @@
                   <!-- Pickup -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📍</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
                       Pickup Details
                     </h3>
                     <div class="move-details__fields">
@@ -1262,7 +1358,7 @@
                   <!-- Delivery -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📦</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
                       Delivery Details
                     </h3>
                     <div class="move-details__fields">
@@ -1325,6 +1421,7 @@
                     <span class="btn__loader hidden" id="btnLoaderPiano">Sending…</span>
                   </button>
                 </div>
+                <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="https://wa.me/447345624506" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
               </div>
 
               <!-- OFFICE STEP 1: Pickup & Delivery Addresses -->
@@ -1336,7 +1433,7 @@
                   <!-- Pickup -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📍</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
                       Pickup Details
                     </h3>
                     <div class="move-details__fields">
@@ -1370,7 +1467,7 @@
                   <!-- Delivery -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📦</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
                       Delivery Details
                     </h3>
                     <div class="move-details__fields">
@@ -1418,6 +1515,7 @@
                   <!-- The Javascript will render the category tabs, items, and selected items summary here -->
                 </div>
 
+                <p class="qf-optional"><span aria-hidden="true">💡</span> Adding items is optional. Press <strong>Next</strong> to skip, and tell us what is moving when we call.</p>
                 <div class="form-step__error hidden" id="err-office-2">Please add at least one item to proceed.</div>
                 <div class="form-step__actions">
                   <button type="button" class="btn btn--outline step-back">← Back</button>
@@ -1449,6 +1547,7 @@
                     <span class="btn__loader hidden" id="btnLoaderOffice">Sending…</span>
                   </button>
                 </div>
+                <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="https://wa.me/447345624506" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
               </div>
 
               <!-- PACKING STEP 1: Pickup & Delivery Addresses -->
@@ -1460,7 +1559,7 @@
                   <!-- Pickup -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📍</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
                       Pickup Details
                     </h3>
                     <div class="move-details__fields">
@@ -1494,7 +1593,7 @@
                   <!-- Delivery -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📦</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
                       Delivery Details
                     </h3>
                     <div class="move-details__fields">
@@ -1542,6 +1641,7 @@
                   <!-- JS renders the categories, items, and summary -->
                 </div>
 
+                <p class="qf-optional"><span aria-hidden="true">💡</span> Adding items is optional. Press <strong>Next</strong> to skip, and tell us what is moving when we call.</p>
                 <div class="form-step__error hidden" id="err-packing-2">Please add at least one item to proceed.</div>
                 <div class="form-step__actions">
                   <button type="button" class="btn btn--outline step-back">← Back</button>
@@ -1573,6 +1673,7 @@
                     <span class="btn__loader hidden" id="btnLoaderPacking">Sending…</span>
                   </button>
                 </div>
+                <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="https://wa.me/447345624506" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
               </div>
 
               <!-- EQUIP STEP 1: Pickup & Delivery Addresses -->
@@ -1584,7 +1685,7 @@
                   <!-- Pickup -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📍</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
                       Pickup Details
                     </h3>
                     <div class="move-details__fields">
@@ -1618,7 +1719,7 @@
                   <!-- Delivery -->
                   <div class="move-details__section">
                     <h3 class="move-details__section-title">
-                      <span class="move-details__section-icon">📦</span>
+                      <span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
                       Delivery Details
                     </h3>
                     <div class="move-details__fields">
@@ -1666,6 +1767,7 @@
                   <!-- JS renders the categories, items, and summary -->
                 </div>
 
+                <p class="qf-optional"><span aria-hidden="true">💡</span> Adding items is optional. Press <strong>Next</strong> to skip, and tell us what is moving when we call.</p>
                 <div class="form-step__error hidden" id="err-equip-2">Please add at least one item to proceed.</div>
                 <div class="form-step__actions">
                   <button type="button" class="btn btn--outline step-back">← Back</button>
@@ -1697,6 +1799,7 @@
                     <span class="btn__loader hidden" id="btnLoaderEquip">Sending…</span>
                   </button>
                 </div>
+                <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="https://wa.me/447345624506" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
               </div>
 
               <!-- STORAGE STEP 1: Pickup & Delivery -->
@@ -1705,7 +1808,7 @@
                 <p class="form-step__sub">Tell us your pickup and storage delivery locations</p>
                 <div class="move-details">
                   <div class="move-details__section">
-                    <h3 class="move-details__section-title"><span class="move-details__section-icon">📍</span> Pickup Details</h3>
+                    <h3 class="move-details__section-title"><span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span> Pickup Details</h3>
                     <div class="move-details__fields">
                       <div class="form-field">
                         <label for="storagePickupAddress" class="form-label">Enter postcode or address <span class="req">*</span></label>
@@ -1734,7 +1837,7 @@
                     </label>
                   </div>
                   <div class="move-details__section">
-                    <h3 class="move-details__section-title"><span class="move-details__section-icon">📦</span> Delivery Details</h3>
+                    <h3 class="move-details__section-title"><span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span> Delivery Details</h3>
                     <div class="move-details__fields">
                       <div class="form-field">
                         <label for="storageDeliveryAddress" class="form-label">Enter postcode or address <span class="req">*</span></label>
@@ -1775,6 +1878,7 @@
                 <h3 class="form-step__heading">What are you storing?</h3>
                 <p class="form-step__sub">Add items you need storing for an accurate quote</p>
                 <div class="furniture-inventory" id="storageInventoryApp"></div>
+                <p class="qf-optional"><span aria-hidden="true">💡</span> Adding items is optional. Press <strong>Next</strong> to skip, and tell us what is moving when we call.</p>
                 <div class="form-step__error hidden" id="err-storage-2">Please add at least one item to proceed.</div>
                 <div class="form-step__actions">
                   <button type="button" class="btn btn--outline step-back">← Back</button>
@@ -1806,6 +1910,7 @@
                     <span class="btn__loader hidden" id="btnLoaderStorage">Sending…</span>
                   </button>
                 </div>
+                <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="https://wa.me/447345624506" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
               </div>
 
               <!-- CLEARANCE STEP 1: Pickup & Delivery -->
@@ -1814,7 +1919,7 @@
                 <p class="form-step__sub">Tell us the pickup and delivery locations</p>
                 <div class="move-details">
                   <div class="move-details__section">
-                    <h3 class="move-details__section-title"><span class="move-details__section-icon">📍</span> Pickup Details</h3>
+                    <h3 class="move-details__section-title"><span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span> Pickup Details</h3>
                     <div class="move-details__fields">
                       <div class="form-field">
                         <label for="clearPickupAddress" class="form-label">Enter postcode or address <span class="req">*</span></label>
@@ -1843,7 +1948,7 @@
                     </label>
                   </div>
                   <div class="move-details__section">
-                    <h3 class="move-details__section-title"><span class="move-details__section-icon">📦</span> Delivery Details</h3>
+                    <h3 class="move-details__section-title"><span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span> Delivery Details</h3>
                     <div class="move-details__fields">
                       <div class="form-field">
                         <label for="clearDeliveryAddress" class="form-label">Enter postcode or address <span class="req">*</span></label>
@@ -1915,6 +2020,7 @@
                     <span class="btn__loader hidden" id="btnLoaderClear">Sending…</span>
                   </button>
                 </div>
+                <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="https://wa.me/447345624506" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
               </div>
 
               <!-- COMMERCIAL STEP 1: Pickup & Delivery -->
@@ -1923,7 +2029,7 @@
                 <p class="form-step__sub">Tell us the pickup and delivery locations</p>
                 <div class="move-details">
                   <div class="move-details__section">
-                    <h3 class="move-details__section-title"><span class="move-details__section-icon">📍</span> Pickup Details</h3>
+                    <h3 class="move-details__section-title"><span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span> Pickup Details</h3>
                     <div class="move-details__fields">
                       <div class="form-field">
                         <label for="commPickupAddress" class="form-label">Enter postcode or address <span class="req">*</span></label>
@@ -1952,7 +2058,7 @@
                     </label>
                   </div>
                   <div class="move-details__section">
-                    <h3 class="move-details__section-title"><span class="move-details__section-icon">📦</span> Delivery Details</h3>
+                    <h3 class="move-details__section-title"><span class="move-details__section-icon qx-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span> Delivery Details</h3>
                     <div class="move-details__fields">
                       <div class="form-field">
                         <label for="commDeliveryAddress" class="form-label">Enter postcode or address <span class="req">*</span></label>
@@ -1993,6 +2099,7 @@
                 <h3 class="form-step__heading">What are you moving?</h3>
                 <p class="form-step__sub">Add items for your commercial move so we can give you an accurate quote</p>
                 <div class="furniture-inventory" id="commInventoryApp"></div>
+                <p class="qf-optional"><span aria-hidden="true">💡</span> Adding items is optional. Press <strong>Next</strong> to skip, and tell us what is moving when we call.</p>
                 <div class="form-step__error hidden" id="err-comm-2">Please add at least one item to proceed.</div>
                 <div class="form-step__actions">
                   <button type="button" class="btn btn--outline step-back">← Back</button>
@@ -2024,6 +2131,7 @@
                     <span class="btn__loader hidden" id="btnLoaderComm">Sending…</span>
                   </button>
                 </div>
+                <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="https://wa.me/447345624506" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
               </div>
 
               <!-- STUDENT STEP: Moving from/to + Contact -->
@@ -2085,6 +2193,7 @@
                     <span class="btn__loader hidden" id="btnLoaderStudent">Sending…</span>
                   </button>
                 </div>
+                <div class="qf-trust"><span><b aria-hidden="true">★★★★★</b> 5.0 on Google</span><span>Fully insured up to £50,000</span><span>We reply within 15 minutes</span><a href="https://wa.me/447345624506" target="_blank" rel="noopener">Prefer to message? WhatsApp us</a></div>
               </div>
 
               <!-- SUCCESS STATE -->
@@ -2103,7 +2212,7 @@
                     <div class="quote-success__option quote-success__option--highlighted">
                       <div class="quote-success__option-icon">⚡</div>
                       <h4>Need It Quicker?</h4>
-                      <p>Call us directly for an <strong>instant quote</strong> right now:</p>
+                      <p>Call us directly for a <strong>quote over the phone</strong> right now:</p>
                       <a href="tel:+447345624506" class="btn btn--gold btn--full quote-success__phone-btn">
                         📞 07345 624506
                       </a>
@@ -2131,9 +2240,9 @@
             <h3>Why Choose Us?</h3>
             <ul class="sidebar-benefits">
               <li>✓ Free, no-obligation quote</li>
-              <li>✓ Response in 10–15 minutes</li>
+              <li>✓ Reply within 15 minutes</li>
               <li>✓ Fully insured moves</li>
-              <li>✓ Transparent pricing</li>
+              <li>✓ Fixed quote once agreed</li>
               <li>✓ Professional, experienced team</li>
               <li>✓ 7 days a week availability</li>
             </ul>
@@ -2150,20 +2259,45 @@
                 <span class="sidebar-trust-badge__icon">⭐</span>
                 <div>
                   <strong>5-Star Rated</strong>
-                  <p style="font-size: 0.8rem; color: var(--mid-grey); margin-top: 2px;">Trusted by hundreds of customers</p>
+                  <p style="font-size: 0.8rem; color: var(--mid-grey); margin-top: 2px;">5.0 on Google</p>
                 </div>
               </div>
             </div>
             <hr style="border-color:rgba(191,155,48,0.2);margin:1.5rem 0;" />
             <h3>Need Help Now?</h3>
-            <p style="margin-bottom:1rem;">Call us directly for an instant quote:</p>
+            <p style="margin-bottom:1rem;">Call us directly for a quote over the phone:</p>
             <a href="tel:+447345624506" class="btn btn--gold btn--full">📞 07345 624506</a>
           </div>
         </div>
       </div>
     </div>
   </section>
+</div>
 
+  <script>
+  (function () {
+    var form = document.getElementById('quoteForm'); if (!form) return;
+    var label = document.getElementById('qxStepLabel'), sum = document.getElementById('qxSummary');
+    function visibleSteps() { return Array.prototype.filter.call(document.querySelectorAll('.form-progress__step'), function (s) { return s.offsetParent !== null; }); }
+    function updLabel() {
+      var vs = visibleSteps(), i = vs.findIndex(function (s) { return s.classList.contains('active'); });
+      label.textContent = (vs.length > 1 && i >= 0) ? 'Step ' + (i + 1) + ' of ' + vs.length : '';
+    }
+    function val(sel) { var e = form.querySelector(sel); return e && e.value ? e.value.trim() : ''; }
+    function updSum() {
+      var svc = form.querySelector('input[name="service"]:checked'), parts = [];
+      if (svc) parts.push('<b>' + svc.value + '</b>');
+      var a = val('#pickupAddress') || val('#furniturePickupAddress'), b = val('#deliveryAddress') || val('#furnitureDeliveryAddress');
+      if (a || b) parts.push((a || '…') + ' → ' + (b || '…'));
+      var size = val('#pickupPropertyType'); if (size) parts.push(size);
+      var d = val('#moveDate'); if (d) parts.push(new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
+      sum.hidden = parts.length < 2; sum.innerHTML = 'Your move: ' + parts.join(' · ');
+    }
+    new MutationObserver(updLabel).observe(document.getElementById('progressSteps'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+    form.addEventListener('input', updSum); form.addEventListener('change', function () { updSum(); setTimeout(updLabel, 50); });
+    updLabel();
+  })();
+  </script>
 
   </main>
     <footer class="rf">
@@ -2300,6 +2434,6 @@
   </script>
 
 
-  <script src="/script.js?v=20261126-1"></script>
+  <script src="/script.js?v=20261201-1"></script>
 </body>
 </html>
