@@ -4504,21 +4504,107 @@
   {
     "slug": "bromsgrove",
     "name": "Bromsgrove",
-    "h1": "Expert House Removals in Bromsgrove",
-    "metaTitle": "Expert House Removals Bromsgrove | The Royals Removals",
-    "metaDescription": "Expert house removals in Bromsgrove. Premium, fully insured movers at affordable prices. Professional care for every move. Free quotes from The Royals Removals.",
+    "customTemplate": "area-bromsgrove.html",
+    "faqHeadings": true,
+    "h1": "House Removals in Bromsgrove",
+    "metaTitle": "House Removals Bromsgrove, Worcestershire | The Royals Removals",
+    "metaDescription": "Fully insured house removals in Bromsgrove, Worcestershire (B60, B61). Fixed quotes, packing and storage, 7 days a week. Call The Royals Removals: 07345 624506.",
     "primaryKeyword": "house removals bromsgrove",
     "secondaryKeywords": [
       "removals bromsgrove",
-      "expert removals bromsgrove",
+      "removals bromsgrove worcestershire",
       "removal company bromsgrove",
-      "affordable movers bromsgrove",
-      "best removals bromsgrove"
+      "removal companies in bromsgrove",
+      "house movers bromsgrove",
+      "man and van bromsgrove",
+      "house removals b60",
+      "house removals b61"
     ],
-    "intro": "Moving in Bromsgrove requires local expertise. Our removal services are tailored to the unique landscape of the area. We understand the local routing and typical property styles, ensuring your move is seamless and efficient.",
-    "children": [],
-    "regionLandscape": "Bromsgrove sits perfectly between Birmingham and Worcester, offering fantastic links via the M5 and M42. The town centre can be busy, particularly around the high street, but the surrounding residential roads are generally wide and accommodate removal vans easily. We always map the best routes to avoid rush-hour bottlenecks on the A38.",
-    "propertyTypeSummary": "The mix of properties in Bromsgrove is vast. We move clients in and out of Victorian red-brick terraces near the town centre, traditional 1930s semis, and sprawling modern developments in the Aston Fields and Oakalls areas. Larger detached properties in the surrounding villages are also a common request."
+    "dateModified": "2026-12-01",
+    "primaryImage": "/images/house-removals-walmley-van-loading.jpg",
+    "areaServed": [
+      {
+        "@type": "Place",
+        "name": "Bromsgrove",
+        "containedInPlace": {
+          "@type": "AdministrativeArea",
+          "name": "Worcestershire"
+        }
+      },
+      {
+        "@type": "Place",
+        "name": "Barnt Green",
+        "url": "https://theroyalsremovals.co.uk/areas/barnt-green/"
+      },
+      {
+        "@type": "Place",
+        "name": "Wythall",
+        "url": "https://theroyalsremovals.co.uk/areas/wythall/"
+      },
+      {
+        "@type": "Place",
+        "name": "Hollywood",
+        "url": "https://theroyalsremovals.co.uk/areas/hollywood/"
+      },
+      {
+        "@type": "Place",
+        "name": "Alvechurch",
+        "url": "https://theroyalsremovals.co.uk/areas/redditch/alvechurch/"
+      }
+    ],
+    "hasPart": [
+      {
+        "@type": "WebPage",
+        "name": "Removals in Barnt Green",
+        "url": "https://theroyalsremovals.co.uk/areas/barnt-green/"
+      },
+      {
+        "@type": "WebPage",
+        "name": "Removals in Wythall",
+        "url": "https://theroyalsremovals.co.uk/areas/wythall/"
+      },
+      {
+        "@type": "WebPage",
+        "name": "Removals in Hollywood",
+        "url": "https://theroyalsremovals.co.uk/areas/hollywood/"
+      },
+      {
+        "@type": "WebPage",
+        "name": "Removals in Alvechurch",
+        "url": "https://theroyalsremovals.co.uk/areas/redditch/alvechurch/"
+      }
+    ],
+    "customFaqs": [
+      {
+        "q": "How much do house removals cost in Bromsgrove?",
+        "a": "<strong>House removals in Bromsgrove cost £400 – £700 for a 1-bed home up to £1,400 – £2,500+ for 5 bedrooms or more, on a local move.</strong> A 3-bed house is £800 – £1,400, and man and van hire runs at £40 – £60 an hour for 1 man, or £60 – £95 an hour for 2."
+      },
+      {
+        "q": "Do you cover villages around Bromsgrove like Barnt Green and Alvechurch?",
+        "a": "<strong>Yes.</strong> We move homes in Barnt Green, Alvechurch, Catshill, Blackwell and Hagley, as well as across the town itself. Our page on <a href=\"/areas/barnt-green/\">removals in Barnt Green</a> covers that village in more detail."
+      },
+      {
+        "q": "Do you offer packing and storage in Bromsgrove?",
+        "a": "<strong>Yes.</strong> You can choose fragile-only packing (£80 – £200), full packing (£200 – £800+) or partial packing (£100 – £300). Storage is charged monthly: small £80 – £150, medium £100 – £200, large £200 – £400. <a href=\"/prices/\">Compare packing and storage prices</a>."
+      },
+      {
+        "q": "Can you move me from Bromsgrove to anywhere in the UK?",
+        "a": "<strong>Yes.</strong> Anything beyond 50 miles (80 km) gets its own price on the quote, and shorter moves use the local price table."
+      },
+      {
+        "q": "Are your removals fully insured?",
+        "a": "<strong>Yes.</strong> Public liability insurance runs to £5 million, and GIT cover protects each move up to £50,000."
+      },
+      {
+        "q": "How far in advance should I book removals in Bromsgrove?",
+        "a": "<strong>2–4 weeks ahead is the recommended booking time.</strong> Short-notice removals in Bromsgrove are possible whenever a crew is available, and quotes are sent within 15 minutes."
+      },
+      {
+        "q": "Do I need a parking permit for the removal van in Bromsgrove?",
+        "a": "<strong>No, not if the van can use a driveway.</strong> On a restricted road, apply to Bromsgrove District Council for a <a href=\"https://www.bromsgrove.gov.uk/residents/my-place/parking/parking-dispensations/\" rel=\"noopener\">parking dispensation</a> first."
+      }
+    ],
+    "children": []
   },
   {
     "slug": "wythall",
