@@ -10,7 +10,101 @@
       .inner-hero__sub { font-size:.95rem !important; line-height:1.5 !important; margin:0 !important; }
       .inner-hero + .section, .inner-hero ~ .section { padding-top:12px !important; }
     }
+    /* ── Quote page in the new homepage design (scoped to .qx; form behaviour unchanged) ── */
+    .qx {
+      --gold-1: #B08D57; --gold-2: #D8C29B; --gold-3: #8C6D3D;
+      --gold-grad: linear-gradient(135deg, #B08D57 0%, #C9A876 100%);
+      --gold-grad-btn: linear-gradient(135deg, #B08D57 0%, #C9A876 100%);
+      --dark: #0E1626; --dark-2: #1E2B45; --mid-grey: #5F646E; --light-grey: #ECE4D6;
+      --border: rgba(14,22,38,.1); --glass-bg: #fff; --glass-border: rgba(14,22,38,.06);
+      --shadow-sm: 0 1px 0 rgba(14,22,38,.04), 0 10px 24px -18px rgba(14,22,38,.3);
+      --shadow-md: 0 1px 0 rgba(14,22,38,.04), 0 20px 40px -24px rgba(14,22,38,.3);
+      --shadow-lg: 0 30px 60px -30px rgba(14,22,38,.35);
+      --shadow-gold: 0 16px 32px -16px rgba(176,141,87,.55);
+      --radius-sm: 14px; --radius-md: 20px; --radius-lg: 28px; --radius-xl: 32px;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --qx-ink: #0E1626; --qx-iv: #F6F1E8; --qx-iv50: #FBF8F3; --qx-champ: #EFE6D5; --qx-gold: #B08D57; --qx-gold-l: #D8C29B; --qx-gold-text: #957443;
+      background: var(--qx-iv50); color: var(--qx-ink);
+    }
+    .qx .breadcrumb-bar { position: relative; z-index: 1; background: transparent; border-bottom: 0; }
+    .qx .gold-text { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--qx-gold-text) !important; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 300; }
+
+    /* Hero */
+    .qx .inner-hero { position: relative; overflow: visible; padding: 64px 0 40px; background: transparent; text-align: left; }
+    .qx { position: relative; overflow: hidden; }
+    .qx .inner-hero::before { content: ""; position: absolute; left: 30%; top: -18rem; width: 34rem; height: 34rem; margin-left: -17rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(216,194,155,.4), rgba(216,194,155,0)); pointer-events: none; }
+    .qx .inner-hero .container { position: relative; }
+    .qx .inner-hero__h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.03em; color: var(--qx-ink); margin: 0 0 18px; }
+    .qx .inner-hero__h1 .gold-text { font-size: inherit; }
+    .qx .inner-hero__sub { max-width: 40rem; margin: 0; font-size: 1.08rem; line-height: 1.7; color: rgba(14,22,38,.7); }
+    .qx .inner-hero + .section, .qx .section { background: transparent; }
+    .qx .inner-hero + .section { padding-top: 24px; }
+    .qx .form-card__title, .qx .form-step__heading { line-height: 1.2; }
+
+    /* Form card */
+    .qx .form-card, .qx .form-card.glass-card { position: relative; background: #fff; border: 1px solid rgba(14,22,38,.05); border-radius: 32px; box-shadow: 0 30px 60px -30px rgba(14,22,38,.35); backdrop-filter: none; }
+    .qx .form-card::before { background: linear-gradient(90deg, var(--qx-gold-l), var(--qx-gold), #8C6D3D) !important; height: 3px !important; border-radius: 32px 32px 0 0; }
+    .qx .form-card__title { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 2rem; letter-spacing: -.01em; color: var(--qx-ink); }
+    .qx .form-card__subtitle { color: rgba(14,22,38,.62); }
+    .qx .form-step__heading { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 1.5rem; color: var(--qx-ink); }
+    .qx .form-step__sub { color: rgba(14,22,38,.62); }
+
+    /* Progress */
+    .qx .form-progress__num { background: var(--qx-iv50); border: 1px solid rgba(14,22,38,.15); color: rgba(14,22,38,.6); font-family: 'Fraunces', Georgia, serif; font-style: italic; }
+    .qx .form-progress__step.active .form-progress__num { background: var(--qx-ink); border-color: var(--qx-ink); color: var(--qx-gold-l); box-shadow: 0 0 0 4px rgba(176,141,87,.18); }
+    .qx .form-progress__step.done .form-progress__num { background: var(--qx-gold); border-color: var(--qx-gold); color: var(--qx-ink); }
+    .qx .form-progress__step.active .form-progress__label { color: var(--qx-ink); }
+    .qx .form-progress__bar-wrap { background: var(--qx-champ); }
+    .qx .form-progress__bar { background: linear-gradient(90deg, var(--qx-gold-l), var(--qx-gold), #8C6D3D); }
+
+    /* Buttons */
+    .qx .btn--gold { background: var(--qx-gold) !important; color: var(--qx-ink) !important; border: 0; border-radius: 999px; box-shadow: none; font-weight: 600; transition: background .3s, box-shadow .35s, transform .3s; }
+    .qx .btn--gold:hover { background: var(--qx-gold-l) !important; box-shadow: 0 16px 32px -16px rgba(14,22,38,.55); transform: none; }
+    .qx .btn--outline { background: transparent; border: 1px solid rgba(14,22,38,.15); color: var(--qx-ink); border-radius: 999px; }
+    .qx .btn--outline:hover { background: var(--qx-ink); border-color: var(--qx-ink); color: var(--qx-iv); }
+
+    /* Choice cards */
+    .qx .service-select-card__inner, .qx .additional-service-card__inner, .qx .piano-type-card__inner, .qx .move-date-option__label { background: #fff; border: 1px solid rgba(14,22,38,.1); border-radius: 16px; box-shadow: none; }
+    .qx .service-select-card__inner:hover, .qx .additional-service-card__inner:hover, .qx .piano-type-card__inner:hover { border-color: var(--qx-gold); box-shadow: 0 1px 0 rgba(14,22,38,.04), 0 20px 40px -24px rgba(14,22,38,.25); }
+    .qx .service-select-card input:checked + .service-select-card__inner,
+    .qx .additional-service-card input:checked + .additional-service-card__inner,
+    .qx .piano-type-card input:checked + .piano-type-card__inner { border-color: var(--qx-gold); background: rgba(176,141,87,.07); box-shadow: 0 0 0 2px var(--qx-gold); }
+    .qx .service-select-card__label, .qx .additional-service-card__label { color: var(--qx-ink); font-weight: 600; }
+    .qx .move-details__section { background: #fff; border: 1px solid rgba(14,22,38,.07); border-radius: 22px; }
+    .qx .move-details__section-title { font-family: 'Fraunces', Georgia, serif; font-weight: 400; color: var(--qx-ink); }
+
+    /* Fields */
+    .qx .form-input, .qx .form-select { border: 1px solid #E3DACB; border-radius: 14px; background-color: #fff; color: var(--qx-ink); }
+    .qx .form-input:focus, .qx .form-select:focus { border-color: var(--qx-gold); box-shadow: 0 0 0 3px rgba(176,141,87,.18); outline: none; }
+    .qx .form-label { color: var(--qx-ink); font-weight: 600; }
+    .qx .req { color: var(--qx-gold-text); }
+
+    /* Item lists */
+    .qx .inventory-room-tab { border-radius: 14px; }
+    .qx .inventory-room-tab.active { background: var(--qx-ink); border-color: var(--qx-ink); }
+    .qx .inventory-room-tab.active .inventory-room-tab__label { color: var(--qx-iv); }
+    .qx .inventory-item__add:hover { color: var(--qx-ink); background: rgba(176,141,87,.12); }
+
+    /* Sidebar: dark card */
+    .qx .quote-page-sidebar .glass-card { background: var(--qx-ink) !important; color: var(--qx-iv); border: 0; border-radius: 32px; box-shadow: 0 30px 60px -30px rgba(14,22,38,.45); backdrop-filter: none; }
+    .qx .quote-page-sidebar h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 1.6rem; color: var(--qx-iv); }
+    .qx .quote-page-sidebar .sidebar-benefits li { color: rgba(246,241,232,.82); border-color: rgba(246,241,232,.1); }
+    .qx .quote-page-sidebar hr { border-color: rgba(246,241,232,.12) !important; }
+    .qx .quote-page-sidebar strong { color: var(--qx-iv); }
+    .qx .quote-page-sidebar p { color: rgba(246,241,232,.7) !important; }
+    .qx .quote-page-sidebar .sidebar-trust-badge__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(176,141,87,.18); box-shadow: inset 0 0 0 1px rgba(176,141,87,.4); font-size: 1.1rem; }
+    .qx .quote-page-sidebar .btn--gold { width: 100%; }
+
+    /* Optional note and reassurance row */
+    .qx .qf-optional { background: rgba(176,141,87,.08); border-color: rgba(176,141,87,.3); color: rgba(14,22,38,.72); }
+    .qx .qf-trust { border-top-color: rgba(14,22,38,.08); color: rgba(14,22,38,.68); }
+    .qx .qf-trust b { color: var(--qx-gold); }
+    @media (max-width: 767px) {
+      .qx .inner-hero { padding: 22px 0 10px !important; }
+      .qx .inner-hero__h1 { font-size: 2.3rem !important; }
+    }
   </style>
+<div class="qx">
   <!-- Breadcrumb -->
   <section class="breadcrumb-bar">
     <div class="container">
@@ -2080,4 +2174,4 @@
       </div>
     </div>
   </section>
-
+</div>
