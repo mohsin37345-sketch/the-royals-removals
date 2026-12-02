@@ -1760,22 +1760,73 @@
       {
         "slug": "kingswinford",
         "name": "Kingswinford",
+        "customTemplate": "area-kingswinford.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Kingswinford",
+        "metaTitle": "House Removals Kingswinford, DY6 | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Kingswinford and Wall Heath, DY6. Fixed quotes, packing, storage and downsizing moves, 7 days a week. Call 07345 624506.",
         "primaryKeyword": "house removals kingswinford",
         "secondaryKeywords": [
           "house removals in kingswinford",
-          "house removal company kingswinford",
-          "house removal kingswinford",
-          "man with a van kingswinford"
+          "removals kingswinford",
+          "removal company kingswinford",
+          "house movers kingswinford",
+          "man and van kingswinford",
+          "removals kingswinford dudley",
+          "house removals dy6"
         ],
+        "dateModified": "2026-12-02",
+        "primaryImage": "/images/house-removals-wythall-van-loading.jpg",
+        "areaServed": {
+          "@type": "Place",
+          "name": "Kingswinford",
+          "address": {
+            "@type": "PostalAddress",
+            "postalCode": "DY6",
+            "addressLocality": "Kingswinford",
+            "addressRegion": "West Midlands",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Metropolitan Borough of Dudley"
+          }
+        },
         "nearbyAreas": [
           "brierley-hill",
           "stourbridge",
           "sedgley",
           "wordsley"
         ],
-        "propertyTypes": "1930s semi-detached and detached homes",
-        "accessNotes": "ample driveway space for smooth loading",
-        "mainRoads": "local routes connecting to Dudley"
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Kingswinford?",
+            "a": "<strong>A 1-bed home costs £400 – £700 to move locally, and a home with 5 or more bedrooms costs £1,400 – £2,500+.</strong> For smaller jobs, 1 man and a van charges £40 – £60 per hour, for a minimum of 2 hours."
+          },
+          {
+            "q": "Do you cover Wall Heath, Wordsley and nearby areas?",
+            "a": "<strong>Yes.</strong> We cover Wall Heath, Wordsley, Pensnett, Brierley Hill, Gornal and Amblecote. Wall Heath shares the DY6 postcode with Kingswinford."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes.</strong> You can book fragile-only packing at £80 – £200, part of the house at £100 – £300, or the full house at £200 – £800+. Storage begins at £80 a month, and every price is on our <a href=\"/prices/\">removals price list</a>."
+          },
+          {
+            "q": "Do you help with downsizing and bungalow moves?",
+            "a": "<strong>Yes.</strong> We pack, take furniture apart and rebuild it, and store the pieces your new home cannot fit. The quote covers only the items that move."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes.</strong> Your belongings carry GIT cover worth £50,000 on every move, and we hold £5 million of public liability cover. See the full <a href=\"/insurance/\">insurance details</a>."
+          },
+          {
+            "q": "How soon can you move my home in Kingswinford?",
+            "a": "<strong>Give 2–4 weeks' notice for a set date.</strong> We also take short-notice jobs whenever a crew is available, and the quote arrives within 15 minutes."
+          }
+        ],
+        "propertyTypes": "family semis, detached homes, bungalows and newer estates",
+        "accessNotes": "through traffic and buses on Market Street (A491)",
+        "mainRoads": "Market Street (A491), A449"
       },
       {
         "slug": "wall-heath",
@@ -1825,7 +1876,8 @@
         "nearbyAreas": [
           "stourbridge",
           "brierley-hill",
-          "wordsley"
+          "wordsley",
+          "kingswinford"
         ],
         "propertyTypes": "post-war semi-detached houses and bungalows",
         "accessNotes": "permit parking zones in place on several roads",
