@@ -2460,21 +2460,73 @@
       {
         "slug": "streetly",
         "name": "Streetly",
+        "customTemplate": "area-streetly.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Streetly",
+        "metaTitle": "House Removals Streetly, Sutton Coldfield | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Streetly, Sutton Coldfield (B74). Large homes, downsizing, packing and storage, 7 days a week. Call 07345 624506.",
         "primaryKeyword": "house removals streetly",
         "secondaryKeywords": [
           "house removals in streetly",
-          "house removal company streetly",
-          "house removal streetly",
-          "man with a van streetly"
+          "removals streetly",
+          "removal company streetly",
+          "house movers streetly",
+          "man and van streetly",
+          "removals streetly sutton coldfield",
+          "removals streetly walsall",
+          "house removals b74"
         ],
+        "dateModified": "2026-12-03",
+        "primaryImage": "/images/house-removals-hollywood-van-loading.jpg",
+        "areaServed": {
+          "@type": "Place",
+          "name": "Streetly",
+          "address": {
+            "@type": "PostalAddress",
+            "postalCode": "B74",
+            "addressLocality": "Sutton Coldfield",
+            "addressRegion": "West Midlands",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Metropolitan Borough of Walsall"
+          }
+        },
         "nearbyAreas": [
           "aldridge",
           "great-barr",
           "sutton-coldfield"
         ],
-        "propertyTypes": "large detached properties with generous gardens",
-        "accessNotes": "historic narrow lanes that require smaller luton vans",
-        "mainRoads": "local routes connecting to Walsall"
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Streetly?",
+            "a": "<strong>Expect £400 – £700 to move a 1-bed home locally from Streetly, and £1,400 – £2,500+ when the home has 5 bedrooms or more.</strong> 4 bedrooms puts a house in the £1,000 – £1,800 band. Smaller jobs are charged hourly, from £40 – £60 for 1 man and a van, for at least 2 hours."
+          },
+          {
+            "q": "Do you handle large detached house moves in Streetly and Little Aston?",
+            "a": "<strong>Yes.</strong> The crew blanket-wraps every piece, takes apart furniture that will not make the turn on the stairs, and packs glass and china with fragile-only packing. Pianos and safes travel as special items. Goods-in-transit cover stops at £50,000 per move, so let us know if your contents are worth more than that."
+          },
+          {
+            "q": "Do you offer packing and storage in Streetly?",
+            "a": "<strong>Yes.</strong> Fragile-only packing is £80 – £200, a partial pack £100 – £300 and a full pack £200 – £800+. A storage space costs from £80 – £150 a month for small to £200 – £400 for large, and each rate is on our <a href=\"/prices/\">full list of removal prices</a>."
+          },
+          {
+            "q": "Can you help with downsizing moves in Streetly?",
+            "a": "<strong>Yes.</strong> A downsizing move can pair packing and furniture dismantling with storage for the pieces that will not fit. You tell us what is moving, and the quote is priced on those items only."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes.</strong> Goods in Transit (GIT) cover protects your belongings up to £50,000 on every move, and our public liability cover runs to £5 million."
+          },
+          {
+            "q": "Is Streetly in Sutton Coldfield or Walsall?",
+            "a": "<strong>Both, in different senses.</strong> The postal address is Sutton Coldfield, B74, while most of Streetly lies in the Metropolitan Borough of Walsall, so Walsall Council parking rules apply. We move homes on both sides."
+          }
+        ],
+        "propertyTypes": "large detached houses, family semis, bungalows, flats and homes with gated drives",
+        "accessNotes": "long drives and gates at larger homes; most addresses under Walsall Council parking rules",
+        "mainRoads": "Chester Road"
       },
       {
         "slug": "rushall",
