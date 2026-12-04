@@ -4237,19 +4237,90 @@
       {
         "slug": "little-aston",
         "name": "Little Aston",
+        "customTemplate": "area-little-aston.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Little Aston",
+        "metaTitle": "House Removals Little Aston, B74 | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Little Aston, B74. Large homes, full packing, careful furniture handling and storage, 7 days a week. Call 07345 624506.",
         "primaryKeyword": "house removals little aston",
         "secondaryKeywords": [
           "house removals in little aston",
-          "house removal company little aston",
-          "house removal little aston",
-          "man with a van little aston"
+          "removals little aston",
+          "removal company little aston",
+          "house movers little aston",
+          "removals little aston sutton coldfield",
+          "house removals b74",
+          "large house removals little aston"
         ],
+        "dateModified": "2026-12-04",
+        "minPrice": 600,
+        "primaryImage": "/images/house-removals-little-aston-van-interior.jpg",
+        "primaryImageDetails": {
+          "width": 896,
+          "height": 1195,
+          "caption": "Sofas and mattresses strapped inside The Royals Removals van for house removals in Little Aston, Sutton Coldfield",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Little Aston, Sutton Coldfield B74",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.601741,
+              "longitude": -1.870772
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Little Aston",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.601741,
+            "longitude": -1.870772
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "postalCode": "B74",
+            "addressLocality": "Sutton Coldfield",
+            "addressRegion": "Staffordshire",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Lichfield District"
+          }
+        },
         "nearbyAreas": [
           "streetly"
         ],
-        "propertyTypes": "a variety of terraced homes and traditional semis",
-        "accessNotes": "mostly unrestricted residential parking with easy van access",
-        "mainRoads": "local routes connecting to Lichfield"
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Little Aston?",
+            "a": "<strong>Moving a 4-bed Little Aston house locally costs £1,000 – £1,800; larger homes of 5 bedrooms upward cost £1,400 – £2,500+.</strong> Full packing is extra, at £200 – £800+."
+          },
+          {
+            "q": "Do you offer a free home survey before quoting?",
+            "a": "<!-- swap to Yes if client confirms home surveys --><strong>Quotes are free and come back within 15 minutes, built from the details you send.</strong> For a large home, send a room-by-room list and photos of large or valuable pieces by WhatsApp."
+          },
+          {
+            "q": "Can you safely move antiques, artwork and high-value furniture?",
+            "a": "<strong>Yes.</strong> Antique and valuable furniture is wrapped in blankets, and mirrors, glass and pictures get fragile-only packing. Pianos and safes move as special items. If any contents exceed our £50,000 goods-in-transit limit, name them in your quote request."
+          },
+          {
+            "q": "Do you provide a full packing and unpacking service?",
+            "a": "<strong>Yes for packing, at 3 levels, with full packing at £200 – £800+.</strong> Unpacking is not on our price list, so ask about it when you request your quote. See every <a href=\"/prices/\">packing and storage price</a>."
+          },
+          {
+            "q": "Can you work around private road and gated estate access?",
+            "a": "<strong>Yes.</strong> Send the estate's access details and permitted times with your quote request. On most Little Aston moves, the van parks on the drive."
+          },
+          {
+            "q": "What insurance cover do you provide?",
+            "a": "<strong>Every move carries £50,000 of goods-in-transit cover and £5 million of public liability cover.</strong> Our <a href=\"/insurance/\">insurance details page</a> sets out what each policy covers."
+          }
+        ],
+        "propertyTypes": "large detached houses and bungalows, many on private roads",
+        "accessNotes": "private roads and gated drives on Little Aston Park; most homes have drives",
+        "mainRoads": "private estate roads"
       },
       {
         "slug": "swinfen",
