@@ -997,7 +997,8 @@ function buildCustomAreaPage(region, parent) {
         name: region.metaTitle,
         description: region.metaDescription,
         isPartOf: { '@id': `${url}/#website` },
-        primaryImageOfPage: { '@type': 'ImageObject', url: `${pageHost}${region.primaryImage || `/images/house-removals-${region.slug}-van-loading.jpg`}` },
+        // A page can describe its main photo in full (e.g. caption and where it was taken)
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${pageHost}${region.primaryImage || `/images/house-removals-${region.slug}-van-loading.jpg`}`, ...(region.primaryImageDetails || {}) },
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
         dateModified: region.dateModified,
         // A hub page lists its village pages; a page can also list them in its data
@@ -1013,7 +1014,7 @@ function buildCustomAreaPage(region, parent) {
         provider: { '@id': orgId },
         areaServed: region.areaServed,
         url: pageUrl,
-        offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: 400, maxPrice: 2500, priceCurrency: 'GBP' } },
+        offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: region.minPrice || 400, maxPrice: 2500, priceCurrency: 'GBP' } },
       },
       {
         '@type': 'BreadcrumbList',
