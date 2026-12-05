@@ -5088,6 +5088,90 @@
     ]
   },
   {
+    "slug": "wylde-green",
+    "name": "Wylde Green",
+    "customTemplate": "area-wylde-green.html",
+    "faqHeadings": true,
+    "h1": "House Removals in Wylde Green",
+    "metaTitle": "House Removals Wylde Green, B72 & B73 | The Royals Removals",
+    "metaDescription": "Fully insured house removals in Wylde Green, Sutton Coldfield (B72, B73). Fixed quotes, packing and storage, 7 days a week. Call 07345 624506.",
+    "primaryKeyword": "house removals wylde green",
+    "secondaryKeywords": [
+      "house removals in wylde green",
+      "removals wylde green",
+      "removal company wylde green",
+      "house movers wylde green",
+      "man and van wylde green",
+      "removals wylde green sutton coldfield",
+      "house removals b72",
+      "house removals b73"
+    ],
+    "intro": "House removals in Wylde Green, Sutton Coldfield, from The Royals Removals, 7 days a week.",
+    "children": [],
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "primaryImage": "/images/house-removals-wylde-green-van-loaded.jpg",
+    "primaryImageDetails": {
+      "width": 896,
+      "height": 1200,
+      "caption": "Washing machines, a sofa and a mattress strapped in The Royals Removals van for house removals in Wylde Green, Sutton Coldfield",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Wylde Green, Sutton Coldfield B72 B73",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.5459,
+          "longitude": -1.8279
+        }
+      }
+    },
+    "areaServed": {
+      "@type": "Place",
+      "name": "Wylde Green, Sutton Coldfield",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 52.5459,
+        "longitude": -1.8279
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Sutton Coldfield",
+        "addressRegion": "West Midlands",
+        "addressCountry": "GB"
+      },
+      "containedInPlace": {
+        "@type": "City",
+        "name": "Birmingham"
+      }
+    },
+    "customFaqs": [
+      {
+        "q": "How much do house removals cost in Wylde Green?",
+        "a": "<strong>A Wylde Green house move costs £400 – £700 at 1 bedroom and up to £1,400 – £2,500+ at 5 bedrooms or more, for a local move.</strong> Budget £800 – £1,400 for 3 bedrooms. Hourly jobs with a single mover and van run at £40 – £60 an hour, for 2 hours or more."
+      },
+      {
+        "q": "Do you cover Boldmere, Maney and Walmley too?",
+        "a": "<strong>Yes, we cover Boldmere, Maney and Walmley, plus Sutton Coldfield town centre and Four Oaks.</strong> Moves between Wylde Green, sometimes spelt Wild Green, and these neighbours count as local moves on our price table."
+      },
+      {
+        "q": "Do you offer packing and storage?",
+        "a": "<strong>Yes, we pack at 3 levels: £80 – £200 covers fragile items, a partial pack is £100 – £300, and a full pack is £200 – £800+.</strong> Storage is charged monthly at £80 – £150, £100 – £200 or £200 – £400, depending on whether the space is small, medium or large. Every rate is on our <a href=\"/prices/\">removals price list</a>."
+      },
+      {
+        "q": "Can you handle parking near the Birmingham Road?",
+        "a": "<strong>Yes, give us the address and access details when you ask for a quote, and we plan where the van stops.</strong> If the road has restrictions, check the parking dispensation from Birmingham City Council before moving day."
+      },
+      {
+        "q": "Are your removals fully insured?",
+        "a": "<strong>Yes, all moves carry £5 million of public liability cover and Goods in Transit (GIT) cover of £50,000.</strong> Limits and conditions are on our <a href=\"/insurance/\">removals insurance page</a>."
+      },
+      {
+        "q": "How soon can you do a move in Wylde Green?",
+        "a": "<strong>Book 2–4 weeks ahead for a set date.</strong> Quotes come back within 15 minutes, and short-notice bookings are taken whenever a crew is available."
+      }
+    ]
+  },
+  {
     "slug": "barnt-green",
     "canonicalHost": "https://www.theroyalsremovals.co.uk",
     "name": "Barnt Green",
