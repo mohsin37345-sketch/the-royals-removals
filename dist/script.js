@@ -181,6 +181,19 @@
   document.querySelectorAll('.quick-cta-form, #contactForm').forEach(function(ctaForm) {
     ctaForm.addEventListener('submit', function(e) {
       e.preventDefault();
+      // Do not send without a real name and a valid email address
+      var nameEl = ctaForm.querySelector('[name="name"]');
+      var emailEl = ctaForm.querySelector('[name="email"]');
+      var badEl = null, badMsg = '';
+      if (nameEl && nameEl.value.trim().length < 2) { badEl = nameEl; badMsg = 'Please enter your name.'; }
+      else if (emailEl && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim())) { badEl = emailEl; badMsg = 'Please enter a valid email address.'; }
+      if (badEl) {
+        badEl.setCustomValidity(badMsg);
+        badEl.reportValidity();
+        badEl.focus();
+        badEl.addEventListener('input', function clear() { badEl.setCustomValidity(''); badEl.removeEventListener('input', clear); });
+        return;
+      }
 
       var btn = ctaForm.querySelector('button[type="submit"]');
       var origHTML = btn ? btn.innerHTML : '';
