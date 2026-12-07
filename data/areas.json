@@ -5236,6 +5236,85 @@
     ]
   },
   {
+    "slug": "cofton-hackett",
+    "name": "Cofton Hackett",
+    "customTemplate": "area-cofton-hackett.html",
+    "faqHeadings": true,
+    "h1": "House Removals in Cofton Hackett",
+    "metaTitle": "House Removals Cofton Hackett, B45 | The Royals Removals",
+    "metaDescription": "Fully insured house removals in Cofton Hackett, B45, near Barnt Green and the Lickey Hills. Fixed quotes, packing and storage. Call 07345 624506.",
+    "primaryKeyword": "house removals cofton hackett",
+    "secondaryKeywords": [
+      "removals cofton hackett",
+      "removal company cofton hackett",
+      "house movers cofton hackett",
+      "man and van cofton hackett",
+      "removals cofton hackett bromsgrove",
+      "house removals b45"
+    ],
+    "intro": "House removals in Cofton Hackett, Bromsgrove, from The Royals Removals, 7 days a week.",
+    "children": [],
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "primaryImage": "/images/house-removals-cofton-hackett-van-loaded.jpg",
+    "primaryImageDetails": {
+      "width": 896,
+      "height": 1195,
+      "caption": "Boxes, a washing machine and a bed frame loaded in The Royals Removals van for house removals in Cofton Hackett, near Barnt Green",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Cofton Hackett, Bromsgrove B45",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.3775,
+          "longitude": -1.9939
+        }
+      }
+    },
+    "areaServed": {
+      "@type": "Place",
+      "name": "Cofton Hackett",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 52.3775,
+        "longitude": -1.9939
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "B45",
+        "addressLocality": "Birmingham",
+        "addressRegion": "Worcestershire",
+        "addressCountry": "GB"
+      },
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "Bromsgrove District"
+      }
+    },
+    "customFaqs": [
+      {
+        "q": "Do you cover Cofton Hackett and the Lickey Hills villages?",
+        "a": "<strong>Yes, we cover Cofton Hackett and the villages around the Lickey Hills, including Barnt Green, Lickey, Rednal and Alvechurch.</strong> Moves between these villages are priced as local moves."
+      },
+      {
+        "q": "How much does a house removal cost in Cofton Hackett?",
+        "a": "<strong>Cofton Hackett house removals are £400 – £700 at the 1-bed end and £1,400 – £2,500+ for homes with 5 bedrooms or more, moving locally.</strong> Hourly work runs at £40 – £60 for 1 mover with a van, or £60 – £95 for 2, with a 2-hour minimum."
+      },
+      {
+        "q": "Can your vans access narrow village lanes?",
+        "a": "<strong>Yes, we pick the van to fit the lane and the drive.</strong> Let us know how much turning space there is and how long the drive is when you request a quote."
+      },
+      {
+        "q": "Do you offer packing and storage?",
+        "a": "<strong>Yes. Fragile items alone cost £80 – £200 to pack, a partial pack is £100 – £300, and packing the whole home is £200 – £800+.</strong> Those are the 3 packing levels. Storage is priced monthly: £80 – £150 for small, £100 – £200 for medium, £200 – £400 for large. Full details sit on our <a href=\"/prices/\">price list</a>."
+      },
+      {
+        "q": "Are your removals fully insured?",
+        "a": "<strong>Yes, fully. Public liability cover of £5 million applies to each move, alongside Goods in Transit (GIT) insurance worth £50,000.</strong> The <a href=\"/insurance/\">insurance page</a> sets out the limits and conditions."
+      }
+    ]
+  },
+  {
     "slug": "droitwich-spa",
     "name": "Droitwich Spa",
     "h1": "Affordable House Removals in Droitwich Spa",
