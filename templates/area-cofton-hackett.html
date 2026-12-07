@@ -1,0 +1,525 @@
+  <style>
+    /* Size-matched fallback so text does not reflow when Inter loads */
+    @font-face { font-family:'Inter Fallback'; src:local('Arial'), local('Helvetica'); font-weight:300 500; size-adjust:106.8%; ascent-override:90.7%; descent-override:22.68%; line-gap-override:0%; }
+    @font-face { font-family:'Inter Fallback'; src:local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'); font-weight:600 800; size-adjust:100.9%; ascent-override:96%; descent-override:24%; line-gap-override:0%; }
+    .nh { font-family:'Inter','Inter Fallback',-apple-system,BlinkMacSystemFont,sans-serif; }
+    .nh { --ink:#0E1626; --ink7:#1E2B45; --iv:#F6F1E8; --iv50:#FBF8F3; --champ:#EFE6D5; --gold:#B08D57; --gold-l:#D8C29B; --gold-d:#8C6D3D; --line:#E3DACB;
+      --ease:cubic-bezier(.22,1,.36,1); --disp:'Fraunces',Georgia,serif; --card:0 1px 0 rgba(14,22,38,.04),0 20px 40px -24px rgba(14,22,38,.25); --soft:0 30px 60px -30px rgba(14,22,38,.35);
+      color:var(--ink); background:var(--iv50); }
+    .nh * { box-sizing:border-box; }
+    .nh a { color:inherit; }
+    .nh-wrap { width:100%; max-width:1400px; margin:0 auto; padding:0 20px; position:relative; }
+    @media (min-width:768px){ .nh-wrap { padding:0 32px; } }
+    @media (min-width:1280px){ .nh-wrap { padding:0 40px; } }
+    .nh-sec { position:relative; padding:80px 0; }
+    @media (min-width:640px){ .nh-sec { padding:112px 0; } }
+    .nh > section:not(.nh-hero) { content-visibility:auto; contain-intrinsic-size:auto 900px; }
+    .nh-eyebrow { display:inline-flex; align-items:center; gap:12px; margin:0; font-size:.7rem; font-weight:600; letter-spacing:.28em; text-transform:uppercase; color:#765930; }
+    .nh-eyebrow::before { content:""; width:32px; height:1px; background:var(--gold); }
+    .nh-dark .nh-eyebrow { color:var(--gold-l); }
+    .nh-center { text-align:center; margin-left:auto; margin-right:auto; }
+    .nh-center .nh-eyebrow { justify-content:center; }
+    .nh-h2 { margin:20px 0 0; font-family:var(--disp); font-weight:300; font-size:2.2rem; line-height:1.08; letter-spacing:-.02em; color:var(--ink); }
+    @media (min-width:640px){ .nh-h2 { font-size:2.8rem; } }
+    @media (min-width:1024px){ .nh-h2 { font-size:3.3rem; } }
+    .nh-dark .nh-h2 { color:var(--iv); }
+    .nh-gold { font-style:italic; color:#957443; }
+    .nh-dark .nh-gold { color:var(--gold); }
+    .nh-head { max-width:52rem; }
+    .nh-p { margin:20px 0 0; max-width:46rem; font-size:1.05rem; line-height:1.75; color:rgba(14,22,38,.74); }
+    .nh-center .nh-p { margin-left:auto; margin-right:auto; }
+    .nh-dark .nh-p { color:rgba(246,241,232,.74); }
+    .nh-p strong, .nh-card p strong { color:var(--ink); font-weight:600; }
+    .nh-dark .nh-p strong, .nh-dark .nh-card p strong { color:var(--iv); }
+    .nh-tl { font-weight:600; color:var(--ink); text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:2px; text-underline-offset:4px; transition:color .3s; }
+    .nh-tl:hover { color:var(--gold-d); }
+    .nh-dark .nh-tl { color:var(--gold-l); }
+    .nh-dark .nh-tl:hover { color:var(--iv); }
+    .nh-btn { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 28px; border:0; border-radius:999px; font:inherit; font-size:.95rem; font-weight:600; text-decoration:none; cursor:pointer; transition:transform .45s var(--ease), box-shadow .35s, background-color .3s, color .3s, border-color .3s; }
+    .nh-btn:hover { box-shadow:0 16px 32px -16px rgba(14,22,38,.55); }
+    .nh-btn:active { transform:scale(.96); }
+    .nh-btn--ink { background:var(--ink); color:var(--iv) !important; }
+    .nh-btn--ink:hover { background:var(--ink7); }
+    .nh-btn--gold { background:var(--gold); color:var(--ink) !important; }
+    .nh-btn--gold:hover { background:var(--gold-l); }
+    .nh-btn--ghost { border:1px solid rgba(14,22,38,.15); color:var(--ink) !important; background:transparent; }
+    .nh-btn--ghost:hover { border-color:var(--ink); background:var(--ink); color:var(--iv) !important; }
+    .nh-btn--ghost-l { border:1px solid rgba(246,241,232,.25); color:var(--iv) !important; background:transparent; }
+    .nh-btn--ghost-l:hover { border-color:var(--iv); background:var(--iv); color:var(--ink) !important; }
+    .nh-ic { display:block; flex-shrink:0; }
+    .nh-tick { display:grid; place-items:center; flex-shrink:0; width:20px; height:20px; margin-top:2px; border-radius:50%; background:rgba(176,141,87,.15); box-shadow:inset 0 0 0 1px rgba(176,141,87,.5); color:var(--gold-d); }
+
+    /* Hero */
+    .nh-hero { position:relative; overflow:hidden; padding:112px 0 64px; background:var(--iv50); }
+    @media (min-width:1024px){ .nh-hero { padding:136px 0 80px; } }
+    .nh-hero::before { content:""; position:absolute; left:40%; top:30%; width:40rem; height:40rem; margin:-20rem 0 0 -20rem; border-radius:50%; background:radial-gradient(circle,rgba(216,194,155,.38),transparent 65%); pointer-events:none; }
+    .nh-hero__grid { position:relative; display:grid; gap:48px; }
+    @media (min-width:1024px){ .nh-hero__grid { grid-template-columns:7fr 5fr; gap:40px; } }
+    .nh-crumbs ol { display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; font-size:.8rem; color:rgba(14,22,38,.6); }
+    .nh-crumbs li + li::before { content:"/"; margin-right:6px; color:var(--gold); }
+    .nh-crumbs a { text-decoration:none; }
+    .nh-crumbs a:hover { color:var(--gold-d); text-decoration:underline; }
+    .nh-crumbs [aria-current] { font-weight:600; color:var(--ink); }
+    .nh-h1 { margin:24px 0 0; font-family:var(--disp); font-weight:300; font-size:clamp(2.6rem,7vw,5.4rem); line-height:1; letter-spacing:-.03em; color:var(--ink); }
+    .nh-h1 em { display:block; font-style:italic; color:#957443; }
+    .nh-hero__p { margin:28px 0 0; max-width:38rem; font-size:1.05rem; line-height:1.75; color:rgba(14,22,38,.74); }
+    .nh-hero__p + .nh-hero__p { margin-top:16px; }
+    .nh-hero__p strong { font-weight:600; color:var(--ink); }
+    .nh-checks { display:grid; gap:12px 24px; max-width:40rem; margin:28px 0 0; padding:0; list-style:none; }
+    @media (min-width:640px){ .nh-checks { grid-template-columns:1fr 1fr; } }
+    .nh-checks li { display:flex; align-items:flex-start; gap:12px; font-size:.92rem; line-height:1.5; color:rgba(14,22,38,.84); }
+    .nh-ctas { display:flex; flex-wrap:wrap; gap:12px; margin-top:36px; }
+    .nh-wa { color:#25D366; }
+    .nh-btn--ghost:hover .nh-wa { color:var(--iv); }
+    .nh-visual { position:relative; }
+    .nh-photo { position:relative; aspect-ratio:4/5; width:100%; max-width:480px; margin-left:auto; overflow:hidden; border-radius:999px 999px 28px 28px; background:var(--ink); box-shadow:var(--soft); }
+    .nh-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:35% 50%; }
+    .nh-photo::after { content:""; position:absolute; inset:12px; border:1px solid rgba(246,241,232,.3); border-radius:999px 999px 20px 20px; }
+    .nh-callcard { position:relative; z-index:2; width:92%; max-width:400px; margin:-96px auto 0; padding:24px; border:1px solid rgba(14,22,38,.05); border-radius:28px; background:rgba(251,248,243,.97); box-shadow:var(--soft); }
+    @media (min-width:640px){ .nh-callcard { padding:28px; } }
+    @media (min-width:1024px){ .nh-callcard { position:absolute; left:-72px; bottom:-40px; margin:0; } }
+    .nh-callcard h3, .nh-cta__card h3 { margin:0; font-family:var(--disp); font-size:1.5rem; font-weight:300; color:var(--ink); }
+    .nh-callcard__sub { margin:4px 0 20px; font-size:.875rem; color:rgba(14,22,38,.65); }
+    .nh-form { display:grid; gap:12px; }
+    .nh-field { position:relative; }
+    .nh-field input { width:100%; padding:24px 16px 10px; border:1px solid var(--line); border-radius:16px; background:#fff; font:inherit; font-size:.95rem; color:var(--ink); outline:none; transition:border-color .2s; }
+    .nh-field input::placeholder { color:transparent; }
+    .nh-field input:focus { border-color:var(--gold); }
+    .nh-field label { position:absolute; left:16px; top:8px; font-size:.68rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(14,22,38,.68); pointer-events:none; transition:all .2s; }
+    .nh-field input:placeholder-shown:not(:focus) + label { top:17px; font-size:.9rem; letter-spacing:0; text-transform:none; }
+    .nh-form .nh-btn { width:100%; }
+
+    /* Trust row */
+    .nh-trust { position:relative; background:var(--ink); color:var(--iv); }
+    .nh-trust__grid { display:grid; grid-template-columns:1fr 1fr; }
+    @media (min-width:1024px){ .nh-trust__grid { grid-template-columns:repeat(4,1fr); } .nh-trust__item + .nh-trust__item { border-left:1px solid rgba(246,241,232,.1); } }
+    .nh-trust__item { display:flex; align-items:center; gap:14px; padding:22px 8px 22px 0; color:var(--iv) !important; text-decoration:none; }
+    @media (min-width:1024px){ .nh-trust__item { padding:28px 32px; } }
+    .nh-trust__ic { display:grid; place-items:center; flex-shrink:0; width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,rgba(176,141,87,.25),rgba(176,141,87,.05)); box-shadow:inset 0 0 0 1px rgba(176,141,87,.4); color:var(--gold-l); }
+    .nh-trust__item strong { display:block; font-size:.66rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:rgba(246,241,232,.6); }
+    .nh-trust__item span span { display:block; margin-top:2px; font-size:.95rem; font-weight:500; transition:color .3s; }
+    .nh-trust__item:hover span span { color:var(--gold-l); }
+
+    /* Know + logistics cards */
+    .nh-know { background:var(--iv); }
+    .nh-cards2 { display:grid; gap:20px; margin-top:48px; }
+    @media (min-width:900px){ .nh-cards2 { grid-template-columns:1fr 1fr; } }
+    .nh-card { position:relative; overflow:hidden; padding:32px; border:1px solid rgba(14,22,38,.06); border-radius:30px; background:var(--iv50); box-shadow:var(--card); transition:transform .5s var(--ease), box-shadow .5s; }
+    @media (min-width:640px){ .nh-card { padding:40px; } }
+    .nh-card:hover { transform:translateY(-4px); box-shadow:var(--soft); }
+    .nh-card::before { content:""; position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg,var(--gold-l),var(--gold),var(--gold-d)); transform:scaleX(0); transform-origin:left; transition:transform .7s; }
+    .nh-card:hover::before { transform:scaleX(1); }
+    .nh-card--dark { border:0; background:var(--ink); color:var(--iv); }
+    .nh-card__ic { display:grid; place-items:center; width:56px; height:56px; border-radius:16px; background:var(--ink); color:var(--gold-l); box-shadow:var(--card); }
+    .nh-card--dark .nh-card__ic { background:rgba(176,141,87,.18); box-shadow:inset 0 0 0 1px rgba(176,141,87,.4); }
+    .nh-card h3 { margin:24px 0 0; font-family:var(--disp); font-size:1.6rem; font-weight:300; line-height:1.25; }
+    .nh-card p { margin:14px 0 0; font-size:.97rem; line-height:1.75; color:rgba(14,22,38,.72); }
+    .nh-card--dark p { color:rgba(246,241,232,.74); }
+    .nh-card--dark p strong { color:var(--iv); }
+    .nh-store .nh-card__ic { background:rgba(176,141,87,.18); box-shadow:inset 0 0 0 1px rgba(176,141,87,.4); }
+
+    /* Cost */
+    .nh-cost { background:var(--iv50); }
+    .nh-cost__grid { display:grid; gap:40px; margin-top:48px; align-items:start; }
+    @media (min-width:1024px){ .nh-cost__grid { grid-template-columns:6fr 5fr; gap:56px; } }
+    .nh-table { width:100%; border-collapse:separate; border-spacing:0; border:1px solid rgba(14,22,38,.08); border-radius:28px; background:#fff; box-shadow:var(--card); font-size:1rem; }
+    .nh-table thead th:first-child { border-top-left-radius:27px; }
+    .nh-table thead th:last-child { border-top-right-radius:27px; }
+    .nh-table tbody tr:last-child th { border-bottom-left-radius:27px; }
+    .nh-table tbody tr:last-child td { border-bottom-right-radius:27px; }
+    .nh-table caption { padding:0 0 12px; text-align:left; font-size:.75rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#765930; }
+    .nh-table th, .nh-table td { padding:18px 24px; text-align:left; border-bottom:1px solid rgba(14,22,38,.07); }
+    .nh-table thead th { background:var(--ink); color:var(--iv); font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+    .nh-table tbody tr:last-child th, .nh-table tbody tr:last-child td { border-bottom:0; }
+    .nh-table tbody th { font-family:var(--disp); font-size:1.15rem; font-weight:400; }
+    .nh-table td { font-weight:600; color:var(--gold-d); white-space:nowrap; }
+    .nh-table tbody tr:hover { background:rgba(236,228,214,.4); }
+    .nh-cost__side .nh-p:first-child { margin-top:0; }
+    .nh-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+
+    /* Services */
+    .nh-services { background:var(--iv); }
+    .nh-svc { display:grid; gap:20px; margin:56px 0 0; padding:0; list-style:none; }
+    @media (min-width:700px){ .nh-svc { grid-template-columns:1fr 1fr; } }
+    @media (min-width:1100px){ .nh-svc { grid-template-columns:repeat(3,1fr); } }
+    .nh-svc > li { display:flex; }
+    .nh-svc .nh-card { display:flex; flex-direction:column; width:100%; background:#fff; }
+    .nh-svc .nh-card p { flex:1; }
+    .nh-svc__img { position:relative; aspect-ratio:16/10; margin:-32px -32px 0; overflow:hidden; }
+    @media (min-width:640px){ .nh-svc__img { margin:-40px -40px 0; } }
+    .nh-svc__img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.4s ease-out; }
+    .nh-card:hover .nh-svc__img img { transform:scale(1.06); }
+    .nh-svc__img + h3 { margin-top:28px; }
+    .nh-svc__links { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:24px; }
+    .nh-more { display:inline-flex; align-items:center; gap:10px; font-size:.9rem; font-weight:600; color:var(--ink) !important; text-decoration:none; }
+    .nh-more__ic { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--ink); color:var(--iv); transition:transform .5s; }
+    .nh-more:hover .nh-more__ic { transform:rotate(45deg); }
+    .nh-more:hover { color:var(--gold-d) !important; }
+    .nh-store { display:grid; gap:24px; margin-top:20px; padding:32px; border-radius:30px; background:var(--ink); color:var(--iv); }
+    @media (min-width:640px){ .nh-store { padding:40px 48px; } }
+    @media (min-width:900px){ .nh-store { grid-template-columns:auto 1fr; align-items:center; gap:40px; } }
+    .nh-store h3 { margin:0; font-family:var(--disp); font-size:2rem; font-weight:300; }
+    .nh-store p { margin:12px 0 0; max-width:48rem; line-height:1.75; color:rgba(246,241,232,.74); }
+    .nh-store strong { color:var(--iv); font-weight:600; }
+
+    /* Property types */
+    .nh-why { overflow:hidden; background:var(--ink); color:var(--iv); }
+    .nh-why::before { content:""; position:absolute; inset:0; opacity:.07; pointer-events:none; background-image:linear-gradient(#F6F1E8 1px,transparent 1px),linear-gradient(90deg,#F6F1E8 1px,transparent 1px); background-size:80px 80px; -webkit-mask-image:radial-gradient(ellipse at top,#000,transparent 70%); mask-image:radial-gradient(ellipse at top,#000,transparent 70%); }
+    .nh-types { position:relative; display:grid; gap:16px; margin:56px 0 0; padding:0; list-style:none; }
+    @media (min-width:640px){ .nh-types { grid-template-columns:1fr 1fr; } }
+    @media (min-width:1100px){ .nh-types { grid-template-columns:repeat(3,1fr); } }
+    .nh-types li { position:relative; padding:28px 32px; border:1px solid rgba(246,241,232,.1); border-radius:26px; background:rgba(246,241,232,.03); font-size:.97rem; line-height:1.7; color:rgba(246,241,232,.72); transition:border-color .5s, transform .5s var(--ease); }
+    .nh-types li:hover { transform:translateY(-4px); border-color:rgba(176,141,87,.45); }
+    .nh-types li strong { display:block; margin-bottom:10px; font-family:var(--disp); font-size:1.45rem; font-weight:300; color:var(--iv); }
+    .nh-types__n { position:absolute; right:26px; top:22px; font-family:var(--disp); font-size:1.6rem; font-style:italic; color:rgba(246,241,232,.15); }
+    .nh-types li.nh-types__note { display:flex; align-items:center; border-style:dashed; border-color:rgba(176,141,87,.45); color:rgba(246,241,232,.82); }
+
+    /* Downsizing */
+    .nh-down { background:var(--champ); }
+    .nh-down__grid { display:grid; gap:40px; align-items:center; }
+    @media (min-width:1024px){ .nh-down__grid { grid-template-columns:7fr 5fr; gap:64px; } }
+    .nh-steps3 { display:grid; gap:14px; margin:0; padding:0; list-style:none; counter-reset:s; }
+    .nh-steps3 li { display:flex; align-items:center; gap:18px; padding:20px 24px; border-radius:22px; background:var(--iv50); box-shadow:var(--card); font-weight:500; counter-increment:s; }
+    .nh-steps3 li::before { content:counter(s,decimal-leading-zero); display:grid; place-items:center; flex-shrink:0; width:44px; height:44px; border-radius:50%; background:var(--ink); font-family:var(--disp); font-style:italic; color:var(--gold-l); }
+
+    /* Parking */
+    .nh-park { background:var(--iv50); }
+    .nh-park .nh-card h3 { margin-top:24px; }
+
+    /* Areas */
+    .nh-areas { overflow:hidden; background:var(--iv); }
+    .nh-area-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:40px 0 0; padding:0; list-style:none; }
+    @media (min-width:768px){ .nh-area-list { grid-template-columns:repeat(3,1fr); } }
+    @media (min-width:1100px){ .nh-area-list { grid-template-columns:repeat(4,1fr); } }
+    .nh-area { display:flex; align-items:center; justify-content:space-between; gap:8px; height:100%; min-height:60px; padding:12px 18px; border:1px solid rgba(14,22,38,.1); border-radius:16px; background:rgba(251,248,243,.85); font-size:.93rem; font-weight:500; color:var(--ink) !important; text-decoration:none; transition:transform .3s, border-color .3s, background .3s, box-shadow .3s; }
+    .nh-area svg { flex-shrink:0; color:var(--gold); transition:transform .3s; }
+    .nh-area:hover { transform:translateY(-2px); border-color:var(--gold); background:#fff; box-shadow:var(--card); }
+    .nh-area:hover svg { transform:translateX(3px); }
+    .nh-area--hub { border:0; background:var(--ink); color:var(--gold-l) !important; font-weight:600; }
+    .nh-area--hub:hover { background:var(--gold); color:var(--ink) !important; }
+    .nh-routes { margin-top:0; }
+    .nh-areas__foot { margin:32px 0 0; }
+
+    /* FAQ */
+    .nh-faq { background:var(--iv50); }
+    .nh-faq__grid { display:grid; gap:48px; }
+    @media (min-width:1024px){ .nh-faq__grid { grid-template-columns:4fr 8fr; } .nh-faq__side { position:sticky; top:128px; align-self:start; } }
+    .nh-faq__list { display:grid; gap:12px; }
+    .nh .faq-item { margin:0; overflow:hidden; border:1px solid rgba(14,22,38,.1); border-radius:24px; background:transparent; box-shadow:none; transition:border-color .5s, background .5s, box-shadow .5s; }
+    .nh .faq-item:hover { border-color:rgba(14,22,38,.2); background:rgba(255,255,255,.6); }
+    .nh .faq-item[open] { border-color:rgba(176,141,87,.45); background:#fff; box-shadow:var(--card); }
+    .nh .faq-item__question { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 24px; list-style:none; cursor:pointer; color:var(--ink); }
+    .nh .faq-item__question::-webkit-details-marker { display:none; }
+    @media (min-width:640px){ .nh .faq-item__question { padding:24px 32px; } }
+    .nh .faq-item__question h3 { margin:0; font-family:var(--disp); font-size:1.25rem; font-weight:300; line-height:1.35; color:var(--ink); }
+    @media (min-width:640px){ .nh .faq-item__question h3 { font-size:1.4rem; } }
+    .nh .faq-item__question:hover h3 { color:var(--gold-d); }
+    .nh .faq-item__icon { display:grid; place-items:center; flex-shrink:0; width:42px; height:42px; border:1px solid rgba(14,22,38,.15); border-radius:50%; font-size:1.3rem; line-height:1; color:var(--ink); background:none; transition:transform .4s, background .4s, color .4s; }
+    .nh .faq-item[open] .faq-item__icon { transform:rotate(45deg); border-color:var(--ink); background:var(--ink); color:var(--gold-l); }
+    .nh .faq-item__answer { max-height:none; overflow:visible; max-width:46rem; padding:0 24px 26px; font-size:1rem; line-height:1.75; color:rgba(14,22,38,.72); }
+    @media (min-width:640px){ .nh .faq-item__answer { padding:0 32px 28px; } }
+    .nh .faq-item__answer a { font-weight:600; color:var(--ink); text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:2px; text-underline-offset:4px; }
+
+    /* CTA */
+    .nh-cta { overflow:hidden; background:var(--ink); color:var(--iv); }
+    .nh-cta__bg { position:absolute; inset:0; }
+    .nh-cta__bg img { width:100%; height:100%; object-fit:cover; opacity:.4; }
+    .nh-cta::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(to right,var(--ink),rgba(14,22,38,.88),rgba(14,22,38,.45)); }
+    .nh-cta .nh-wrap { z-index:2; }
+    .nh-cta__grid { display:grid; align-items:center; gap:48px; }
+    @media (min-width:1024px){ .nh-cta__grid { grid-template-columns:7fr 5fr; } }
+    .nh-cta .nh-h2 { font-size:clamp(2.4rem,6vw,4.6rem); }
+    .nh-cta address { margin:24px 0 0; font-style:normal; line-height:1.8; color:rgba(246,241,232,.74); }
+    .nh-cta address a, .nh-cta__links a { font-weight:600; color:var(--gold-l); text-decoration:underline; text-decoration-color:rgba(176,141,87,.6); text-underline-offset:4px; }
+    .nh-cta address a:hover, .nh-cta__links a:hover { color:var(--iv); }
+    .nh-cta__links { margin:16px 0 0; color:rgba(246,241,232,.6); }
+    .nh-cta__btns { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+    .nh-cta__badges { display:flex; flex-wrap:wrap; gap:20px; margin-top:28px; font-size:.875rem; color:rgba(246,241,232,.8); }
+    .nh-cta__badges span { display:flex; align-items:center; gap:8px; }
+    .nh-cta__badges svg { color:var(--gold-l); }
+    .nh-updated { margin:24px 0 0; font-size:.8rem; color:rgba(246,241,232,.55); }
+    .nh-cta__card { padding:28px; border:1px solid rgba(246,241,232,.1); border-radius:32px; background:rgba(14,22,38,.72); }
+    @media (min-width:640px){ .nh-cta__card { padding:36px; } }
+    .nh-cta__card h3 { margin-bottom:24px; color:var(--iv); }
+    .nh-cta__card .nh-field input { border-color:rgba(246,241,232,.15); background:rgba(246,241,232,.05); color:var(--iv); }
+    .nh-cta__card .nh-field input:focus { border-color:var(--gold); }
+    .nh-cta__card .nh-field label { color:rgba(246,241,232,.65); }
+
+    /* Large homes */
+    .nh-large { background:var(--iv); }
+    .nh-large__grid { display:grid; gap:48px; align-items:center; }
+    @media (min-width:1024px){ .nh-large__grid { grid-template-columns:6fr 5fr; gap:64px; } }
+    .nh-large__photo { position:relative; aspect-ratio:4/3; overflow:hidden; border-radius:28px 28px 120px 28px; background:var(--ink); box-shadow:var(--soft); }
+    .nh-large__photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .nh-do { display:grid; gap:12px; margin:28px 0 0; padding:0; list-style:none; max-width:46rem; }
+    .nh-do li { display:flex; align-items:flex-start; gap:12px; font-size:1rem; line-height:1.6; color:rgba(14,22,38,.8); }
+    .nh-do a { font-weight:600; }
+
+    .nh-svc--two { }
+    @media (min-width:1100px){ .nh-svc--two { grid-template-columns:1fr 1fr; } }
+    .nh-large__photo--tall { aspect-ratio:3/4; max-width:420px; width:100%; margin:0 auto; }
+    .ch-svc .nh-card { padding:28px 30px; }
+    .ch-svc .nh-card h3 { margin:0; font-size:1.45rem; }
+    .ch-svc .nh-card p { margin-top:10px; }
+    @media (min-width:1100px){ .ch-svc > li:last-child { grid-column:1/-1; } }
+    .ch-h3 { margin:36px 0 0; font-family:var(--disp); font-size:1.6rem; font-weight:300; line-height:1.25; color:var(--ink); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nh *, .nh *::before, .nh *::after { transition-duration:.01ms !important; }
+    }
+  </style>
+  <article class="nh">
+
+  <!-- Hero -->
+  <section class="nh-hero" aria-labelledby="ch-title">
+    <div class="nh-wrap nh-hero__grid">
+      <div>
+        <nav class="nh-crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/areas/">Areas</a></li>
+            <li aria-current="page">{{regionName}}</li>
+          </ol>
+        </nav>
+        <h1 class="nh-h1" id="ch-title">House Removals in <em>Cofton Hackett</em></h1>
+        <p class="nh-hero__p"><strong>House removals in Cofton Hackett take in the packing, loading, drive and unload for homes across this B45 village, from a house below the Lickey Hills to a family home on the Barnt Green side.</strong> The Royals Removals works out of Birmingham as a local removal company near Cofton Hackett, with moving crews out every day of the week.</p>
+        <p class="nh-hero__p">Each Cofton Hackett job comes with <strong>a quote that is fixed when you agree it, blankets over your furniture before it leaves the room, plus £50,000 of goods-in-transit protection.</strong> Give us the basics, and a free removals quote is back with you within 15 minutes.</p>
+        <ul class="nh-checks">
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Insured: £5 million public liability, plus £50,000 for goods in transit</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Quoted: at no cost, and answered within 15 minutes</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Booked: any day of the week, weekends included</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Planned: lanes, drives and gates checked before moving day</span></li>
+        </ul>
+        <div class="nh-ctas">
+          <a href="tel:+447345624506" class="nh-btn nh-btn--ink"><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8C29B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call {{phoneDisplay}}</a>
+          <a href="{{whatsapp}}" class="nh-btn nh-btn--ghost" target="_blank" rel="noopener"><svg class="nh-ic nh-wa" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413z"/></svg>Send a WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="nh-visual">
+        <div class="nh-photo">
+          <picture>
+            <source media="(max-width: 767px)" type="image/avif" srcset="/images/house-removals-cofton-hackett-van-loaded-640.avif" />
+            <source media="(max-width: 767px)" type="image/webp" srcset="/images/house-removals-cofton-hackett-van-loaded-640.webp" />
+            <source type="image/avif" srcset="/images/house-removals-cofton-hackett-van-loaded.avif" />
+            <source type="image/webp" srcset="/images/house-removals-cofton-hackett-van-loaded.webp" />
+            <img src="/images/house-removals-cofton-hackett-van-loaded.jpg" alt="Boxes, a washing machine and a bed frame loaded in The Royals Removals van for house removals in Cofton Hackett, near Barnt Green" width="896" height="1195" loading="eager" fetchpriority="high" style="object-position:50% 50%" />
+          </picture>
+        </div>
+        <aside class="nh-callcard" id="quote-form" aria-label="Request a call back">
+          <h3>Request a Quick Call Back</h3>
+          <p class="nh-callcard__sub">We'll get back to you within 15 minutes</p>
+          <form class="quick-cta-form nh-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="257bfd98-b90f-4f5b-ae99-f9566a6e35bb">
+            <input type="hidden" name="subject" value="New Call Back Request - The Royals Removals Website">
+            <input type="hidden" name="from_name" value="The Royals Removals Website">
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
+            <div class="nh-field"><input id="ch-hero-name" type="text" name="name" placeholder="Your Name" autocomplete="name" required /><label for="ch-hero-name">Your Name</label></div>
+            <div class="nh-field"><input id="ch-hero-email" type="email" name="email" placeholder="Email Address" autocomplete="email" required /><label for="ch-hero-email">Email Address</label></div>
+            <div class="nh-field"><input id="ch-hero-phone" type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required /><label for="ch-hero-phone">Phone Number</label></div>
+            <button type="submit" class="nh-btn nh-btn--gold">Get Started <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="nh-trust">
+    <div class="nh-wrap nh-trust__grid">
+      <a class="nh-trust__item" href="https://maps.app.goo.gl/kka4CMmj98foBFqT8?g_st=iw" target="_blank" rel="noopener noreferrer"><span class="nh-trust__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-4.9 4.5 1.4 6.6L12 17.1l-6 3.4 1.4-6.6-4.9-4.5 6.6-.7z"/></svg></span><span><strong>Google</strong><span>Rated 5.0</span></span></a>
+      <a class="nh-trust__item" href="https://www.trustpilot.com/review/theroyalsremovals.co.uk" target="_blank" rel="noopener"><span class="nh-trust__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l3.1 7.3 7.9.7-6 5.2 1.8 7.7L12 18.3l-6.8 4.1L7 14.7 1 9.5l7.9-.7z"/></svg></span><span><strong>Trustpilot</strong><span>See our Trustpilot reviews</span></span></a>
+      <a class="nh-trust__item" href="tel:+447345624506"><span class="nh-trust__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><strong>Call</strong><span>{{phoneDisplay}}</span></span></a>
+      <a class="nh-trust__item" href="{{whatsapp}}" target="_blank" rel="noopener"><span class="nh-trust__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span><strong>WhatsApp</strong><span>Message us</span></span></a>
+    </div>
+  </div>
+
+  <!-- Moving in Cofton Hackett -->
+  <section class="nh-sec nh-know" aria-labelledby="ch-moving">
+    <div class="nh-wrap">
+      <div class="nh-head">
+        <p class="nh-eyebrow">Village Know-How</p>
+        <h2 class="nh-h2" id="ch-moving">Moving in Cofton Hackett: <span class="nh-gold">What You Need to Know</span></h2>
+        <p class="nh-p"><strong>Moving in Cofton Hackett means planning around 3 things: the village lanes, access on the drive, and which council covers your address.</strong> Cofton Hackett is a small village in Bromsgrove District, Worcestershire, with a Birmingham postal address and the Lickey Hills Country Park about half a mile (0.8 km) west.</p>
+      </div>
+      <div class="nh-cards2">
+        <div class="nh-card">
+          <span class="nh-card__ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l6-10 4 6 3-4 7 8z"/><circle cx="17" cy="6" r="2"/></svg></span>
+          <p>The parish lies in the green belt, between Barnt Green, Lickey and Birmingham's southern edge, with Bilberry Hill and Cofton Hill on its western side. Describe the lane, the drive and any gates when you get in touch, and the quote reflects that access.</p>
+        </div>
+        <div class="nh-card nh-card--dark">
+          <span class="nh-card__ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20C5 11 11 5 20 5c0 9-6 15-15 15z"/><path d="M5 20c4-5 8-8 11-10"/></svg></span>
+          <p><strong>Heading into central Birmingham?</strong> Birmingham runs a Clean Air Zone (CAZ) inside the A4540 Middleway, many miles from Cofton Hackett. All our vans meet CAZ standards, so the Birmingham end of your move brings no CAZ charge for them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cost -->
+  <section class="nh-sec nh-cost" aria-labelledby="ch-cost">
+    <div class="nh-wrap">
+      <div class="nh-head">
+        <p class="nh-eyebrow">Prices</p>
+        <h2 class="nh-h2" id="ch-cost">How Much Does a House Removal Cost in <span class="nh-gold">Cofton Hackett</span>?</h2>
+        <p class="nh-p"><strong>A house removal in Cofton Hackett costs £600 – £1,000 at 2 bedrooms and £1,000 – £1,800 at 4, for local moves within 50 miles (80 km).</strong> Treat the table as a guide only. Your quote is fixed once agreed.</p>
+      </div>
+      <div class="nh-cost__grid">
+        <table class="nh-table">
+          <caption>Cofton Hackett guide prices</caption>
+          <thead><tr><th scope="col">Size of home</th><th scope="col">Local move guide</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1-bedroom property</th><td>£400 – £700</td></tr>
+            <tr><th scope="row">2-bedroom property</th><td>£600 – £1,000</td></tr>
+            <tr><th scope="row">3-bedroom property</th><td>£800 – £1,400</td></tr>
+            <tr><th scope="row">4-bedroom property</th><td>£1,000 – £1,800</td></tr>
+            <tr><th scope="row">Property with 5+ bedrooms</th><td>£1,400 – £2,500+</td></tr>
+          </tbody>
+        </table>
+        <div class="nh-cost__side">
+          <p class="nh-p">Hourly charging covers smaller jobs, for 2 hours or more: <strong>£40 – £60 per hour with 1 mover and a van, or £60 – £95 with 2 movers and a van.</strong> Cofton Hackett to Bromsgrove, Barnt Green or Birmingham is priced as local. Anything beyond 50 miles (80 km) is a long-distance move, quoted separately.</p>
+          <p class="nh-p"><strong>4 things set the price: the volume going, the mileage, how easy each home is to reach, and extras like packing or storage.</strong> Weekend bookings are 10% to 20% higher. Any change in scope is discussed with you before the move.</p>
+          <div class="nh-links">
+            <a href="/prices/" class="nh-btn nh-btn--ghost">Full price list</a>
+            <a href="/get-a-quote/" class="nh-btn nh-btn--ink">Ask for a free removals quote <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="nh-sec nh-services" aria-labelledby="ch-services">
+    <div class="nh-wrap">
+      <div class="nh-head">
+        <p class="nh-eyebrow">Services</p>
+        <h2 class="nh-h2" id="ch-services">Removal Services in <span class="nh-gold">Cofton Hackett</span></h2>
+        <p class="nh-p"><strong>Removal services in Cofton Hackett come to 8 in all, and house removals, packing, furniture removals and man and van are listed first below.</strong> Storage can be added to any move.</p>
+      </div>
+      <ul class="nh-svc ch-svc">
+        <li><div class="nh-card"><h3>Home Removals</h3><p>Furniture wrapped, loaded, driven and unloaded, while beds, tables and wardrobes are taken down and refitted.</p><div class="nh-svc__links"><a class="nh-more" href="/services/house-removals-services/">House removals <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a></div></div></li>
+        <li><div class="nh-card"><h3>Packing Services</h3><p>3 levels: a full pack, a partial pack, or fragile items on their own.</p><div class="nh-svc__links"><a class="nh-more" href="/services/packing-services/">Packing services <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a></div></div></li>
+        <li><div class="nh-card"><h3>Furniture Removals</h3><p>One piece, or a few large items, moved on their own.</p><div class="nh-svc__links"><a class="nh-more" href="/services/furniture-removals-services/">Furniture removals <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a></div></div></li>
+        <li><div class="nh-card"><h3>Man and Van</h3><p>1 or 2 movers with a van, booked by the hour for smaller moves.</p><div class="nh-svc__links"><a class="nh-more" href="/services/man-and-van-services/">Man and van <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a></div></div></li>
+        <li><div class="nh-card"><h3>Downsizing Moves</h3><p>Packing, dismantling and storage for pieces the smaller home cannot take.</p></div></li>
+        <li><div class="nh-card"><h3>Storage</h3><p>Small spaces cost £80 – £150 per month, and we collect and redeliver.</p></div></li>
+        <li><div class="nh-card"><h3>Other Services</h3><p>Office relocation, commercial moves, equipment such as pianos and safes, and moves for students.</p><div class="nh-svc__links"><a class="nh-more" href="/services/equipment-removals-services/">Equipment removals <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a><a class="nh-more" href="/services/office-relocation-services/">Office relocation <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a><a class="nh-more" href="/services/student-removals-services/">Student removals <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a><a class="nh-more" href="/services/commercial-removals-services/">Commercial removals <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a></div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Lanes, drives and parking -->
+  <section class="nh-sec nh-large" aria-labelledby="ch-access" style="background:var(--iv50)">
+    <div class="nh-wrap nh-large__grid">
+      <div>
+        <p class="nh-eyebrow">On the Day</p>
+        <h2 class="nh-h2" id="ch-access">Village Lanes, Drives <span class="nh-gold">and Parking</span></h2>
+        <p class="nh-p"><strong>Village lanes, drives and parking in Cofton Hackett shape the van size, the crew and the time on the day, so they go on the quote first.</strong></p>
+        <h3 class="ch-h3">Access on Narrow Lanes</h3>
+        <p class="nh-p"><strong>Yes, the van is chosen to suit your lane and drive.</strong> A smaller van, or 2 movers and a van booked hourly, works on a tight lane or a short drive, and a longer carry is priced into the quote. Tell us about turning space, gates, overhanging trees and the length of the drive.</p>
+        <h3 class="ch-h3">Parking and Completion Day</h3>
+        <p class="nh-p"><strong>Cofton Hackett comes under Bromsgrove District Council, which handles parking dispensations for vehicles that must stop in a restricted area.</strong> Read the council's current terms on its <a class="nh-tl" href="https://www.bromsgrove.gov.uk/residents/my-place/parking/parking-dispensations/" rel="noopener">parking dispensations page</a>.</p>
+        <p class="nh-p">On completion day, the crew keeps in touch by phone or WhatsApp, and storage is there as a backup, if the keys are late. Storage rates are on our <a class="nh-tl" href="/prices/">removal prices page</a>.</p>
+      </div>
+      <div class="nh-large__photo nh-large__photo--tall">
+        <picture>
+          <source type="image/avif" srcset="/images/removal-van-cofton-hackett-boxes-loaded.avif" />
+          <source type="image/webp" srcset="/images/removal-van-cofton-hackett-boxes-loaded.webp" />
+          <img src="/images/removal-van-cofton-hackett-boxes-loaded.jpg" alt="Moving boxes, a desk and a strapped washing machine inside a removal van for a move near the Lickey Hills" width="800" height="1067" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- Moving to and from -->
+  <section class="nh-sec nh-areas" aria-labelledby="ch-routes">
+    <div class="nh-wrap">
+      <div class="nh-head">
+        <p class="nh-eyebrow">Routes</p>
+        <h2 class="nh-h2" id="ch-routes">Moving to and from <span class="nh-gold">Cofton Hackett</span></h2>
+        <p class="nh-p"><strong>Moving to and from Cofton Hackett is usually a local job, as Bromsgrove, Barnt Green, Kings Norton and Birmingham all sit on the price table.</strong> Barnt Green, the local hub with its railway station, is next door. Lickey and the Lickey Hills Country Park lie to the west, Cofton Park and the Birmingham edge to the north, and Cofton Reservoir to the south.</p>
+        <p class="nh-p">A move further across the UK, past 50 miles (80 km), gets its own quote.</p>
+      </div>
+      <ul class="nh-area-list">
+        <li><a class="nh-area" href="/areas/bromsgrove/">Removals in Bromsgrove<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a class="nh-area" href="/areas/birmingham/kings-norton/">Removals in Kings Norton<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a class="nh-area" href="/areas/birmingham/">Removals in Birmingham<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Areas near Cofton Hackett -->
+  <section class="nh-sec nh-areas" aria-labelledby="ch-nearby" style="background:var(--iv50)">
+    <div class="nh-wrap">
+      <div class="nh-head">
+        <p class="nh-eyebrow">Neighbouring Places</p>
+        <h2 class="nh-h2" id="ch-nearby">Areas We Cover Near <span class="nh-gold">Cofton Hackett</span></h2>
+        <p class="nh-p"><strong>Areas we cover near Cofton Hackett start with Barnt Green and take in Alvechurch, Rubery, Longbridge and Northfield, plus Wythall, Hollywood and Rednal.</strong> We also move homes in Lickey and Hopwood.</p>
+      </div>
+      <ul class="nh-area-list">
+        <li><a class="nh-area" href="/areas/barnt-green/">Removals in Barnt Green<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a class="nh-area" href="/areas/redditch/alvechurch/">Removals in Alvechurch<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a class="nh-area" href="/areas/birmingham/rubery/">Removals in Rubery<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a class="nh-area" href="/areas/birmingham/longbridge/">Removals in Longbridge<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a class="nh-area" href="/areas/birmingham/northfield/">Removals in Northfield<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a class="nh-area" href="/areas/wythall/">Removals in Wythall<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a class="nh-area" href="/areas/birmingham/rednal/">Removals in Rednal<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a class="nh-area" href="/areas/hollywood/">Removals in Hollywood<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a class="nh-area nh-area--hub" href="/areas/">All the areas we cover<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="nh-sec nh-faq" id="faqs" aria-labelledby="ch-faqs">
+    <div class="nh-wrap nh-faq__grid">
+      <div class="nh-faq__side">
+        <div class="nh-head">
+          <p class="nh-eyebrow">Got Questions?</p>
+          <h2 class="nh-h2" id="ch-faqs">Cofton Hackett Removal <span class="nh-gold">FAQs</span></h2>
+        </div>
+      </div>
+      <div class="nh-faq__list">
+        {{areaFaqs}}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="nh-sec nh-cta nh-dark" id="cta" aria-labelledby="ch-book">
+    <div class="nh-cta__bg"><img src="/images/modern_home_exterior.png" alt="" width="640" height="640" loading="lazy" decoding="async" /></div>
+    <div class="nh-wrap nh-cta__grid">
+      <div>
+        <p class="nh-eyebrow">Ready for a Royal Move?</p>
+        <h2 class="nh-h2" id="ch-book">Book Your <span class="nh-gold">Cofton Hackett Move</span></h2>
+        <p class="nh-p"><strong>Book house removals in Cofton Hackett, Bromsgrove, and your fixed quote arrives within 15 minutes.</strong> Moves are fully insured, with crews working 7 days a week across Cofton Hackett, Barnt Green and the other B45 villages.</p>
+        <address>
+          The Royals Removals, 22 Whitehall Rd, Small Heath, Birmingham B9 5EJ<br />
+          Phone: <a href="tel:+447345624506">{{phoneDisplay}}</a> · <a href="{{whatsapp}}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </address>
+        <p class="nh-cta__links"><a href="/reviews/">Read our reviews</a> · <a href="/get-a-quote/">Request a free quote</a> · <a href="/contact/">Contact us</a></p>
+        <div class="nh-cta__badges">
+          <span><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fixed Quotes</span>
+          <span><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>GIT Cover to £50,000</span>
+          <span><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Moves 7 Days a Week</span>
+        </div>
+        <p class="nh-updated">Page updated <time datetime="{{dateModified}}">7 December 2026</time></p>
+      </div>
+      <aside class="nh-cta__card" aria-label="Request a call back about your move">
+        <h3>Request a Quick Call Back</h3>
+        <form class="quick-cta-form nh-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="257bfd98-b90f-4f5b-ae99-f9566a6e35bb">
+          <input type="hidden" name="subject" value="New Call Back Request - The Royals Removals Website">
+          <input type="hidden" name="from_name" value="The Royals Removals Website">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
+          <div class="nh-field"><input id="ch-cta-name" type="text" name="name" placeholder="Your Name" autocomplete="name" required /><label for="ch-cta-name">Your Name</label></div>
+          <div class="nh-field"><input id="ch-cta-email" type="email" name="email" placeholder="Email Address" autocomplete="email" required /><label for="ch-cta-email">Email Address</label></div>
+          <div class="nh-field"><input id="ch-cta-phone" type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required /><label for="ch-cta-phone">Phone Number</label></div>
+          <button type="submit" class="nh-btn nh-btn--gold">Request My Call Back</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  </article>
+
+  <!-- Schema -->
+  {{pageSchema}}
