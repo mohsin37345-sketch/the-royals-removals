@@ -4963,6 +4963,91 @@
     ]
   },
   {
+    "slug": "mere-green",
+    "name": "Mere Green",
+    "customTemplate": "area-mere-green.html",
+    "faqHeadings": true,
+    "h1": "House Removals in Mere Green",
+    "metaTitle": "House Removals Mere Green, B75 | The Royals Removals",
+    "metaDescription": "Fully insured house removals in Mere Green, Sutton Coldfield (B75). Family homes, retirement flats, packing and storage, 7 days a week. Call 07345 624506.",
+    "primaryKeyword": "house removals mere green",
+    "secondaryKeywords": [
+      "house removals in mere green",
+      "removals mere green",
+      "removal company mere green",
+      "house movers mere green",
+      "man and van mere green",
+      "removals mere green sutton coldfield",
+      "house removals b75",
+      "downsizing removals mere green"
+    ],
+    "intro": "House removals in Mere Green, Sutton Coldfield, from The Royals Removals, 7 days a week.",
+    "children": [],
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "primaryImage": "/images/house-removals-mere-green-luton-van.jpg",
+    "primaryImageDetails": {
+      "width": 896,
+      "height": 1200,
+      "caption": "Luton van with its tail lift down, loaded with a mattress, washing machine and microwave for house removals in Mere Green, Sutton Coldfield",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Mere Green, Sutton Coldfield B75",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.5876,
+          "longitude": -1.8301
+        }
+      }
+    },
+    "areaServed": {
+      "@type": "Place",
+      "name": "Mere Green, Sutton Coldfield",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 52.5876,
+        "longitude": -1.8301
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "B75",
+        "addressLocality": "Sutton Coldfield",
+        "addressRegion": "West Midlands",
+        "addressCountry": "GB"
+      },
+      "containedInPlace": {
+        "@type": "City",
+        "name": "Birmingham"
+      }
+    },
+    "customFaqs": [
+      {
+        "q": "How much do house removals cost in Mere Green?",
+        "a": "<strong>A local move from Mere Green costs £400 – £700 at 1 bedroom, rising to £1,400 – £2,500+ once a house has 5 bedrooms or more.</strong> For smaller jobs, the hourly rate for 1 mover with a van is £40 – £60, for at least 2 hours."
+      },
+      {
+        "q": "Do you help elderly clients downsize into retirement flats?",
+        "a": "<strong>Yes, we pack, take furniture apart, store what will not fit, and set each piece in the room chosen at the new flat.</strong> A family member can arrange the move and be our contact on the day."
+      },
+      {
+        "q": "Can you work with apartment lifts and building managers?",
+        "a": "<strong>Yes, send the building's lift and loading rules along with your quote request, so the plan fits them.</strong> If the building manager needs proof of insurance, we can provide our cover details."
+      },
+      {
+        "q": "Do you offer packing and storage?",
+        "a": "<strong>Yes, with 3 packing levels to choose from: fragile items only (£80 – £200), a partial pack (£100 – £300) or the full house (£200 – £800+).</strong> A small storage space is £80 – £150 a month; medium spaces cost £100 – £200 and large ones £200 – £400. The <a href=\"/prices/\">full list of removal prices</a> has every rate."
+      },
+      {
+        "q": "Are your removals fully insured?",
+        "a": "<strong>Yes, with public liability cover of £5 million on every move, and Goods in Transit (GIT) insurance protecting your belongings up to £50,000.</strong>"
+      },
+      {
+        "q": "How soon can you do a move in Mere Green?",
+        "a": "<strong>To secure a particular date, book 2–4 weeks in advance.</strong> You get a quote within 15 minutes, and short-notice moves go ahead whenever a crew is free."
+      }
+    ]
+  },
+  {
     "slug": "hollywood",
     "name": "Hollywood",
     "h1": "House Removals in Hollywood",

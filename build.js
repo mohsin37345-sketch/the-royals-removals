@@ -291,7 +291,7 @@ function homeBoxesSvg() {
 }
 
 function homeAreasHtml() {
-  const SPOTS = { dudley: [-13, -2], sandwell: [-7, -4], walsall: [-6, -14], wolverhampton: [-20, -12], solihull: [12, 6], coventry: [30, 4], lichfield: [5, -26], redditch: [-2, 23], bromsgrove: [-9, 18], wythall: [1, 13], walmley: [9, -9], 'four-oaks': [5, -15], hollywood: [-3, 11], boldmere: [4, -9], 'wylde-green': [6, -8], 'barnt-green': [-5, 17], 'cofton-hackett': [-4, 15], 'droitwich-spa': [-15, 27], alcester: [5, 30], tamworth: [19, -20], cannock: [-12, -25], 'royal-leamington-spa': [33, 21], nuneaton: [30, -13] };
+  const SPOTS = { dudley: [-13, -2], sandwell: [-7, -4], walsall: [-6, -14], wolverhampton: [-20, -12], solihull: [12, 6], coventry: [30, 4], lichfield: [5, -26], redditch: [-2, 23], bromsgrove: [-9, 18], wythall: [1, 13], walmley: [9, -9], 'four-oaks': [5, -15], 'mere-green': [6, -17], hollywood: [-3, 11], boldmere: [4, -9], 'wylde-green': [6, -8], 'barnt-green': [-5, 17], 'cofton-hackett': [-4, 15], 'droitwich-spa': [-15, 27], alcester: [5, 30], tamworth: [19, -20], cannock: [-12, -25], 'royal-leamington-spa': [33, 21], nuneaton: [30, -13] };
   const CX = 200, CY = 165, K = 5.2;
   const [hub, ...rest] = regions;
   const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>';
