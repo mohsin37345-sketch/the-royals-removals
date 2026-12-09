@@ -430,37 +430,10 @@ function buildHomepage() {
 function buildServicePages() {
   console.log('\n🔧 Building service pages...');
 
-  // Service hub
-  const hubTpl = readTemplate('service-hub.html');
+  // Service hub. To roll back to the previous design, change this to 'service-hub.html'.
+  const SERVICES_HUB_TEMPLATE = 'service-hub-next.html';
+  const hubTpl = readTemplate(SERVICES_HUB_TEMPLATE);
   const publishedServices = services.filter(s => s.published);
-  const serviceCardsHtml = publishedServices.map(s => `
-    <div class="service-card">
-      <div class="service-card__body">
-        <div class="service-card__icon">${s.icon}</div>
-        <h3>${s.title}</h3>
-        <p>${s.heroIntro.substring(0, 150)}...</p>
-        <a href="/services/${s.slug}/" class="btn btn--gold-outline">Learn More</a>
-      </div>
-    </div>
-  `).join('');
-
-  const hubVars = {
-    ...getCommonVars(),
-    pageTitle: 'Premium Removal Services | The Royals Removals',
-    metaDescription: 'Explore our full range of premium removal services across the West Midlands. House removals, office moves, packing, man and van, and more.',
-    canonicalUrl: config.business.url + '/services/',
-    navItems: getNavItems(),
-    serviceLinks: getServiceLinks(),
-    areaLinks: getAreaLinks(),
-    ogType: 'website',
-    serviceCards: serviceCardsHtml,
-  };
-  const hubContent = render(hubTpl, hubVars);
-  const hubHtml = buildPage(hubContent, hubVars);
-  writePage('services/index.html', hubHtml);
-
-  // Design preview of the services hub: same text, new design. Not indexed and
-  // not in the sitemap. Remove once the new design is approved and live.
   // Line icons for the new design (the emoji in services.json stays for older pages)
   const svIcons = {
     'house-removals-services': '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
@@ -482,11 +455,31 @@ function buildServicePages() {
           <p>${s.heroIntro.substring(0, 150)}...</p>
           <a href="/services/${s.slug}/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div></li>`).join('');
-  const previewVars = { ...hubVars, noindex: true, serviceCards: nextCardsHtml };
-  const previewHtml = buildPage(render(readTemplate('service-hub-next.html'), previewVars), previewVars);
-  ensureDir(path.join(DIST, 'services-preview'));
-  fs.writeFileSync(path.join(DIST, 'services-preview', 'index.html'), previewHtml, 'utf8');
-  console.log('  ✓ services-preview/index.html (noindex, not in sitemap)');
+  const serviceCardsHtml = publishedServices.map(s => `
+    <div class="service-card">
+      <div class="service-card__body">
+        <div class="service-card__icon">${s.icon}</div>
+        <h3>${s.title}</h3>
+        <p>${s.heroIntro.substring(0, 150)}...</p>
+        <a href="/services/${s.slug}/" class="btn btn--gold-outline">Learn More</a>
+      </div>
+    </div>
+  `).join('');
+
+  const hubVars = {
+    ...getCommonVars(),
+    pageTitle: 'Premium Removal Services | The Royals Removals',
+    metaDescription: 'Explore our full range of premium removal services across the West Midlands. House removals, office moves, packing, man and van, and more.',
+    canonicalUrl: config.business.url + '/services/',
+    navItems: getNavItems(),
+    serviceLinks: getServiceLinks(),
+    areaLinks: getAreaLinks(),
+    ogType: 'website',
+    serviceCards: SERVICES_HUB_TEMPLATE === 'service-hub-next.html' ? nextCardsHtml : serviceCardsHtml,
+  };
+  const hubContent = render(hubTpl, hubVars);
+  const hubHtml = buildPage(hubContent, hubVars);
+  writePage('services/index.html', hubHtml);
 
   // Individual service pages
   const serviceTpl = readTemplate('service-page.html');
