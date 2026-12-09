@@ -171,6 +171,9 @@
       "question": "Do you dismantle and reassemble furniture?",
       "answer": "Yes, our team is fully equipped to dismantle and reassemble beds, wardrobes, and other large furniture items. Simply let us know what you need during your quote process so we can allocate the right amount of time for your move."
     }
-  ]
+  ],
+  "analytics": {
+    "ga4": "BLANK",
+    "clarity": "BLANK"
+  }
 }
-

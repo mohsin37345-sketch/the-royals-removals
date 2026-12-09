@@ -21,8 +21,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,300;1,300&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261126-3" />
+  <link rel="stylesheet" href="/styles.css?v=20261209-1" />
   
+  {{#if ga4Id}}<!-- Google Analytics 4: cookies stay off until the visitor accepts (Consent Mode v2) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.RR_ANALYTICS = { ga4: '{{ga4Id}}', clarity: '{{clarityId}}' };
+    var rrConsent = null; try { rrConsent = localStorage.getItem('rr_consent'); } catch (e) {}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: rrConsent === 'granted' ? 'granted' : 'denied' });
+    gtag('js', new Date());
+    gtag('config', '{{ga4Id}}');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ga4Id}}"></script>{{/if}}
+  {{#if clarityId}}<script>window.RR_ANALYTICS = window.RR_ANALYTICS || {}; window.RR_ANALYTICS.clarity = '{{clarityId}}';</script>{{/if}}
+
   <!-- TrustBox script -->
   <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
   <!-- End TrustBox script -->
