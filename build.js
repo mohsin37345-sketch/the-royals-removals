@@ -459,6 +459,21 @@ function buildServicePages() {
   const hubHtml = buildPage(hubContent, hubVars);
   writePage('services/index.html', hubHtml);
 
+  // Design preview of the services hub: same text, new design. Not indexed and
+  // not in the sitemap. Remove once the new design is approved and live.
+  const nextCardsHtml = publishedServices.map(s => `
+        <li class="sv-item"><div class="sv-row">
+          <span class="sv-ic" aria-hidden="true">${s.icon}</span>
+          <h3>${s.title}</h3>
+          <p>${s.heroIntro.substring(0, 150)}...</p>
+          <a href="/services/${s.slug}/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div></li>`).join('');
+  const previewVars = { ...hubVars, noindex: true, serviceCards: nextCardsHtml };
+  const previewHtml = buildPage(render(readTemplate('service-hub-next.html'), previewVars), previewVars);
+  ensureDir(path.join(DIST, 'services-preview'));
+  fs.writeFileSync(path.join(DIST, 'services-preview', 'index.html'), previewHtml, 'utf8');
+  console.log('  ✓ services-preview/index.html (noindex, not in sitemap)');
+
   // Individual service pages
   const serviceTpl = readTemplate('service-page.html');
   publishedServices.forEach(s => {
