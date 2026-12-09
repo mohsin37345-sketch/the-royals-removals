@@ -1669,6 +1669,156 @@
         "propertyTypes": "large detached properties with generous gardens",
         "accessNotes": "historic narrow lanes that require smaller luton vans",
         "mainRoads": "local routes connecting to Birmingham"
+      },
+      {
+        "slug": "south-birmingham",
+        "name": "South Birmingham",
+        "customTemplate": "area-south-birmingham.html",
+        "faqHeadings": true,
+        "h1": "House Removals in South Birmingham",
+        "metaTitle": "House Removals South Birmingham | The Royals Removals",
+        "metaDescription": "Fully insured house removals across South Birmingham: Kings Norton, Bournville, Kings Heath, Harborne and Edgbaston. Packing, storage and free quotes.",
+        "primaryKeyword": "house removals south birmingham",
+        "secondaryKeywords": [
+          "house removals in south birmingham",
+          "removals south birmingham",
+          "removal company south birmingham",
+          "removal companies in south birmingham",
+          "house movers south birmingham",
+          "man and van south birmingham",
+          "south birmingham removals and storage",
+          "student removals south birmingham"
+        ],
+        "intro": "House removals across South Birmingham from The Royals Removals, 7 days a week.",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "primaryImage": "/images/house-removals-south-birmingham-van-loaded.jpg",
+        "primaryImageDetails": {
+          "width": 896,
+          "height": 1200,
+          "caption": "The Royals Removals crew loading a van for house removals in South Birmingham, with furniture wrapped in blankets and film",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Selly Oak, South Birmingham",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.4353,
+              "longitude": -1.9461
+            }
+          }
+        },
+        "areaServed": [
+          {
+            "@type": "Place",
+            "name": "South Birmingham",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.4353,
+              "longitude": -1.9461
+            },
+            "containedInPlace": {
+              "@type": "City",
+              "name": "Birmingham"
+            }
+          },
+          {
+            "@type": "Place",
+            "name": "Kings Norton",
+            "url": "https://www.theroyalsremovals.co.uk/areas/birmingham/kings-norton/",
+            "address": {
+              "@type": "PostalAddress",
+              "postalCode": "B38",
+              "addressLocality": "Birmingham",
+              "addressCountry": "GB"
+            },
+            "containedInPlace": {
+              "@type": "City",
+              "name": "Birmingham"
+            }
+          },
+          {
+            "@type": "Place",
+            "name": "Bournville",
+            "url": "https://www.theroyalsremovals.co.uk/areas/birmingham/bournville/",
+            "address": {
+              "@type": "PostalAddress",
+              "postalCode": "B30",
+              "addressLocality": "Birmingham",
+              "addressCountry": "GB"
+            },
+            "containedInPlace": {
+              "@type": "City",
+              "name": "Birmingham"
+            }
+          },
+          {
+            "@type": "Place",
+            "name": "Kings Heath",
+            "url": "https://www.theroyalsremovals.co.uk/areas/birmingham/kings-heath/",
+            "address": {
+              "@type": "PostalAddress",
+              "postalCode": "B14",
+              "addressLocality": "Birmingham",
+              "addressCountry": "GB"
+            },
+            "containedInPlace": {
+              "@type": "City",
+              "name": "Birmingham"
+            }
+          },
+          {
+            "@type": "Place",
+            "name": "Harborne",
+            "url": "https://www.theroyalsremovals.co.uk/areas/birmingham/harborne/",
+            "address": {
+              "@type": "PostalAddress",
+              "postalCode": "B17",
+              "addressLocality": "Birmingham",
+              "addressCountry": "GB"
+            },
+            "containedInPlace": {
+              "@type": "City",
+              "name": "Birmingham"
+            }
+          },
+          {
+            "@type": "Place",
+            "name": "Edgbaston",
+            "url": "https://www.theroyalsremovals.co.uk/areas/birmingham/edgbaston/",
+            "address": {
+              "@type": "PostalAddress",
+              "postalCode": "B15",
+              "addressLocality": "Birmingham",
+              "addressCountry": "GB"
+            },
+            "containedInPlace": {
+              "@type": "City",
+              "name": "Birmingham"
+            }
+          }
+        ],
+        "customFaqs": [
+          {
+            "q": "Which areas of South Birmingham do you cover?",
+            "a": "<strong>5 areas have their own pages: Kings Norton, Bournville, Kings Heath, Harborne and Edgbaston.</strong> Nearby neighbourhoods include Selly Oak, Northfield, Longbridge, Moseley, Stirchley, Hall Green, Cotteridge and Rednal."
+          },
+          {
+            "q": "How much do house removals cost in South Birmingham?",
+            "a": "<strong>Local house moves in South Birmingham are priced between £400 – £700 at 1 bedroom and £1,400 – £2,500+ at 5 or more.</strong> A 3-bed semi is £800 – £1,400, and hourly rates start at £40 – £60 with a 2-hour minimum."
+          },
+          {
+            "q": "Do you offer student and short notice moves?",
+            "a": "<strong>Yes. Student moves are booked by the hour, and a short-notice move can happen whenever a crew is free.</strong> To fix a particular date, book 2–4 weeks before moving day."
+          },
+          {
+            "q": "Do you provide packing and storage?",
+            "a": "<strong>Yes, and packing is sold at 3 levels: fragile items for £80 – £200, a partial pack for £100 – £300 or a full pack for £200 – £800+.</strong> Monthly storage runs from £80 – £150 (small) to £200 – £400 (large); see our <a href=\"/prices/\">removal prices page</a>."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes, cover is in place on every move: Goods in Transit (GIT) insurance protects your belongings to £50,000, and public liability reaches £5 million.</strong> Details are on our <a href=\"/insurance/\">removals insurance page</a>."
+          }
+        ]
       }
     ],
     "customIntro": "As the second-largest city in the UK, Birmingham features incredibly diverse housing—from grand Victorian properties in Edgbaston to chic new-build apartments in the Jewellery Quarter. Our Birmingham removals team knows every rat-run, one-way system, and access challenge the city has to offer. Whether you're moving your family across town or relocating your business to Colmore Row, we deliver a stress-free experience.",
