@@ -461,9 +461,23 @@ function buildServicePages() {
 
   // Design preview of the services hub: same text, new design. Not indexed and
   // not in the sitemap. Remove once the new design is approved and live.
+  // Line icons for the new design (the emoji in services.json stays for older pages)
+  const svIcons = {
+    'house-removals-services': '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+    'furniture-removals-services': '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v5H3z"/><path d="M5 18v2M19 18v2"/>',
+    'office-relocation-services': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    'commercial-removals-services': '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2 21h20"/><path d="M8 7h4M8 11h4M8 15h4"/>',
+    'packing-services': '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/>',
+    'man-and-van-services': '<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+    'equipment-removals-services': '<path d="M5 3v14a2 2 0 0 0 2 2h13"/><rect x="9" y="7" width="9" height="9" rx="1"/><circle cx="7" cy="20" r="1.5"/>',
+    'student-removals-services': '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5M22 10v5"/>',
+  };
+  const svIcon = s => svIcons[s.slug]
+    ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${svIcons[s.slug]}</svg>`
+    : s.icon;
   const nextCardsHtml = publishedServices.map(s => `
         <li class="sv-item"><div class="sv-row">
-          <span class="sv-ic" aria-hidden="true">${s.icon}</span>
+          <span class="sv-ic" aria-hidden="true">${svIcon(s)}</span>
           <h3>${s.title}</h3>
           <p>${s.heroIntro.substring(0, 150)}...</p>
           <a href="/services/${s.slug}/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>

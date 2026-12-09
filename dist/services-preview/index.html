@@ -401,7 +401,8 @@
     .sv-row { position:relative; display:grid; grid-template-columns:auto 1fr; gap:20px 24px; width:100%; padding:32px; border:1px solid var(--line); border-radius:24px; background:#fff; box-shadow:var(--card); transition:transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s; }
     .sv-row:hover { transform:translateY(-4px); border-color:rgba(176,141,87,.5); box-shadow:var(--soft); }
     .sv-row::before { content:counter(sv,decimal-leading-zero); position:absolute; right:28px; top:22px; font-family:var(--disp); font-size:2.6rem; font-weight:300; line-height:1; color:rgba(176,141,87,.28); }
-    .sv-ic { display:grid; place-items:center; width:56px; height:56px; border-radius:18px; background:var(--champ); font-size:1.6rem; line-height:1; }
+    .sv-ic { display:grid; place-items:center; width:56px; height:56px; border-radius:18px; background:var(--champ); box-shadow:inset 0 0 0 1px rgba(176,141,87,.35); color:var(--gold-d); font-size:1.6rem; line-height:1; transition:background-color .4s var(--ease), color .4s var(--ease); }
+    .sv-row:hover .sv-ic { background:var(--ink); color:var(--gold-l); }
     @media (max-width:639px){ .sv-row { grid-template-columns:1fr; gap:16px; padding:28px 24px; } .sv-row h3 { margin-top:0; } }
     .sv-row h3 { margin:6px 56px 0 0; font-family:var(--disp); font-size:1.55rem; font-weight:300; line-height:1.2; color:var(--ink); }
     .sv-row p { grid-column:1 / -1; margin:0; font-size:.97rem; line-height:1.7; color:rgba(14,22,38,.72); }
@@ -486,49 +487,49 @@
       <ul class="sv-grid">
         
         <li class="sv-item"><div class="sv-row">
-          <span class="sv-ic" aria-hidden="true">🏠</span>
+          <span class="sv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>
           <h3>House Removals Services</h3>
           <p>Moving house is one of life's biggest milestones. Whether you are relocating to a new-build in Solihull or upsizing to a family home in Edgbaston, The...</p>
           <a href="/services/house-removals-services/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div></li>
         <li class="sv-item"><div class="sv-row">
-          <span class="sv-ic" aria-hidden="true">🛋️</span>
+          <span class="sv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v5H3z"/><path d="M5 18v2M19 18v2"/></svg></span>
           <h3>Furniture Removals Services</h3>
           <p>Whether you need a single sofa moved across Birmingham or an entire household of furniture transported to a new address, The Royals Removals offers a ...</p>
           <a href="/services/furniture-removals-services/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div></li>
         <li class="sv-item"><div class="sv-row">
-          <span class="sv-ic" aria-hidden="true">💼</span>
+          <span class="sv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
           <h3>Office Relocation Services</h3>
           <p>Relocating your office requires meticulous planning, reliable execution, and minimal disruption to your business operations. The Royals Removals provi...</p>
           <a href="/services/office-relocation-services/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div></li>
         <li class="sv-item"><div class="sv-row">
-          <span class="sv-ic" aria-hidden="true">🏢</span>
+          <span class="sv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2 21h20"/><path d="M8 7h4M8 11h4M8 15h4"/></svg></span>
           <h3>Commercial Removals Services</h3>
           <p>Whether you are relocating a warehouse, moving retail premises, or transferring commercial equipment between sites, The Royals Removals delivers relia...</p>
           <a href="/services/commercial-removals-services/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div></li>
         <li class="sv-item"><div class="sv-row">
-          <span class="sv-ic" aria-hidden="true">📦</span>
+          <span class="sv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg></span>
           <h3>Packing Services</h3>
           <p>Packing is often the most time-consuming and stressful part of any move. Our professional packing service takes that burden off your shoulders, ensuri...</p>
           <a href="/services/packing-services/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div></li>
         <li class="sv-item"><div class="sv-row">
-          <span class="sv-ic" aria-hidden="true">🚐</span>
+          <span class="sv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
           <h3>Man and Van Services</h3>
           <p>Not every move requires a full removals team. Our man and van service is the perfect solution for smaller moves, single item deliveries, and budget-fr...</p>
           <a href="/services/man-and-van-services/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div></li>
         <li class="sv-item"><div class="sv-row">
-          <span class="sv-ic" aria-hidden="true">🚚</span>
+          <span class="sv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v14a2 2 0 0 0 2 2h13"/><rect x="9" y="7" width="9" height="9" rx="1"/><circle cx="7" cy="20" r="1.5"/></svg></span>
           <h3>Equipment Removals Services</h3>
           <p>Relocating heavy machinery, medical equipment, or delicate electronics? Our specialist equipment removals team in Birmingham ensures your high-value a...</p>
           <a href="/services/equipment-removals-services/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div></li>
         <li class="sv-item"><div class="sv-row">
-          <span class="sv-ic" aria-hidden="true">🎓</span>
+          <span class="sv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5M22 10v5"/></svg></span>
           <h3>Student Removals Services</h3>
           <p>Heading to university or moving to a new student house? Our affordable student removals in Birmingham make relocating your belongings fast, cheap, and...</p>
           <a href="/services/student-removals-services/" class="nh-btn nh-btn--ink">Learn More <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>

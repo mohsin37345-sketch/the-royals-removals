@@ -309,7 +309,8 @@
     .sv-row { position:relative; display:grid; grid-template-columns:auto 1fr; gap:20px 24px; width:100%; padding:32px; border:1px solid var(--line); border-radius:24px; background:#fff; box-shadow:var(--card); transition:transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s; }
     .sv-row:hover { transform:translateY(-4px); border-color:rgba(176,141,87,.5); box-shadow:var(--soft); }
     .sv-row::before { content:counter(sv,decimal-leading-zero); position:absolute; right:28px; top:22px; font-family:var(--disp); font-size:2.6rem; font-weight:300; line-height:1; color:rgba(176,141,87,.28); }
-    .sv-ic { display:grid; place-items:center; width:56px; height:56px; border-radius:18px; background:var(--champ); font-size:1.6rem; line-height:1; }
+    .sv-ic { display:grid; place-items:center; width:56px; height:56px; border-radius:18px; background:var(--champ); box-shadow:inset 0 0 0 1px rgba(176,141,87,.35); color:var(--gold-d); font-size:1.6rem; line-height:1; transition:background-color .4s var(--ease), color .4s var(--ease); }
+    .sv-row:hover .sv-ic { background:var(--ink); color:var(--gold-l); }
     @media (max-width:639px){ .sv-row { grid-template-columns:1fr; gap:16px; padding:28px 24px; } .sv-row h3 { margin-top:0; } }
     .sv-row h3 { margin:6px 56px 0 0; font-family:var(--disp); font-size:1.55rem; font-weight:300; line-height:1.2; color:var(--ink); }
     .sv-row p { grid-column:1 / -1; margin:0; font-size:.97rem; line-height:1.7; color:rgba(14,22,38,.72); }
