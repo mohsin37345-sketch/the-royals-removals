@@ -3268,6 +3268,96 @@
         ]
       },
       {
+        "slug": "kingshurst",
+        "name": "Kingshurst",
+        "customTemplate": "area-kingshurst.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Kingshurst",
+        "metaTitle": "House Removals Kingshurst, Solihull | The Royals Removals",
+        "metaDescription": "House removals and man and van in Kingshurst, Solihull (B37). Flats, maisonettes and small moves, fully insured, 7 days a week. Call 07345 624506.",
+        "primaryKeyword": "house removals kingshurst",
+        "secondaryKeywords": [
+          "house removals in kingshurst",
+          "removals kingshurst",
+          "removal company kingshurst",
+          "house movers kingshurst",
+          "man and van kingshurst",
+          "removals kingshurst solihull",
+          "house removals b37"
+        ],
+        "intro": "House removals and man and van in Kingshurst, Solihull, from The Royals Removals, 7 days a week.",
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10",
+        "primaryImage": "/images/house-removals-kingshurst-luton-van-loaded.jpg",
+        "primaryImageDetails": {
+          "width": 864,
+          "height": 1152,
+          "caption": "The Royals Removals Luton van loaded with strapped furniture for house removals in Kingshurst, Solihull",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Kingshurst, Solihull",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.496,
+              "longitude": -1.756
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Kingshurst, Solihull",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.496,
+            "longitude": -1.756
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Birmingham",
+            "postalCode": "B37",
+            "addressRegion": "West Midlands",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Metropolitan Borough of Solihull"
+          }
+        },
+        "nearbyAreas": [
+          "chelmsley-wood",
+          "smiths-wood",
+          "marston-green",
+          "castle-bromwich",
+          "water-orton",
+          "shirley"
+        ],
+        "customFaqs": [
+          {
+            "q": "How much does a man and van or house removal cost in Kingshurst?",
+            "a": "<strong>A man and van in Kingshurst costs £40 – £60 an hour with 1 man, or £60 – £95 with 2 men, with a 2-hour minimum.</strong> A house move costs £400 – £700 for a 1-bed flat, and £800 – £1,400 moves a 3-bed semi."
+          },
+          {
+            "q": "Do you move flats and maisonettes without lifts?",
+            "a": "<strong>Yes.</strong> The crew carries everything down the stairs, taking large furniture apart first. Tell us the floor number when you ask for a quote."
+          },
+          {
+            "q": "Can you do small moves or single items in Kingshurst?",
+            "a": "<strong>Yes.</strong> Small moves are booked by the hour with our man and van, 2 hours minimum. A single sofa, fridge or bed goes as a furniture removal."
+          },
+          {
+            "q": "Do you offer same day or short notice moves?",
+            "a": "<strong>Yes, short-notice moves are taken when a crew is free.</strong> A same-day move cannot be promised. A set date needs 2–4 weeks’ notice."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes.</strong> Every Kingshurst move has Goods in Transit (GIT) cover up to £50,000 and public liability cover up to £5 million. <a href=\"/insurance/\">Read our insurance details</a>."
+          }
+        ],
+        "propertyTypes": "flats, maisonettes and family semis",
+        "accessNotes": "estate roads and stairs in flats and maisonettes",
+        "mainRoads": "Chester Road (A452)"
+      },
+      {
         "slug": "dorridge",
         "name": "Dorridge",
         "primaryKeyword": "house removals dorridge",
@@ -3316,7 +3406,9 @@
           "house removal chelmsley wood",
           "man with a van chelmsley wood"
         ],
-        "nearbyAreas": [],
+        "nearbyAreas": [
+          "kingshurst"
+        ],
         "propertyTypes": "1930s semi-detached and detached homes",
         "accessNotes": "ample driveway space for smooth loading",
         "mainRoads": "local routes connecting to Solihull"
@@ -3332,6 +3424,7 @@
           "man with a van marston green"
         ],
         "nearbyAreas": [
+          "kingshurst",
           "castle-bromwich",
           "sheldon",
           "elmdon",
@@ -3409,7 +3502,9 @@
           "house removal smiths wood",
           "man with a van smiths wood"
         ],
-        "nearbyAreas": [],
+        "nearbyAreas": [
+          "kingshurst"
+        ],
         "propertyTypes": "a variety of terraced homes and traditional semis",
         "accessNotes": "mostly unrestricted residential parking with easy van access",
         "mainRoads": "local routes connecting to Solihull"
