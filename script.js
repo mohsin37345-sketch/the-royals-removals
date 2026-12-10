@@ -2,6 +2,76 @@
    THE ROYALS REMOVALS — Multi-Step Form & UI JS
    ============================================= */
 
+/* ─────────────────────────────────────────────
+   TRACKING: lead events, call / WhatsApp / email clicks, cookie consent.
+   IDs come from config.analytics via the head partial (window.RR_ANALYTICS).
+   With no IDs set, rrTrack does nothing and no banner is shown.
+───────────────────────────────────────────── */
+(function () {
+  'use strict';
+  var cfg = window.RR_ANALYTICS || {};
+  var on = function (v) { return v && v !== 'BLANK'; };
+  var hasGa = on(cfg.ga4), hasClarity = on(cfg.clarity);
+
+  function getConsent() { try { return localStorage.getItem('rr_consent'); } catch (e) { return null; } }
+  function setConsent(v) { try { localStorage.setItem('rr_consent', v); } catch (e) {} }
+
+  function loadClarity() {
+    if (!hasClarity || window.clarity) return;
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', cfg.clarity);
+  }
+
+  window.rrTrack = function (name, params) {
+    params = params || {};
+    if (hasGa && typeof window.gtag === 'function') window.gtag('event', name, params);
+    if (typeof window.clarity === 'function') window.clarity('event', name);
+  };
+
+  if (!hasGa && !hasClarity) return;
+
+  // Clicks on contact links, with where on the page they were
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var name = /^tel:/i.test(href) ? 'phone_click'
+      : /wa\.me|whatsapp\.com/i.test(href) ? 'whatsapp_click'
+      : /^mailto:/i.test(href) ? 'email_click' : '';
+    if (!name) return;
+    var zone = a.closest('header, footer, .sticky-mobile-cta, .fixed-side-buttons, section, aside');
+    window.rrTrack(name, {
+      link_location: zone ? (zone.id || (zone.className || '').toString().split(' ')[0] || zone.tagName.toLowerCase()) : 'page',
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60)
+    });
+  }, true);
+
+  // Cookie banner: asked once, choice kept in localStorage
+  function grant() {
+    setConsent('granted');
+    if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    loadClarity();
+  }
+  if (getConsent() === 'granted') { loadClarity(); return; }
+  if (getConsent() === 'denied') return;
+
+  function showBanner() {
+    var box = document.createElement('div');
+    box.className = 'rr-consent';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>We use analytics cookies to see how visitors use this site, so we can improve it. See our <a href="/privacy/">privacy policy</a>.</p>'
+      + '<div class="rr-consent__btns"><button type="button" class="rr-consent__no">Reject</button><button type="button" class="rr-consent__yes">Accept</button></div>';
+    document.body.appendChild(box);
+    box.querySelector('.rr-consent__yes').addEventListener('click', function () { grant(); box.remove(); });
+    box.querySelector('.rr-consent__no').addEventListener('click', function () { setConsent('denied'); box.remove(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showBanner); else showBanner();
+})();
+
 (function () {
   'use strict';
 
@@ -30,6 +100,7 @@
       const failed = results.filter(r => r.status === 'rejected');
       failed.forEach(r => console.warn('Form delivery failed:', r.reason));
       if (failed.length === results.length) throw new Error('There was a problem submitting your request. Please call us on 07345 624506.');
+      window.rrTrack('generate_lead', { form_type: 'quick quote', service: fields.Service || '' });
     });
   };
   window.rrPostcodeAutocomplete = function (el) { initPostcodeAutocomplete(el); };
@@ -240,6 +311,7 @@
           showFormToast(false);
         } else {
           showFormToast(true);
+          window.rrTrack('generate_lead', { form_type: isContact ? 'contact' : 'call back' });
           ctaForm.reset();
         }
         if (btn) { btn.disabled = false; btn.innerHTML = origHTML; }
@@ -2466,6 +2538,8 @@
       if (failed.length === results.length) {
         throw new Error('There was a problem submitting your request. Please call us on 07345 624506.');
       }
+
+      window.rrTrack('generate_lead', { form_type: 'quote form', service: service });
 
       // Show success
       const currentStepEl = document.getElementById(getStepElementId(lastStepId));

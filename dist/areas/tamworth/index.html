@@ -24,8 +24,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,300;1,300&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261126-3" />
+  <link rel="stylesheet" href="/styles.css?v=20261209-1" />
   
+  <!-- Google Analytics 4: cookies stay off until the visitor accepts (Consent Mode v2) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.RR_ANALYTICS = { ga4: 'G-7LGDFBPQ6J', clarity: '' };
+    var rrConsent = null; try { rrConsent = localStorage.getItem('rr_consent'); } catch (e) {}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: rrConsent === 'granted' ? 'granted' : 'denied' });
+    gtag('js', new Date());
+    gtag('config', 'G-7LGDFBPQ6J');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7LGDFBPQ6J"></script>
+  
+
   <!-- TrustBox script -->
   <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
   <!-- End TrustBox script -->
@@ -552,6 +565,6 @@
   </script>
 
 
-  <script src="/script.js?v=20261207-1"></script>
+  <script src="/script.js?v=20261209-1"></script>
 </body>
 </html>

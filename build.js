@@ -65,7 +65,8 @@ function buildPage(content, pageVars) {
   const layout = readTemplate('layout.html');
   const headerHtml = render(readPartial('header.html'), { ...pageVars, headerNavItems: getHeaderNavItems(), mobileNavItems: getMobileNavItems() });
   const footerHtml = render(readPartial('footer.html'), pageVars);
-  const headHtml = render(readPartial('head.html'), pageVars);
+  // Analytics IDs come from config.analytics; 'BLANK' leaves tracking off
+  const headHtml = render(readPartial('head.html'), { ...pageVars, ga4Id: (config.analytics || {}).ga4 || 'BLANK', clarityId: (config.analytics || {}).clarity || 'BLANK' });
   const schemaHtml = render(readPartial('schema.html'), pageVars);
 
   return render(layout, {
