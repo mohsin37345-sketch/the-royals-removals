@@ -293,6 +293,7 @@
           "man with a van castle bromwich"
         ],
         "nearbyAreas": [
+          "shard-end",
           "sheldon",
           "marston-green",
           "castle-vale",
@@ -599,6 +600,7 @@
           "man with a van hodge hill"
         ],
         "nearbyAreas": [
+          "shard-end",
           "stechford",
           "bordesley-green",
           "ward-end",
@@ -1060,6 +1062,7 @@
           "man with a van stechford"
         ],
         "nearbyAreas": [
+          "shard-end",
           "yardley",
           "ward-end",
           "hodge-hill",
@@ -1819,6 +1822,96 @@
             "a": "<strong>Yes, cover is in place on every move: Goods in Transit (GIT) insurance protects your belongings to £50,000, and public liability reaches £5 million.</strong> Details are on our <a href=\"/insurance/\">removals insurance page</a>."
           }
         ]
+      },
+      {
+        "slug": "shard-end",
+        "name": "Shard End",
+        "customTemplate": "area-shard-end.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Shard End",
+        "metaTitle": "House Removals Shard End, Birmingham | The Royals Removals",
+        "metaDescription": "Man and van and house removals in Shard End, Birmingham (B34). Flats, maisonettes and single items, fully insured, 7 days a week. Call 07345 624506.",
+        "primaryKeyword": "house removals shard end",
+        "secondaryKeywords": [
+          "house removals in shard end",
+          "removals shard end",
+          "removal company shard end",
+          "house movers shard end",
+          "man and van shard end",
+          "removals shard end birmingham",
+          "house removals b34"
+        ],
+        "intro": "House removals and man and van in Shard End, Birmingham, from The Royals Removals, 7 days a week.",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "primaryImage": "/images/house-removals-shard-end-sofas-loaded.jpg",
+        "primaryImageDetails": {
+          "width": 896,
+          "height": 1195,
+          "caption": "The Royals Removals van loaded with a strapped sofa and armchair for house removals in Shard End, Birmingham",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Shard End, Birmingham",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.499,
+              "longitude": -1.772
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Shard End, Birmingham",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.499,
+            "longitude": -1.772
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Birmingham",
+            "postalCode": "B34",
+            "addressRegion": "West Midlands",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "Birmingham"
+          }
+        },
+        "nearbyAreas": [
+          "kingshurst",
+          "castle-bromwich",
+          "hodge-hill",
+          "stechford",
+          "chelmsley-wood",
+          "water-orton"
+        ],
+        "customFaqs": [
+          {
+            "q": "How much does a man and van or house removal cost in Shard End?",
+            "a": "<strong>Man and van in Shard End is £40 – £60 an hour with 1 mover, or £60 – £95 with 2, booked for at least 2 hours.</strong> Fixed-price moves cost £400 – £700 for a 1-bed and reach £800 – £1,400 for 3 bedrooms."
+          },
+          {
+            "q": "Do you move flats and maisonettes without lifts?",
+            "a": "<strong>Yes.</strong> Furniture is taken apart upstairs and carried down by hand, piece by piece. Mention the floor number in your quote request."
+          },
+          {
+            "q": "Can you do small moves or single items in Shard End?",
+            "a": "<strong>Yes.</strong> Small jobs go on our hourly man and van, with 2 hours as the shortest booking. A heavy single item, such as a fridge freezer, still needs 2 people."
+          },
+          {
+            "q": "Do you offer same day or short notice moves?",
+            "a": "<strong>Yes, short-notice moves go ahead when a crew is free.</strong> We cannot promise a same-day move. Booking 2–4 weeks out locks in a fixed date."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes.</strong> Every Shard End job has Goods in Transit (GIT) insurance up to £50,000, plus public liability cover up to £5 million. <a href=\"/insurance/\">See how our insurance works</a>."
+          }
+        ],
+        "propertyTypes": "maisonettes, flats and council-built family houses",
+        "accessNotes": "estate roads, bus routes and stairs in maisonettes",
+        "mainRoads": "Coleshill Road, Chester Road (A452)"
       }
     ],
     "customIntro": "As the second-largest city in the UK, Birmingham features incredibly diverse housing—from grand Victorian properties in Edgbaston to chic new-build apartments in the Jewellery Quarter. Our Birmingham removals team knows every rat-run, one-way system, and access challenge the city has to offer. Whether you're moving your family across town or relocating your business to Colmore Row, we deliver a stress-free experience.",
