@@ -4365,17 +4365,93 @@
       {
         "slug": "streethay",
         "name": "Streethay",
+        "customTemplate": "area-streethay.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Streethay",
+        "metaTitle": "House Removals Streethay, Lichfield | The Royals Removals",
+        "metaDescription": "House removals in Streethay, Lichfield (WS13). New build moves planned around handover day, packing and storage, fully insured. Call 07345 624506.",
         "primaryKeyword": "house removals streethay",
         "secondaryKeywords": [
           "house removals in streethay",
-          "house removal company streethay",
-          "house removal streethay",
-          "man with a van streethay"
+          "removals streethay",
+          "removal company streethay",
+          "house movers streethay",
+          "man and van streethay",
+          "removals streethay lichfield",
+          "house removals ws13",
+          "new build home removals streethay"
         ],
-        "nearbyAreas": [],
-        "propertyTypes": "predominantly 1970s and 1980s residential estates",
-        "accessNotes": "narrow residential streets with high on-street parking",
-        "mainRoads": "local routes connecting to Lichfield"
+        "intro": "House removals in Streethay, Lichfield, including new build moves, from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-14",
+        "primaryImage": "/images/house-removals-streethay-van-loaded.jpg",
+        "primaryImageDetails": {
+          "width": 864,
+          "height": 1152,
+          "caption": "The Royals Removals van loaded with furniture and moving blankets for house removals in Streethay, Lichfield",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Streethay, Lichfield",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.693,
+              "longitude": -1.795
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Streethay, Lichfield",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.693,
+            "longitude": -1.795
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lichfield",
+            "postalCode": "WS13",
+            "addressRegion": "Staffordshire",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Lichfield District"
+          }
+        },
+        "nearbyAreas": [
+          "whittington",
+          "fradley",
+          "alrewas",
+          "boley-park",
+          "curborough",
+          "shenstone",
+          "tamworth"
+        ],
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost to or from Streethay?",
+            "a": "<strong>House removals to or from Streethay cost from £400 – £700 for a 1-bed home up to £1,400 – £2,500+ for 5 bedrooms or more.</strong> Moving a 3-bed costs £800 – £1,400. Hourly man and van work runs from £40 – £60 an hour, with a 2-hour minimum."
+          },
+          {
+            "q": "Can you work around a new build completion or handover date?",
+            "a": "<strong>Yes.</strong> Your new build move is booked for the handover time the developer gives you. If the keys may come late, choose an afternoon start or storage. Booking 2–4 weeks ahead secures the date."
+          },
+          {
+            "q": "Do you offer short-term storage if my completion date changes?",
+            "a": "<strong>Yes.</strong> Storage is charged by the month, from £80 – £150 for a small space. Your belongings are collected and redelivered once the completion date is fixed."
+          },
+          {
+            "q": "Do you cover Lichfield and nearby villages?",
+            "a": "<strong>Yes.</strong> Our crews cover Lichfield, Whittington, Fradley, Alrewas, Boley Park and Shenstone, as well as Streethay itself."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes.</strong> Streethay moves include Goods in Transit (GIT) cover up to £50,000, along with public liability cover up to £5 million. <a href=\"/insurance/\">View our insurance details</a>."
+          }
+        ],
+        "propertyTypes": "new-build estates and family homes",
+        "accessNotes": "new estate roads, some still carrying site traffic",
+        "mainRoads": "Old Burton Road (A5127), A38"
       },
       {
         "slug": "curborough",
