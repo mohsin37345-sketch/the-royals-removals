@@ -4983,17 +4983,90 @@
       {
         "slug": "oakenshaw",
         "name": "Oakenshaw",
-        "primaryKeyword": "house removals oakenshaw",
+        "customTemplate": "area-oakenshaw.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Oakenshaw, Redditch",
+        "metaTitle": "House Removals Oakenshaw, Redditch | The Royals Removals",
+        "metaDescription": "Local house removals in Oakenshaw, Redditch. Packing, storage and furniture moves across B98, Woodrow and Winyates. Fully insured. Get a free quote.",
+        "primaryKeyword": "house removals oakenshaw redditch",
         "secondaryKeywords": [
           "house removals in oakenshaw",
-          "house removal company oakenshaw",
-          "house removal oakenshaw",
-          "man with a van oakenshaw"
+          "removals oakenshaw",
+          "removal company oakenshaw redditch",
+          "house movers oakenshaw",
+          "man and van oakenshaw redditch",
+          "house removals b98"
         ],
-        "nearbyAreas": [],
-        "propertyTypes": "1930s semi-detached and detached homes",
-        "accessNotes": "ample driveway space for smooth loading",
-        "mainRoads": "local routes connecting to Redditch"
+        "intro": "House removals in Oakenshaw, Redditch, including footpath-access homes and flats, from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-15",
+        "primaryImage": "/images/house-removals-oakenshaw-redditch-van-loaded.jpg",
+        "primaryImageDetails": {
+          "width": 864,
+          "height": 1152,
+          "caption": "The Royals Removals van loaded with a mattress, furniture and moving blankets for house removals in Oakenshaw, Redditch",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Oakenshaw, Redditch",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.286,
+              "longitude": -1.93
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Oakenshaw, Redditch",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.286,
+            "longitude": -1.93
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Redditch",
+            "postalCode": "B98",
+            "addressRegion": "Worcestershire",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Borough of Redditch"
+          }
+        },
+        "nearbyAreas": [
+          "woodrow",
+          "winyates",
+          "matchborough",
+          "greenlands",
+          "headless-cross",
+          "studley"
+        ],
+        "propertyTypes": "new-town homes on closes and footpaths, and flats",
+        "accessNotes": "some homes face footpaths, so the van stops at the nearest road or parking area",
+        "mainRoads": "A435, A4023, M42",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Oakenshaw, Redditch?",
+            "a": "<strong>£400 – £700 for a 1-bed flat, rising to £1,000 – £1,800 for a 4-bed house, on a local move.</strong> A typical 3-bed house costs £800 – £1,400. Hourly bookings, 2 hours minimum, cost £40 – £60 an hour with 1 man and a van, or £60 – £95 an hour with 2 men."
+          },
+          {
+            "q": "Can you handle homes with footpath-only access?",
+            "a": "<strong>Yes.</strong> The van stops at the nearest road or parking area, and the crew carries everything along the path to your door. That carry is priced into the quote, and a second mover is added for a long one."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes.</strong> There are 3 packing levels: a few rooms £100 – £300, the whole house £200 – £800+, or just fragile items £80 – £200. Monthly storage runs from £80 – £150 for a small space to £200 – £400 for a large one."
+          },
+          {
+            "q": "Do you do small moves and single items?",
+            "a": "<strong>Yes.</strong> A man and van is booked by the hour, with a 2-hour minimum. A heavy single item, such as a sofa or an American fridge, needs 2 people."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes.</strong> Every Oakenshaw move carries Goods in Transit (GIT) cover up to £50,000 and public liability cover up to £5 million. <a href=\"/insurance/\">See our cover in full</a>."
+          }
+        ]
       },
       {
         "slug": "southcrest",
