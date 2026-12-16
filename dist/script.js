@@ -2738,8 +2738,8 @@
 (function () {
   var KEY = 'rr_xmas_2026_seen';
   var EMAIL = 'theroyalsremovals@gmail.com'; // same as data/config.json
-  try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
-  if (/^\/(get-a-quote|privacy|terms|thank)/.test(location.pathname)) return;
+  var autoShow = !/^\/(get-a-quote|privacy|terms|thank)/.test(location.pathname);
+  try { if (localStorage.getItem(KEY)) autoShow = false; } catch (e) { autoShow = false; }
 
   function mailto(subject, body) {
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
@@ -2755,6 +2755,7 @@
   var garland = '<svg class="rr-xmas__garland" width="190" height="24" viewBox="0 0 190 24" aria-hidden="true"><path d="M4 6q46 18 91 0t91 0" fill="none" stroke="#2F7D5B" stroke-width="3"/><g fill="#F0C040"><circle cx="30" cy="13" r="4"/><circle cx="95" cy="7" r="4"/><circle cx="160" cy="13" r="4"/></g><g fill="#E25B5B"><circle cx="62" cy="13" r="4"/><circle cx="128" cy="13" r="4"/></g></svg>';
 
   function open() {
+    if (document.querySelector('.rr-xmas')) return;
     var lastFocus = document.activeElement;
     var wrap = document.createElement('div');
     wrap.className = 'rr-xmas';
@@ -2821,7 +2822,67 @@
     });
   }
 
+  window.rrOpenOffers = open; // used by the bottom offer bar
+  if (!autoShow) return;
   function start() { setTimeout(open, 4000); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+
+/* Christmas offer bar: slim strip fixed to the bottom of the screen.
+   "View Offers" opens the offers popup; the close button hides it for the season.
+   Set OFFERBAR_ON to false (or delete this block and its CSS) after the season. */
+(function () {
+  var OFFERBAR_ON = true;
+  var KEY = 'rr_offerbar_2026_closed';
+  if (!OFFERBAR_ON || /^\/(get-a-quote|privacy|terms|thank)/.test(location.pathname)) return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+
+  var tree = '<svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1l7 8h-4l6 7h-4l5 6H2l5-6H3l6-7H5z" fill="#2F7D5B"/><rect x="9" y="22" width="4" height="4" fill="#8A5A2B"/><circle cx="11" cy="2" r="1.8" fill="#F0C040"/><circle cx="8" cy="13" r="1.2" fill="#E25B5B"/><circle cx="14" cy="17" r="1.2" fill="#F0C040"/><circle cx="12" cy="9" r="1" fill="#F6F1E8"/></svg>';
+
+  function show() {
+    var bar = document.createElement('div');
+    bar.className = 'rr-offerbar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Christmas offers');
+    bar.innerHTML =
+      '<div class="rr-offerbar__in">'
+      + '<span class="rr-offerbar__ic">' + tree + '</span>'
+      + '<p class="rr-offerbar__text"><strong>Christmas Offers</strong>'
+      + '<span class="rr-offerbar__long"> 20% off home removals, and 30% off for elderly and disabled customers.</span>'
+      + '<span class="rr-offerbar__short"> Up to 30% off your move</span></p>'
+      + '<button type="button" class="rr-offerbar__cta">View Offers</button>'
+      + '<button type="button" class="rr-offerbar__close" aria-label="Close offer bar">&times;</button>'
+      + '</div>';
+    document.body.appendChild(bar);
+    var root = document.documentElement;
+    function pad() { root.style.setProperty('--rr-offerbar-h', bar.offsetHeight + 'px'); }
+    pad();
+    root.classList.add('rr-has-offerbar');
+    window.addEventListener('resize', pad);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add('is-open'); }); });
+
+    bar.querySelector('.rr-offerbar__cta').addEventListener('click', function () {
+      if (window.rrTrack) window.rrTrack('promo_bar_click');
+      if (window.rrOpenOffers) window.rrOpenOffers();
+    });
+    bar.querySelector('.rr-offerbar__close').addEventListener('click', function () {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      window.removeEventListener('resize', pad);
+      bar.classList.remove('is-open');
+      root.classList.remove('rr-has-offerbar');
+      setTimeout(function () { bar.remove(); }, 400);
+    });
+  }
+
+  // Wait for the cookie banner to be answered so the two never overlap
+  function whenConsentDone(cb) {
+    if (!document.querySelector('.rr-consent')) return cb();
+    var mo = new MutationObserver(function () {
+      if (!document.querySelector('.rr-consent')) { mo.disconnect(); cb(); }
+    });
+    mo.observe(document.body, { childList: true });
+  }
+  function start() { setTimeout(function () { whenConsentDone(show); }, 1500); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
 
