@@ -2427,6 +2427,11 @@
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const lastStepId = getCurrentStepId();
+    // Enter pressed in a field before the final (contact) step: move on, never send a lead without contact details
+    if (currentStepIndex < stepFlow.length - 1) {
+      if (validate(lastStepId)) { setStep(currentStepIndex + 1); scrollToForm(); }
+      return;
+    }
     if (!validate(lastStepId)) return;
 
     const isSimple = (lastStepId === 'simple');
