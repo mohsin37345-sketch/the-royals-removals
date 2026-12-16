@@ -277,17 +277,17 @@
     .nh .region-card:hover { transform:translateY(-4px); border-color:var(--gold-l); box-shadow:var(--soft); }
     .nh .region-card__accent { position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,var(--gold-d),var(--gold-l)); transform:scaleX(0); transform-origin:left; transition:transform .5s var(--ease); }
     .nh .region-card:hover .region-card__accent { transform:scaleX(1); }
-    .nh .region-card__header { display:flex; align-items:center; gap:14px; margin:0; }
+    .nh .region-card__header { display:flex; align-items:center; gap:14px; margin:0; padding:0; }
     .nh .region-card__icon-wrap { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--ink); color:var(--gold-l); }
     .nh .region-card:hover .region-card__icon-wrap { background:var(--gold); color:#fff; }
     .nh .region-card__title { margin:0; font-family:var(--disp); font-weight:400; font-size:1.45rem; line-height:1.15; color:var(--ink); }
     .nh .region-card:hover .region-card__title { color:var(--gold-d); }
     .nh .region-card__count { display:block; margin-top:3px; font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-d); }
-    .nh .region-card__areas { display:flex; flex-wrap:wrap; gap:6px; margin:0; }
-    .nh .region-card__tag { padding:5px 11px; border-radius:999px; background:var(--iv); color:var(--ink7); font-size:.78rem; border:0; }
+    .nh .region-card__areas { display:flex; flex-wrap:wrap; align-items:flex-start; align-content:flex-start; gap:8px; flex:0 0 auto; margin:0; padding:0; }
+    .nh .region-card__tag { display:inline-flex; align-items:center; height:30px; padding:0 12px; border-radius:999px; background:var(--iv); color:var(--ink7); font-size:.78rem; line-height:1; border:1px solid transparent; }
     .nh .region-card:hover .region-card__tag { background:var(--champ); }
-    .nh .region-card__tag--more { background:transparent; border:1px dashed var(--line); color:var(--gold-d); }
-    .nh .region-card__footer { margin-top:auto; padding-top:14px; border-top:1px solid var(--line); }
+    .nh .region-card__tag--more { background:transparent; border:1px dashed var(--gold-l); color:var(--gold-d); }
+    .nh .region-card__footer { margin-top:auto; padding:14px 0 0; border-top:1px solid var(--line); }
     .nh .region-card__cta { display:inline-flex; align-items:center; gap:8px; font-size:.85rem; font-weight:600; color:var(--ink); }
     .nh .region-card:hover .region-card__cta { color:var(--gold-d); gap:12px; }
     .nh .form-trust-badges { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:18px; }
