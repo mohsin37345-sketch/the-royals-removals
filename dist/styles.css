@@ -4920,7 +4920,7 @@ body.rh-locked { overflow: hidden; }
 .rr-xmas__card { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22px 18px 20px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(216,194,155,.3); animation: rr-rise .6s .25s both cubic-bezier(.2,.8,.2,1); }
 .rr-xmas__card--care { animation-delay: .4s; background: rgba(216,194,155,.1); }
 @keyframes rr-rise { from { opacity: 0; transform: translateY(16px); } }
-.rr-xmas__art { height: 76px; margin-bottom: 8px; }
+.rr-xmas__art { height: 92px; margin-bottom: 6px; }
 .rr-xmas__pct { margin: 0; font-family: var(--disp, Georgia, 'Times New Roman', serif); font-size: clamp(3.2rem, 9vw, 4.4rem); line-height: 1; color: #F0C040; background: linear-gradient(135deg, #F7DC8A, #C9A84C 60%, #F0C040); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .rr-xmas__pct span { font-size: .45em; }
 .rr-xmas__name { margin: 6px 0 0; font-size: 1.05rem; font-weight: 700; color: #fff; }
@@ -4937,7 +4937,7 @@ body.rh-locked { overflow: hidden; }
   .rr-xmas__title { font-size: 1.5rem; }
   .rr-xmas__head { margin-bottom: 14px; }
   .rr-xmas__card { display: grid; grid-template-columns: 84px 1fr; grid-template-areas: "art name" "pct text" "cta cta"; column-gap: 12px; align-items: center; text-align: left; padding: 14px; }
-  .rr-xmas__art { grid-area: art; height: 40px; margin: 0 auto; }
+  .rr-xmas__art { grid-area: art; height: 48px; margin: 0 auto; }
   .rr-xmas__pct { grid-area: pct; font-size: 2.6rem; text-align: center; align-self: start; }
   .rr-xmas__name { grid-area: name; margin: 0; }
   .rr-xmas__text { grid-area: text; margin: 4px 0 12px; font-size: .85rem; line-height: 1.45; }
@@ -4954,3 +4954,10 @@ body.rh-locked { overflow: hidden; }
   .rr-xmas, .rr-xmas__box, .rr-xmas__card { transition: none; animation: none; }
   .rr-xmas__snow { display: none; }
 }
+
+/* ---------- Christmas snowfall (script.js adds it; turn off with SNOW_ON) ---------- */
+.rr-snow { position: fixed; inset: 0; z-index: 1050; pointer-events: none; overflow: hidden; contain: strict; }
+.rr-snow i { position: absolute; top: -10px; left: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .6px rgba(80,100,130,.35), 0 1px 4px rgba(30,50,80,.4); will-change: transform; animation: rr-snowfall linear infinite; }
+@keyframes rr-snowfall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--dx, 0), calc(100vh + 20px), 0); } }
+@media (prefers-reduced-motion: reduce) { .rr-snow { display: none; } }
+@media print { .rr-snow { display: none; } }

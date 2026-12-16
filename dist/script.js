@@ -2745,8 +2745,8 @@
   var careMail = mailto('Special Care 30% Discount Enquiry',
     'Hello The Royals Removals,\n\nI would like to ask about the Special Care 30% discount. The move is for (myself / a family member), who is (elderly / living with a disability). Any help needed on the day:' + details);
 
-  var tree = '<svg class="rr-xmas__art" viewBox="0 0 120 80" aria-hidden="true"><g transform="translate(18 4)"><path d="M20 0l12 18h-6l10 15h-6l10 16H4l10-16H8l10-15h-6z" fill="#2F7D5B"/><rect x="17" y="49" width="6" height="8" fill="#8A5A2B"/><path d="M20-3l1.6 3.3 3.6.5-2.6 2.5.6 3.6L20 5.2l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#F0C040"/><circle cx="14" cy="27" r="2" fill="#E25B5B"/><circle cx="27" cy="38" r="2" fill="#F0C040"/><circle cx="18" cy="42" r="2" fill="#F6F1E8"/></g><g transform="translate(66 30)"><rect x="0" y="14" width="36" height="28" rx="3" fill="#C0392B"/><rect x="-2" y="8" width="40" height="9" rx="2" fill="#E25B5B"/><rect x="15" y="8" width="6" height="34" fill="#F0C040"/><path d="M18 8c-6-9-15-6-10 0m10 0c6-9 15-6 10 0" fill="none" stroke="#F0C040" stroke-width="3"/></g></svg>';
-  var care = '<svg class="rr-xmas__art" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 70C30 50 16 36 16 22 16 11 25 4 35 4c11 0 18 7 25 16C67 11 74 4 85 4c10 0 19 7 19 18 0 14-14 28-44 48z" fill="#E25B5B"/><path d="M60 70C30 50 16 36 16 22 16 11 25 4 35 4" fill="none" stroke="#F6F1E8" stroke-opacity=".35" stroke-width="2"/><path d="M38 40c6-2 12 0 16 5l6 0c4-5 10-7 16-5" fill="none" stroke="#F6F1E8" stroke-width="4" stroke-linecap="round"/><circle cx="96" cy="12" r="3" fill="#F0C040"/><circle cx="22" cy="60" r="2" fill="#F0C040"/></svg>';
+  var tree = '<svg class="rr-xmas__art" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="75" rx="54" ry="4" fill="#F6F1E8" opacity=".18"/><path d="M42 2l11 13h-6l9 11H28l9-11h-6z" fill="#2F7D5B"/><rect x="39" y="26" width="6" height="4" fill="#8A5A2B"/><path d="M42-1l1.5 3 3.3.4-2.4 2.3.6 3.3L42 6.4l-3 1.6.6-3.3-2.4-2.3 3.3-.4z" fill="#F0C040"/><circle cx="37" cy="20" r="1.6" fill="#E25B5B"/><circle cx="47" cy="22" r="1.6" fill="#F0C040"/><circle cx="43" cy="12" r="1.4" fill="#F6F1E8"/><path d="M24 30l40 0M30 30l-2 0" stroke="#E25B5B" stroke-width="2" stroke-linecap="round"/><rect x="12" y="30" width="62" height="34" rx="4" fill="#F6F1E8"/><rect x="18" y="44" width="50" height="4" rx="2" fill="#C9A84C"/><path d="M74 40h17l12 13v11H74z" fill="#D8C29B"/><path d="M78 44h11l9 9H78z" fill="#1B2A47"/><rect x="100" y="57" width="5" height="3" rx="1" fill="#F0C040"/><circle cx="29" cy="66" r="7" fill="#0E1626" stroke="#D8C29B" stroke-width="3"/><circle cx="88" cy="66" r="7" fill="#0E1626" stroke="#D8C29B" stroke-width="3"/><g fill="#F6F1E8" opacity=".8"><circle cx="8" cy="14" r="1.5"/><circle cx="100" cy="10" r="2"/><circle cx="112" cy="30" r="1.3"/><circle cx="70" cy="8" r="1.2"/></g></svg>';
+  var care = '<svg class="rr-xmas__art" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="75" rx="46" ry="4" fill="#F6F1E8" opacity=".18"/><path d="M60 8L98 38h-9v34H31V38h-9z" fill="rgba(246,241,232,.08)" stroke="#D8C29B" stroke-width="3" stroke-linejoin="round"/><path d="M60 64c-11-7.5-16-13-16-19 0-4.5 3.4-7.8 7.6-7.8 3.4 0 6.3 2 8.4 5 2.1-3 5-5 8.4-5 4.2 0 7.6 3.3 7.6 7.8 0 6-5 11.5-16 19z" fill="#E25B5B"/><path d="M50 44.5c.6-2.4 2.4-3.8 4.6-3.8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><g transform="translate(60 9)"><ellipse cx="-6" cy="-2" rx="7" ry="3.2" transform="rotate(-25 -6 -2)" fill="#2F7D5B"/><ellipse cx="6" cy="-2" rx="7" ry="3.2" transform="rotate(25 6 -2)" fill="#2F7D5B"/><circle cx="-2" cy="-4" r="2.4" fill="#E25B5B"/><circle cx="2.4" cy="-4.6" r="2.4" fill="#C0392B"/><circle cx="0" cy="-1" r="2.4" fill="#E25B5B"/></g><g fill="#F6F1E8" opacity=".8"><circle cx="14" cy="18" r="1.6"/><circle cx="106" cy="16" r="1.8"/><circle cx="110" cy="52" r="1.2"/><circle cx="10" cy="50" r="1.3"/></g></svg>';
   var garland = '<svg class="rr-xmas__garland" width="190" height="24" viewBox="0 0 190 24" aria-hidden="true"><path d="M4 6q46 18 91 0t91 0" fill="none" stroke="#2F7D5B" stroke-width="3"/><g fill="#F0C040"><circle cx="30" cy="13" r="4"/><circle cx="95" cy="7" r="4"/><circle cx="160" cy="13" r="4"/></g><g fill="#E25B5B"><circle cx="62" cy="13" r="4"/><circle cx="128" cy="13" r="4"/></g></svg>';
 
   function open() {
@@ -2818,4 +2818,36 @@
 
   function start() { setTimeout(open, 4000); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+
+/* Christmas snowfall: light, decorative, never clickable.
+   Set SNOW_ON to false (or delete this block and its CSS) after the season. */
+(function () {
+  var SNOW_ON = true;
+  if (!SNOW_ON) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function start() {
+    var w = window.innerWidth;
+    var count = w < 600 ? 14 : w < 1024 ? 22 : 34; // kept low on purpose
+    var box = document.createElement('div'), html = '';
+    box.className = 'rr-snow';
+    box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < count; i++) {
+      var size = 2.5 + Math.random() * 3.5;
+      var dur = 9 + Math.random() * 12;
+      html += '<i style="left:' + (Math.random() * 100).toFixed(2) + '%;width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1)
+        + 'px;opacity:' + (0.35 + Math.random() * 0.5).toFixed(2) + ';--dx:' + Math.round(Math.random() * 120 - 60)
+        + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) + 's"></i>';
+    }
+    box.innerHTML = html;
+    document.body.appendChild(box);
+    // Stop the animation while the tab is hidden
+    document.addEventListener('visibilitychange', function () {
+      box.style.display = document.hidden ? 'none' : '';
+    });
+  }
+  // Start after the page has loaded so it never delays first paint
+  if (document.readyState === 'complete') setTimeout(start, 300);
+  else window.addEventListener('load', function () { setTimeout(start, 300); });
 })();
