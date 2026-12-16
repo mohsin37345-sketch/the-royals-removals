@@ -646,6 +646,16 @@ function buildAreaPages() {
   const hubHtml = buildPage(hubContent, hubVars);
   writePage('areas/index.html', hubHtml);
 
+  // Local-only preview of the hub in the new design (RR_PREVIEW=1 node build.js).
+  // Same content and canonical as /areas/, noindex, and kept out of the sitemap.
+  if (process.env.RR_PREVIEW) {
+    const previewHtml = buildPage(render(readTemplate('area-hub-nh.html'), hubVars), { ...hubVars, noindex: true });
+    const previewPath = path.join(DIST, 'areas-preview', 'index.html');
+    ensureDir(path.dirname(previewPath));
+    fs.writeFileSync(previewPath, previewHtml, 'utf8');
+    console.log('  ✓ areas-preview/index.html (local preview, not in sitemap)');
+  }
+
   // Region pages + child pages
   const regionTpl = readTemplate('area-region.html');
   const childTpl = readTemplate('area-child.html');
