@@ -3626,21 +3626,93 @@
       {
         "slug": "monkspath",
         "name": "Monkspath",
+        "customTemplate": "area-monkspath.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Monkspath",
+        "metaTitle": "House Removals Monkspath, Solihull | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Monkspath, Solihull. Family moves, packing and storage across B90, Shirley and Hillfield. Get a free quote today.",
         "primaryKeyword": "house removals monkspath",
         "secondaryKeywords": [
           "house removals in monkspath",
-          "house removal company monkspath",
-          "house removal monkspath",
-          "man with a van monkspath"
+          "removals monkspath",
+          "removal company monkspath",
+          "house movers monkspath",
+          "man and van monkspath",
+          "removals monkspath solihull",
+          "house removals b90",
+          "office removals monkspath"
         ],
+        "intro": "House removals in Monkspath, Solihull, for family homes and Blythe Valley Park offices, from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-16",
+        "primaryImage": "/images/house-removals-monkspath-wrapped-furniture-van.jpg",
+        "primaryImageDetails": {
+          "width": 864,
+          "height": 1152,
+          "caption": "Sofa, armchair and furniture wrapped in film and strapped in a van for house removals in Monkspath, Solihull",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Monkspath, Solihull",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.388,
+              "longitude": -1.799
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Monkspath, Solihull",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.388,
+            "longitude": -1.799
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Solihull",
+            "postalCode": "B90",
+            "addressRegion": "West Midlands",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Metropolitan Borough of Solihull"
+          }
+        },
         "nearbyAreas": [
           "shirley",
+          "knowle",
+          "cheswick-green",
           "dickens-heath",
+          "hockley-heath",
+          "dorridge",
           "solihull-town"
         ],
-        "propertyTypes": "a variety of terraced homes and traditional semis",
-        "accessNotes": "mostly unrestricted residential parking with easy van access",
-        "mainRoads": "local routes connecting to Solihull"
+        "propertyTypes": "family homes on cul-de-sac estates with drives and garages",
+        "accessNotes": "most homes have a drive, so the van loads off the road",
+        "mainRoads": "A34 Stratford Road, M42 Junction 4",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Monkspath?",
+            "a": "<strong>£400 – £700 for a 1-bed home up to £1,400 – £2,500+ for 5 bedrooms or more, on a local move.</strong> A 3-bed house is £800 – £1,400 and a 4-bed £1,000 – £1,800. Hourly work is £40 – £60 with 1 man and a van, or £60 – £95 with 2, for at least 2 hours."
+          },
+          {
+            "q": "Do you cover Shirley, Hillfield and Dickens Heath too?",
+            "a": "<strong>Yes.</strong> Crews also work across Shirley, Hillfield, Dickens Heath, Cheswick Green, Widney and Solihull town centre."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes.</strong> Partial packing costs £100 – £300, fragile items only £80 – £200, and a full pack £200 – £800+. Storage costs £80 – £150 a month for a small space, £100 – £200 for medium and £200 – £400 for large."
+          },
+          {
+            "q": "Can you move offices at Blythe Valley Park?",
+            "a": "<strong>Yes.</strong> Office moves there are usually booked at a weekend, with a planned order of work. Send the building's loading and lift rules with your quote request."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes.</strong> Monkspath moves have Goods in Transit (GIT) cover up to £50,000 and public liability cover up to £5 million. <a href=\"/insurance/\">Read about our insurance</a>."
+          }
+        ]
       },
       {
         "slug": "bentley-heath",
