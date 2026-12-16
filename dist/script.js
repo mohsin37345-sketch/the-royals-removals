@@ -2727,3 +2727,127 @@
     });
   });
 })();
+
+/* Christmas offers popup: shown once, a few seconds after the page loads.
+   Closing it (or claiming an offer) is remembered in localStorage. */
+(function () {
+  var KEY = 'rr_xmas_2026_seen';
+  var EMAIL = 'theroyalsremovals@gmail.com'; // same as data/config.json
+  try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+  if (/^\/(get-a-quote|privacy|terms|thank)/.test(location.pathname)) return;
+
+  function mailto(subject, body) {
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  var details = '\n\nMoving from (postcode):\nMoving to (postcode):\nProperty size:\nPreferred move date:\nPhone number:\n\nThank you.';
+  var xmasMail = mailto('Christmas 20% Discount Enquiry',
+    'Hello The Royals Removals,\n\nI would like to claim the Christmas 20% discount on a home removal. My move details are below.' + details);
+  var careMail = mailto('Special Care 30% Discount Enquiry',
+    'Hello The Royals Removals,\n\nI would like to ask about the Special Care 30% discount. The move is for (myself / a family member), who is (elderly / living with a disability). Any help needed on the day:' + details);
+
+  var tree = '<svg class="rr-xmas__art" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="75" rx="54" ry="4" fill="#F6F1E8" opacity=".18"/><path d="M42 2l11 13h-6l9 11H28l9-11h-6z" fill="#2F7D5B"/><rect x="39" y="26" width="6" height="4" fill="#8A5A2B"/><path d="M42-1l1.5 3 3.3.4-2.4 2.3.6 3.3L42 6.4l-3 1.6.6-3.3-2.4-2.3 3.3-.4z" fill="#F0C040"/><circle cx="37" cy="20" r="1.6" fill="#E25B5B"/><circle cx="47" cy="22" r="1.6" fill="#F0C040"/><circle cx="43" cy="12" r="1.4" fill="#F6F1E8"/><path d="M24 30l40 0M30 30l-2 0" stroke="#E25B5B" stroke-width="2" stroke-linecap="round"/><rect x="12" y="30" width="62" height="34" rx="4" fill="#F6F1E8"/><rect x="18" y="44" width="50" height="4" rx="2" fill="#C9A84C"/><path d="M74 40h17l12 13v11H74z" fill="#D8C29B"/><path d="M78 44h11l9 9H78z" fill="#1B2A47"/><rect x="100" y="57" width="5" height="3" rx="1" fill="#F0C040"/><circle cx="29" cy="66" r="7" fill="#0E1626" stroke="#D8C29B" stroke-width="3"/><circle cx="88" cy="66" r="7" fill="#0E1626" stroke="#D8C29B" stroke-width="3"/><g fill="#F6F1E8" opacity=".8"><circle cx="8" cy="14" r="1.5"/><circle cx="100" cy="10" r="2"/><circle cx="112" cy="30" r="1.3"/><circle cx="70" cy="8" r="1.2"/></g></svg>';
+  var care = '<svg class="rr-xmas__art" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="75" rx="46" ry="4" fill="#F6F1E8" opacity=".18"/><path d="M60 8L98 38h-9v34H31V38h-9z" fill="rgba(246,241,232,.08)" stroke="#D8C29B" stroke-width="3" stroke-linejoin="round"/><path d="M60 64c-11-7.5-16-13-16-19 0-4.5 3.4-7.8 7.6-7.8 3.4 0 6.3 2 8.4 5 2.1-3 5-5 8.4-5 4.2 0 7.6 3.3 7.6 7.8 0 6-5 11.5-16 19z" fill="#E25B5B"/><path d="M50 44.5c.6-2.4 2.4-3.8 4.6-3.8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><g transform="translate(60 9)"><ellipse cx="-6" cy="-2" rx="7" ry="3.2" transform="rotate(-25 -6 -2)" fill="#2F7D5B"/><ellipse cx="6" cy="-2" rx="7" ry="3.2" transform="rotate(25 6 -2)" fill="#2F7D5B"/><circle cx="-2" cy="-4" r="2.4" fill="#E25B5B"/><circle cx="2.4" cy="-4.6" r="2.4" fill="#C0392B"/><circle cx="0" cy="-1" r="2.4" fill="#E25B5B"/></g><g fill="#F6F1E8" opacity=".8"><circle cx="14" cy="18" r="1.6"/><circle cx="106" cy="16" r="1.8"/><circle cx="110" cy="52" r="1.2"/><circle cx="10" cy="50" r="1.3"/></g></svg>';
+  var garland = '<svg class="rr-xmas__garland" width="190" height="24" viewBox="0 0 190 24" aria-hidden="true"><path d="M4 6q46 18 91 0t91 0" fill="none" stroke="#2F7D5B" stroke-width="3"/><g fill="#F0C040"><circle cx="30" cy="13" r="4"/><circle cx="95" cy="7" r="4"/><circle cx="160" cy="13" r="4"/></g><g fill="#E25B5B"><circle cx="62" cy="13" r="4"/><circle cx="128" cy="13" r="4"/></g></svg>';
+
+  function open() {
+    var lastFocus = document.activeElement;
+    var wrap = document.createElement('div');
+    wrap.className = 'rr-xmas';
+    wrap.innerHTML =
+      '<div class="rr-xmas__box" role="dialog" aria-modal="true" aria-labelledby="rr-xmas-title">'
+      + '<div class="rr-xmas__snow" aria-hidden="true"></div>'
+      + '<button type="button" class="rr-xmas__close" aria-label="Close offers">&times;</button>'
+      + '<div class="rr-xmas__head">' + garland
+      + '<p class="rr-xmas__eyebrow">The Royals Removals</p>'
+      + '<h2 class="rr-xmas__title" id="rr-xmas-title">Christmas <em>Offers</em> on Home Removals</h2></div>'
+      + '<div class="rr-xmas__cards">'
+      + '<div class="rr-xmas__card">' + tree
+      + '<p class="rr-xmas__pct">20<span>%</span></p><h3 class="rr-xmas__name">Christmas Special</h3>'
+      + '<p class="rr-xmas__text">20% off home removal services this Christmas, with a fixed quote and fully insured crews.</p>'
+      + '<a class="rr-xmas__cta" href="' + xmasMail + '">Claim Your 20% Discount</a></div>'
+      + '<div class="rr-xmas__card rr-xmas__card--care">' + care
+      + '<p class="rr-xmas__pct">30<span>%</span></p><h3 class="rr-xmas__name">Special Care Discount</h3>'
+      + '<p class="rr-xmas__text">30% off for elderly customers and people with disabilities. We carry, dismantle and rebuild your furniture, so moving home is easier and costs less.</p>'
+      + '<a class="rr-xmas__cta" href="' + careMail + '">Claim Your 30% Discount</a></div>'
+      + '</div>'
+      + '<p class="rr-xmas__note">Opens your email app with the subject and a short message filled in.</p>'
+      + '</div>';
+    document.body.appendChild(wrap);
+
+    if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var snow = wrap.querySelector('.rr-xmas__snow'), html = '';
+      for (var i = 0; i < 18; i++) {
+        var s = 3 + Math.random() * 4;
+        html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) + 'px;--dx:' + Math.round(Math.random() * 60 - 30) + 'px;animation-duration:' + (6 + Math.random() * 6).toFixed(1) + 's;animation-delay:-' + (Math.random() * 8).toFixed(1) + 's"></i>';
+      }
+      snow.innerHTML = html;
+    }
+
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { wrap.classList.add('is-open'); });
+    var closeBtn = wrap.querySelector('.rr-xmas__close');
+    closeBtn.focus();
+
+    function close() {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      wrap.classList.remove('is-open');
+      setTimeout(function () { wrap.remove(); }, 350);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') return close();
+      if (e.key !== 'Tab') return;
+      var f = wrap.querySelectorAll('button, a[href]'), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    document.addEventListener('keydown', onKey);
+    closeBtn.addEventListener('click', close);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    wrap.querySelectorAll('.rr-xmas__cta').forEach(function (a, i) {
+      a.addEventListener('click', function () {
+        if (window.rrTrack) window.rrTrack('promo_claim', { offer: i ? 'special care 30' : 'christmas 20' });
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+        setTimeout(close, 300);
+      });
+    });
+  }
+
+  function start() { setTimeout(open, 4000); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+
+/* Christmas snowfall: light, decorative, never clickable.
+   Set SNOW_ON to false (or delete this block and its CSS) after the season. */
+(function () {
+  var SNOW_ON = true;
+  if (!SNOW_ON) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function start() {
+    var w = window.innerWidth;
+    var count = w < 600 ? 14 : w < 1024 ? 22 : 34; // kept low on purpose
+    var box = document.createElement('div'), html = '';
+    box.className = 'rr-snow';
+    box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < count; i++) {
+      var size = 2.5 + Math.random() * 3.5;
+      var dur = 9 + Math.random() * 12;
+      html += '<i style="left:' + (Math.random() * 100).toFixed(2) + '%;width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1)
+        + 'px;opacity:' + (0.35 + Math.random() * 0.5).toFixed(2) + ';--dx:' + Math.round(Math.random() * 120 - 60)
+        + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) + 's"></i>';
+    }
+    box.innerHTML = html;
+    document.body.appendChild(box);
+    // Stop the animation while the tab is hidden
+    document.addEventListener('visibilitychange', function () {
+      box.style.display = document.hidden ? 'none' : '';
+    });
+  }
+  // Start after the page has loaded so it never delays first paint
+  if (document.readyState === 'complete') setTimeout(start, 300);
+  else window.addEventListener('load', function () { setTimeout(start, 300); });
+})();
