@@ -103,84 +103,428 @@
   </div>
 
   <main id="main">
-      <!-- Breadcrumb -->
-  <section class="breadcrumb-bar">
-    <div class="container">
-      <nav aria-label="Breadcrumb">
-        <ol class="breadcrumb">
-          <li><a href="/">Home</a></li>
-          <li class="active">Areas We Serve</li>
-        </ol>
-      </nav>
-    </div>
-  </section>
+      <style>
+    /* Size-matched fallback so text does not reflow when Inter loads */
+    @font-face { font-family:'Inter Fallback'; src:local('Arial'), local('Helvetica'); font-weight:300 500; size-adjust:106.8%; ascent-override:90.7%; descent-override:22.68%; line-gap-override:0%; }
+    @font-face { font-family:'Inter Fallback'; src:local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'); font-weight:600 800; size-adjust:100.9%; ascent-override:96%; descent-override:24%; line-gap-override:0%; }
+    .nh { font-family:'Inter','Inter Fallback',-apple-system,BlinkMacSystemFont,sans-serif; }
+    .nh { --ink:#0E1626; --ink7:#1E2B45; --iv:#F6F1E8; --iv50:#FBF8F3; --champ:#EFE6D5; --gold:#B08D57; --gold-l:#D8C29B; --gold-d:#8C6D3D; --line:#E3DACB;
+      --ease:cubic-bezier(.22,1,.36,1); --disp:'Fraunces',Georgia,serif; --card:0 1px 0 rgba(14,22,38,.04),0 20px 40px -24px rgba(14,22,38,.25); --soft:0 30px 60px -30px rgba(14,22,38,.35);
+      color:var(--ink); background:var(--iv50); }
+    .nh * { box-sizing:border-box; }
+    .nh a { color:inherit; }
+    .nh-wrap { width:100%; max-width:1400px; margin:0 auto; padding:0 20px; position:relative; }
+    @media (min-width:768px){ .nh-wrap { padding:0 32px; } }
+    @media (min-width:1280px){ .nh-wrap { padding:0 40px; } }
+    .nh-sec { position:relative; padding:80px 0; }
+    @media (min-width:640px){ .nh-sec { padding:112px 0; } }
+    .nh > section:not(.nh-hero) { content-visibility:auto; contain-intrinsic-size:auto 900px; }
+    .nh-eyebrow { display:inline-flex; align-items:center; gap:12px; margin:0; font-size:.7rem; font-weight:600; letter-spacing:.28em; text-transform:uppercase; color:#765930; }
+    .nh-eyebrow::before { content:""; width:32px; height:1px; background:var(--gold); }
+    .nh-dark .nh-eyebrow { color:var(--gold-l); }
+    .nh-center { text-align:center; margin-left:auto; margin-right:auto; }
+    .nh-center .nh-eyebrow { justify-content:center; }
+    .nh-h2 { margin:20px 0 0; font-family:var(--disp); font-weight:300; font-size:2.2rem; line-height:1.08; letter-spacing:-.02em; color:var(--ink); }
+    @media (min-width:640px){ .nh-h2 { font-size:2.8rem; } }
+    @media (min-width:1024px){ .nh-h2 { font-size:3.3rem; } }
+    .nh-dark .nh-h2 { color:var(--iv); }
+    .nh-gold { font-style:italic; color:#957443; }
+    .nh-dark .nh-gold { color:var(--gold); }
+    .nh-head { max-width:52rem; }
+    .nh-p { margin:20px 0 0; max-width:46rem; font-size:1.05rem; line-height:1.75; color:rgba(14,22,38,.74); }
+    .nh-center .nh-p { margin-left:auto; margin-right:auto; }
+    .nh-dark .nh-p { color:rgba(246,241,232,.74); }
+    .nh-p strong, .nh-card p strong { color:var(--ink); font-weight:600; }
+    .nh-dark .nh-p strong, .nh-dark .nh-card p strong { color:var(--iv); }
+    .nh-tl { font-weight:600; color:var(--ink); text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:2px; text-underline-offset:4px; transition:color .3s; }
+    .nh-tl:hover { color:var(--gold-d); }
+    .nh-dark .nh-tl { color:var(--gold-l); }
+    .nh-dark .nh-tl:hover { color:var(--iv); }
+    .nh-btn { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 28px; border:0; border-radius:999px; font:inherit; font-size:.95rem; font-weight:600; text-decoration:none; cursor:pointer; transition:transform .45s var(--ease), box-shadow .35s, background-color .3s, color .3s, border-color .3s; }
+    .nh-btn:hover { box-shadow:0 16px 32px -16px rgba(14,22,38,.55); }
+    .nh-btn:active { transform:scale(.96); }
+    .nh-btn--ink { background:var(--ink); color:var(--iv) !important; }
+    .nh-btn--ink:hover { background:var(--ink7); }
+    .nh-btn--gold { background:var(--gold); color:var(--ink) !important; }
+    .nh-btn--gold:hover { background:var(--gold-l); }
+    .nh-btn--ghost { border:1px solid rgba(14,22,38,.15); color:var(--ink) !important; background:transparent; }
+    .nh-btn--ghost:hover { border-color:var(--ink); background:var(--ink); color:var(--iv) !important; }
+    .nh-btn--ghost-l { border:1px solid rgba(246,241,232,.25); color:var(--iv) !important; background:transparent; }
+    .nh-btn--ghost-l:hover { border-color:var(--iv); background:var(--iv); color:var(--ink) !important; }
+    .nh-ic { display:block; flex-shrink:0; }
+    .nh-tick { display:grid; place-items:center; flex-shrink:0; width:20px; height:20px; margin-top:2px; border-radius:50%; background:rgba(176,141,87,.15); box-shadow:inset 0 0 0 1px rgba(176,141,87,.5); color:var(--gold-d); }
 
-  <!-- Page Hero -->
-  <section class="hero">
-    <div class="hero__bg-overlay"></div>
-    <div class="container hero__inner">
+    /* Hero */
+    .nh-hero { position:relative; overflow:hidden; padding:112px 0 64px; background:var(--iv50); }
+    @media (min-width:1024px){ .nh-hero { padding:136px 0 80px; } }
+    .nh-hero::before { content:""; position:absolute; left:40%; top:30%; width:40rem; height:40rem; margin:-20rem 0 0 -20rem; border-radius:50%; background:radial-gradient(circle,rgba(216,194,155,.38),transparent 65%); pointer-events:none; }
+    .nh-hero__grid { position:relative; display:grid; gap:48px; }
+    @media (min-width:1024px){ .nh-hero__grid { grid-template-columns:7fr 5fr; gap:40px; } }
+    .nh-crumbs ol { display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; font-size:.8rem; color:rgba(14,22,38,.6); }
+    .nh-crumbs li + li::before { content:"/"; margin-right:6px; color:var(--gold); }
+    .nh-crumbs a { text-decoration:none; }
+    .nh-crumbs a:hover { color:var(--gold-d); text-decoration:underline; }
+    .nh-crumbs [aria-current] { font-weight:600; color:var(--ink); }
+    .nh-h1 { margin:24px 0 0; font-family:var(--disp); font-weight:300; font-size:clamp(2.6rem,7vw,5.4rem); line-height:1; letter-spacing:-.03em; color:var(--ink); }
+    .nh-h1 em { display:block; font-style:italic; color:#957443; }
+    .nh-hero__p { margin:28px 0 0; max-width:38rem; font-size:1.05rem; line-height:1.75; color:rgba(14,22,38,.74); }
+    .nh-hero__p + .nh-hero__p { margin-top:16px; }
+    .nh-hero__p strong { font-weight:600; color:var(--ink); }
+    .nh-checks { display:grid; gap:12px 24px; max-width:40rem; margin:28px 0 0; padding:0; list-style:none; }
+    @media (min-width:640px){ .nh-checks { grid-template-columns:1fr 1fr; } }
+    .nh-checks li { display:flex; align-items:flex-start; gap:12px; font-size:.92rem; line-height:1.5; color:rgba(14,22,38,.84); }
+    .nh-ctas { display:flex; flex-wrap:wrap; gap:12px; margin-top:36px; }
+    .nh-wa { color:#25D366; }
+    .nh-btn--ghost:hover .nh-wa { color:var(--iv); }
+    .nh-visual { position:relative; }
+    .nh-photo { position:relative; aspect-ratio:4/5; width:100%; max-width:480px; margin-left:auto; overflow:hidden; border-radius:999px 999px 28px 28px; background:var(--ink); box-shadow:var(--soft); }
+    .nh-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:35% 50%; }
+    .nh-photo::after { content:""; position:absolute; inset:12px; border:1px solid rgba(246,241,232,.3); border-radius:999px 999px 20px 20px; }
+    .nh-callcard { position:relative; z-index:2; width:92%; max-width:400px; margin:-96px auto 0; padding:24px; border:1px solid rgba(14,22,38,.05); border-radius:28px; background:rgba(251,248,243,.97); box-shadow:var(--soft); }
+    @media (min-width:640px){ .nh-callcard { padding:28px; } }
+    @media (min-width:1024px){ .nh-callcard { position:absolute; left:-72px; bottom:-40px; margin:0; } }
+    .nh-callcard h3, .nh-cta__card h3 { margin:0; font-family:var(--disp); font-size:1.5rem; font-weight:300; color:var(--ink); }
+    .nh-callcard__sub { margin:4px 0 20px; font-size:.875rem; color:rgba(14,22,38,.65); }
+    .nh-form { display:grid; gap:12px; }
+    .nh-field { position:relative; }
+    .nh-field input { width:100%; padding:24px 16px 10px; border:1px solid var(--line); border-radius:16px; background:#fff; font:inherit; font-size:.95rem; color:var(--ink); outline:none; transition:border-color .2s; }
+    .nh-field input::placeholder { color:transparent; }
+    .nh-field input:focus { border-color:var(--gold); }
+    .nh-field label { position:absolute; left:16px; top:8px; font-size:.68rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(14,22,38,.68); pointer-events:none; transition:all .2s; }
+    .nh-field input:placeholder-shown:not(:focus) + label { top:17px; font-size:.9rem; letter-spacing:0; text-transform:none; }
+    .nh-form .nh-btn { width:100%; }
 
-      <!-- Left: Copy -->
-      <div class="hero__copy">
+    /* Trust row */
+    .nh-trust { position:relative; background:var(--ink); color:var(--iv); }
+    .nh-trust__grid { display:grid; grid-template-columns:1fr 1fr; }
+    @media (min-width:1024px){ .nh-trust__grid { grid-template-columns:repeat(4,1fr); } .nh-trust__item + .nh-trust__item { border-left:1px solid rgba(246,241,232,.1); } }
+    .nh-trust__item { display:flex; align-items:center; gap:14px; padding:22px 8px 22px 0; color:var(--iv) !important; text-decoration:none; }
+    @media (min-width:1024px){ .nh-trust__item { padding:28px 32px; } }
+    .nh-trust__ic { display:grid; place-items:center; flex-shrink:0; width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,rgba(176,141,87,.25),rgba(176,141,87,.05)); box-shadow:inset 0 0 0 1px rgba(176,141,87,.4); color:var(--gold-l); }
+    .nh-trust__item strong { display:block; font-size:.66rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:rgba(246,241,232,.6); }
+    .nh-trust__item span span { display:block; margin-top:2px; font-size:.95rem; font-weight:500; transition:color .3s; }
+    .nh-trust__item:hover span span { color:var(--gold-l); }
+
+    /* Know + logistics cards */
+    .nh-know { background:var(--iv); }
+    .nh-cards2 { display:grid; gap:20px; margin-top:48px; }
+    @media (min-width:900px){ .nh-cards2 { grid-template-columns:1fr 1fr; } }
+    .nh-card { position:relative; overflow:hidden; padding:32px; border:1px solid rgba(14,22,38,.06); border-radius:30px; background:var(--iv50); box-shadow:var(--card); transition:transform .5s var(--ease), box-shadow .5s; }
+    @media (min-width:640px){ .nh-card { padding:40px; } }
+    .nh-card:hover { transform:translateY(-4px); box-shadow:var(--soft); }
+    .nh-card::before { content:""; position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg,var(--gold-l),var(--gold),var(--gold-d)); transform:scaleX(0); transform-origin:left; transition:transform .7s; }
+    .nh-card:hover::before { transform:scaleX(1); }
+    .nh-card--dark { border:0; background:var(--ink); color:var(--iv); }
+    .nh-card__ic { display:grid; place-items:center; width:56px; height:56px; border-radius:16px; background:var(--ink); color:var(--gold-l); box-shadow:var(--card); }
+    .nh-card--dark .nh-card__ic { background:rgba(176,141,87,.18); box-shadow:inset 0 0 0 1px rgba(176,141,87,.4); }
+    .nh-card h3 { margin:24px 0 0; font-family:var(--disp); font-size:1.6rem; font-weight:300; line-height:1.25; }
+    .nh-card p { margin:14px 0 0; font-size:.97rem; line-height:1.75; color:rgba(14,22,38,.72); }
+    .nh-card--dark p { color:rgba(246,241,232,.74); }
+    .nh-card--dark p strong { color:var(--iv); }
+    .nh-store .nh-card__ic { background:rgba(176,141,87,.18); box-shadow:inset 0 0 0 1px rgba(176,141,87,.4); }
+
+    /* Cost */
+    .nh-cost { background:var(--iv50); }
+    .nh-cost__grid { display:grid; gap:40px; margin-top:48px; align-items:start; }
+    @media (min-width:1024px){ .nh-cost__grid { grid-template-columns:6fr 5fr; gap:56px; } }
+    .nh-table { width:100%; border-collapse:separate; border-spacing:0; border:1px solid rgba(14,22,38,.08); border-radius:28px; background:#fff; box-shadow:var(--card); font-size:1rem; }
+    .nh-table thead th:first-child { border-top-left-radius:27px; }
+    .nh-table thead th:last-child { border-top-right-radius:27px; }
+    .nh-table tbody tr:last-child th { border-bottom-left-radius:27px; }
+    .nh-table tbody tr:last-child td { border-bottom-right-radius:27px; }
+    .nh-table caption { padding:0 0 12px; text-align:left; font-size:.75rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#765930; }
+    .nh-table th, .nh-table td { padding:18px 24px; text-align:left; border-bottom:1px solid rgba(14,22,38,.07); }
+    .nh-table thead th { background:var(--ink); color:var(--iv); font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+    .nh-table tbody tr:last-child th, .nh-table tbody tr:last-child td { border-bottom:0; }
+    .nh-table tbody th { font-family:var(--disp); font-size:1.15rem; font-weight:400; }
+    .nh-table td { font-weight:600; color:var(--gold-d); white-space:nowrap; }
+    .nh-table tbody tr:hover { background:rgba(236,228,214,.4); }
+    .nh-cost__side .nh-p:first-child { margin-top:0; }
+    .nh-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+
+    /* Services */
+    .nh-services { background:var(--iv); }
+    .nh-svc { display:grid; gap:20px; margin:56px 0 0; padding:0; list-style:none; }
+    @media (min-width:700px){ .nh-svc { grid-template-columns:1fr 1fr; } }
+    @media (min-width:1100px){ .nh-svc { grid-template-columns:repeat(3,1fr); } }
+    .nh-svc > li { display:flex; }
+    .nh-svc .nh-card { display:flex; flex-direction:column; width:100%; background:#fff; }
+    .nh-svc .nh-card p { flex:1; }
+    .nh-svc__img { position:relative; aspect-ratio:16/10; margin:-32px -32px 0; overflow:hidden; }
+    @media (min-width:640px){ .nh-svc__img { margin:-40px -40px 0; } }
+    .nh-svc__img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.4s ease-out; }
+    .nh-card:hover .nh-svc__img img { transform:scale(1.06); }
+    .nh-svc__img + h3 { margin-top:28px; }
+    .nh-svc__links { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:24px; }
+    .nh-more { display:inline-flex; align-items:center; gap:10px; font-size:.9rem; font-weight:600; color:var(--ink) !important; text-decoration:none; }
+    .nh-more__ic { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--ink); color:var(--iv); transition:transform .5s; }
+    .nh-more:hover .nh-more__ic { transform:rotate(45deg); }
+    .nh-more:hover { color:var(--gold-d) !important; }
+    .nh-store { display:grid; gap:24px; margin-top:20px; padding:32px; border-radius:30px; background:var(--ink); color:var(--iv); }
+    @media (min-width:640px){ .nh-store { padding:40px 48px; } }
+    @media (min-width:900px){ .nh-store { grid-template-columns:auto 1fr; align-items:center; gap:40px; } }
+    .nh-store h3 { margin:0; font-family:var(--disp); font-size:2rem; font-weight:300; }
+    .nh-store p { margin:12px 0 0; max-width:48rem; line-height:1.75; color:rgba(246,241,232,.74); }
+    .nh-store strong { color:var(--iv); font-weight:600; }
+
+    /* Property types */
+    .nh-why { overflow:hidden; background:var(--ink); color:var(--iv); }
+    .nh-why::before { content:""; position:absolute; inset:0; opacity:.07; pointer-events:none; background-image:linear-gradient(#F6F1E8 1px,transparent 1px),linear-gradient(90deg,#F6F1E8 1px,transparent 1px); background-size:80px 80px; -webkit-mask-image:radial-gradient(ellipse at top,#000,transparent 70%); mask-image:radial-gradient(ellipse at top,#000,transparent 70%); }
+    .nh-types { position:relative; display:grid; gap:16px; margin:56px 0 0; padding:0; list-style:none; }
+    @media (min-width:640px){ .nh-types { grid-template-columns:1fr 1fr; } }
+    @media (min-width:1100px){ .nh-types { grid-template-columns:repeat(3,1fr); } }
+    .nh-types li { position:relative; padding:28px 32px; border:1px solid rgba(246,241,232,.1); border-radius:26px; background:rgba(246,241,232,.03); font-size:.97rem; line-height:1.7; color:rgba(246,241,232,.72); transition:border-color .5s, transform .5s var(--ease); }
+    .nh-types li:hover { transform:translateY(-4px); border-color:rgba(176,141,87,.45); }
+    .nh-types li strong { display:block; margin-bottom:10px; font-family:var(--disp); font-size:1.45rem; font-weight:300; color:var(--iv); }
+    .nh-types__n { position:absolute; right:26px; top:22px; font-family:var(--disp); font-size:1.6rem; font-style:italic; color:rgba(246,241,232,.15); }
+    .nh-types li.nh-types__note { display:flex; align-items:center; border-style:dashed; border-color:rgba(176,141,87,.45); color:rgba(246,241,232,.82); }
+
+    /* Downsizing */
+    .nh-down { background:var(--champ); }
+    .nh-down__grid { display:grid; gap:40px; align-items:center; }
+    @media (min-width:1024px){ .nh-down__grid { grid-template-columns:7fr 5fr; gap:64px; } }
+    .nh-steps3 { display:grid; gap:14px; margin:0; padding:0; list-style:none; counter-reset:s; }
+    .nh-steps3 li { display:flex; align-items:center; gap:18px; padding:20px 24px; border-radius:22px; background:var(--iv50); box-shadow:var(--card); font-weight:500; counter-increment:s; }
+    .nh-steps3 li::before { content:counter(s,decimal-leading-zero); display:grid; place-items:center; flex-shrink:0; width:44px; height:44px; border-radius:50%; background:var(--ink); font-family:var(--disp); font-style:italic; color:var(--gold-l); }
+
+    /* Parking */
+    .nh-park { background:var(--iv50); }
+    .nh-park .nh-card h3 { margin-top:24px; }
+
+    /* Areas */
+    .nh-areas { overflow:hidden; background:var(--iv); }
+    .nh-area-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:40px 0 0; padding:0; list-style:none; }
+    @media (min-width:768px){ .nh-area-list { grid-template-columns:repeat(3,1fr); } }
+    @media (min-width:1100px){ .nh-area-list { grid-template-columns:repeat(4,1fr); } }
+    .nh-area { display:flex; align-items:center; justify-content:space-between; gap:8px; height:100%; min-height:60px; padding:12px 18px; border:1px solid rgba(14,22,38,.1); border-radius:16px; background:rgba(251,248,243,.85); font-size:.93rem; font-weight:500; color:var(--ink) !important; text-decoration:none; transition:transform .3s, border-color .3s, background .3s, box-shadow .3s; }
+    .nh-area svg { flex-shrink:0; color:var(--gold); transition:transform .3s; }
+    .nh-area:hover { transform:translateY(-2px); border-color:var(--gold); background:#fff; box-shadow:var(--card); }
+    .nh-area:hover svg { transform:translateX(3px); }
+    .nh-area--hub { border:0; background:var(--ink); color:var(--gold-l) !important; font-weight:600; }
+    .nh-area--hub:hover { background:var(--gold); color:var(--ink) !important; }
+    .nh-routes { margin-top:0; }
+    .nh-areas__foot { margin:32px 0 0; }
+
+    /* FAQ */
+    .nh-faq { background:var(--iv50); }
+    .nh-faq__grid { display:grid; gap:48px; }
+    @media (min-width:1024px){ .nh-faq__grid { grid-template-columns:4fr 8fr; } .nh-faq__side { position:sticky; top:128px; align-self:start; } }
+    .nh-faq__list { display:grid; gap:12px; }
+    .nh .faq-item { margin:0; overflow:hidden; border:1px solid rgba(14,22,38,.1); border-radius:24px; background:transparent; box-shadow:none; transition:border-color .5s, background .5s, box-shadow .5s; }
+    .nh .faq-item:hover { border-color:rgba(14,22,38,.2); background:rgba(255,255,255,.6); }
+    .nh .faq-item[open] { border-color:rgba(176,141,87,.45); background:#fff; box-shadow:var(--card); }
+    .nh .faq-item__question { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 24px; list-style:none; cursor:pointer; color:var(--ink); }
+    .nh .faq-item__question::-webkit-details-marker { display:none; }
+    @media (min-width:640px){ .nh .faq-item__question { padding:24px 32px; } }
+    .nh .faq-item__question h3 { margin:0; font-family:var(--disp); font-size:1.25rem; font-weight:300; line-height:1.35; color:var(--ink); }
+    @media (min-width:640px){ .nh .faq-item__question h3 { font-size:1.4rem; } }
+    .nh .faq-item__question:hover h3 { color:var(--gold-d); }
+    .nh .faq-item__icon { display:grid; place-items:center; flex-shrink:0; width:42px; height:42px; border:1px solid rgba(14,22,38,.15); border-radius:50%; font-size:1.3rem; line-height:1; color:var(--ink); background:none; transition:transform .4s, background .4s, color .4s; }
+    .nh .faq-item[open] .faq-item__icon { transform:rotate(45deg); border-color:var(--ink); background:var(--ink); color:var(--gold-l); }
+    .nh .faq-item__answer { max-height:none; overflow:visible; max-width:46rem; padding:0 24px 26px; font-size:1rem; line-height:1.75; color:rgba(14,22,38,.72); }
+    @media (min-width:640px){ .nh .faq-item__answer { padding:0 32px 28px; } }
+    .nh .faq-item__answer a { font-weight:600; color:var(--ink); text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:2px; text-underline-offset:4px; }
+
+    /* CTA */
+    .nh-cta { overflow:hidden; background:var(--ink); color:var(--iv); }
+    .nh-cta__bg { position:absolute; inset:0; }
+    .nh-cta__bg img { width:100%; height:100%; object-fit:cover; opacity:.4; }
+    .nh-cta::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(to right,var(--ink),rgba(14,22,38,.88),rgba(14,22,38,.45)); }
+    .nh-cta .nh-wrap { z-index:2; }
+    .nh-cta__grid { display:grid; align-items:center; gap:48px; }
+    @media (min-width:1024px){ .nh-cta__grid { grid-template-columns:7fr 5fr; } }
+    .nh-cta .nh-h2 { font-size:clamp(2.4rem,6vw,4.6rem); }
+    .nh-cta address { margin:24px 0 0; font-style:normal; line-height:1.8; color:rgba(246,241,232,.74); }
+    .nh-cta address a, .nh-cta__links a { font-weight:600; color:var(--gold-l); text-decoration:underline; text-decoration-color:rgba(176,141,87,.6); text-underline-offset:4px; }
+    .nh-cta address a:hover, .nh-cta__links a:hover { color:var(--iv); }
+    .nh-cta__links { margin:16px 0 0; color:rgba(246,241,232,.6); }
+    .nh-cta__btns { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+    .nh-cta__badges { display:flex; flex-wrap:wrap; gap:20px; margin-top:28px; font-size:.875rem; color:rgba(246,241,232,.8); }
+    .nh-cta__badges span { display:flex; align-items:center; gap:8px; }
+    .nh-cta__badges svg { color:var(--gold-l); }
+    .nh-updated { margin:24px 0 0; font-size:.8rem; color:rgba(246,241,232,.55); }
+    .nh-cta__card { padding:28px; border:1px solid rgba(246,241,232,.1); border-radius:32px; background:rgba(14,22,38,.72); }
+    @media (min-width:640px){ .nh-cta__card { padding:36px; } }
+    .nh-cta__card h3 { margin-bottom:24px; color:var(--iv); }
+    .nh-cta__card .nh-field input { border-color:rgba(246,241,232,.15); background:rgba(246,241,232,.05); color:var(--iv); }
+    .nh-cta__card .nh-field input:focus { border-color:var(--gold); }
+    .nh-cta__card .nh-field label { color:rgba(246,241,232,.65); }
+
+    /* Large homes */
+    .nh-large { background:var(--iv); }
+    .nh-large__grid { display:grid; gap:48px; align-items:center; }
+    @media (min-width:1024px){ .nh-large__grid { grid-template-columns:6fr 5fr; gap:64px; } }
+    .nh-large__photo { position:relative; aspect-ratio:4/3; overflow:hidden; border-radius:28px 28px 120px 28px; background:var(--ink); box-shadow:var(--soft); }
+    .nh-large__photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .nh-do { display:grid; gap:12px; margin:28px 0 0; padding:0; list-style:none; max-width:46rem; }
+    .nh-do li { display:flex; align-items:flex-start; gap:12px; font-size:1rem; line-height:1.6; color:rgba(14,22,38,.8); }
+    .nh-do a { font-weight:600; }
+
+    .nh-svc--two { }
+    @media (min-width:1100px){ .nh-svc--two { grid-template-columns:1fr 1fr; } }
+    .nh-large__photo--tall { aspect-ratio:3/4; max-width:420px; width:100%; margin:0 auto; }
+    @media (min-width:900px){ .nh-store--img { grid-template-columns:220px 1fr; } }
+    .nh-store__img { position:relative; width:100%; max-width:240px; aspect-ratio:3/4; overflow:hidden; border-radius:22px; background:var(--ink7); }
+    .nh-store__img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nh *, .nh *::before, .nh *::after { transition-duration:.01ms !important; }
+    }
+    /* Areas hub: page-level additions */
+    .nh .hub-badge { display:inline-flex; align-items:center; gap:8px; margin:22px 0 0; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:#fff; font-size:.82rem; font-weight:600; color:var(--ink7); }
+    .nh .hub-badge__stars { color:var(--gold); letter-spacing:1px; }
+    .nh .hub-btn--line { border:1px solid rgba(246,241,232,.35); color:var(--iv) !important; background:transparent; }
+    .nh .hub-btn--line:hover { border-color:var(--gold-l); }
+    .nh .regions-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-top:40px; }
+    @media (min-width:640px){ .nh .regions-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (min-width:1024px){ .nh .regions-grid { grid-template-columns:repeat(3,1fr); gap:20px; } }
+    .nh .region-card { position:relative; display:flex; flex-direction:column; gap:16px; padding:24px; border:1px solid var(--line); border-radius:24px; background:#fff; color:var(--ink); text-decoration:none; box-shadow:var(--card); overflow:hidden; animation:none; transition:transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
+    .nh .region-card:hover { transform:translateY(-4px); border-color:var(--gold-l); box-shadow:var(--soft); }
+    .nh .region-card__accent { position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,var(--gold-d),var(--gold-l)); transform:scaleX(0); transform-origin:left; transition:transform .5s var(--ease); }
+    .nh .region-card:hover .region-card__accent { transform:scaleX(1); }
+    .nh .region-card__header { display:flex; align-items:center; gap:14px; margin:0; padding:0; }
+    .nh .region-card__icon-wrap { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--ink); color:var(--gold-l); }
+    .nh .region-card:hover .region-card__icon-wrap { background:var(--gold); color:#fff; }
+    .nh .region-card__title { margin:0; font-family:var(--disp); font-weight:400; font-size:1.45rem; line-height:1.15; color:var(--ink); }
+    .nh .region-card:hover .region-card__title { color:var(--gold-d); }
+    .nh .region-card__count { display:block; margin-top:3px; font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-d); }
+    .nh .region-card__areas { display:flex; flex-wrap:wrap; align-items:flex-start; align-content:flex-start; gap:8px; flex:0 0 auto; margin:0; padding:0; }
+    .nh .region-card__tag { display:inline-flex; align-items:center; height:30px; padding:0 12px; border-radius:999px; background:var(--iv); color:var(--ink7); font-size:.78rem; line-height:1; border:1px solid transparent; }
+    .nh .region-card:hover .region-card__tag { background:var(--champ); }
+    .nh .region-card__tag--more { background:transparent; border:1px dashed var(--gold-l); color:var(--gold-d); }
+    .nh .region-card__footer { margin-top:auto; padding:14px 0 0; border-top:1px solid var(--line); }
+    .nh .region-card__cta { display:inline-flex; align-items:center; gap:8px; font-size:.85rem; font-weight:600; color:var(--ink); }
+    .nh .region-card:hover .region-card__cta { color:var(--gold-d); gap:12px; }
+    .nh .form-trust-badges { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:18px; }
+    .nh .form-trust-badge { display:flex; align-items:center; gap:10px; padding:8px 14px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); text-decoration:none; }
+    .nh .form-trust-badge__name { display:block; font-size:.8rem; font-weight:600; color:var(--ink); }
+    .nh .form-trust-badge__stars { display:block; font-size:.75rem; color:var(--gold-d); }
+    .nh .nh-cta__card .form-trust-badge { background:rgba(246,241,232,.06); border-color:rgba(246,241,232,.15); }
+    .nh .nh-cta__card .form-trust-badge__name { color:var(--iv); }
+    .nh .nh-cta__card .form-trust-badge__stars { color:var(--gold-l); }
+
+    /* Areas hub: dark hero with a regions map, so it reads differently from the homepage */
+    .nh .hub-hero { background:radial-gradient(120% 90% at 85% 15%, #1B2A47 0%, #0E1626 55%, #0A101C 100%); }
+    .nh .hub-hero::before { background:radial-gradient(circle,rgba(216,194,155,.14),transparent 65%); }
+    .nh .hub-hero .nh-crumbs ol { color:rgba(246,241,232,.62); }
+    .nh .hub-hero .nh-crumbs a:hover { color:var(--gold-l); }
+    .nh .hub-hero .nh-crumbs [aria-current] { color:var(--iv); }
+    .nh .hub-hero .nh-h1 { color:var(--iv); }
+    .nh .hub-hero .nh-h1 em { color:var(--gold-l); }
+    .nh .hub-hero .nh-hero__p { color:rgba(246,241,232,.8); }
+    .nh .hub-hero .nh-checks li { color:rgba(246,241,232,.88); }
+    .nh .hub-hero .nh-tick { color:var(--gold-l); background:rgba(216,194,155,.12); box-shadow:inset 0 0 0 1px rgba(216,194,155,.45); }
+    .nh .hub-hero .hub-badge { background:rgba(246,241,232,.06); border-color:rgba(216,194,155,.3); color:var(--iv); }
+    .nh .hub-map { position:relative; width:100%; max-width:480px; aspect-ratio:400/420; margin-left:auto; border-radius:32px; border:1px solid rgba(216,194,155,.22); background:radial-gradient(80% 70% at 50% 50%, rgba(216,194,155,.10), rgba(14,22,38,0) 70%), rgba(246,241,232,.03); box-shadow:var(--soft); overflow:hidden; }
+    @media (min-width:1024px){ .nh .hub-hero .nh-callcard { left:-140px; } }
+    .nh .hub-map svg { display:block; width:100%; height:100%; }
+    .nh .hub-map__pulse { transform-box:fill-box; transform-origin:center; animation:hub-pulse 3.2s ease-out infinite; }
+    .nh .hub-map__pulse--2 { animation-delay:1.6s; }
+    @keyframes hub-pulse { from { transform:scale(.4); opacity:.7; } to { transform:scale(2.4); opacity:0; } }
+    .nh .hub-map__link { stroke-dasharray:3 5; animation:hub-dash 18s linear infinite; }
+    @keyframes hub-dash { to { stroke-dashoffset:-160; } }
+    @media (prefers-reduced-motion: reduce) { .nh .hub-map__pulse, .nh .hub-map__link { animation:none; } }
+    /* Areas hub hero, refined: map behind, card in its own column, tidy checklist */
+    .nh .hub-hero .nh-hero__grid { align-items:center; }
+    .nh .hub-hero > .hub-map { position:absolute; z-index:0; top:50%; left:58%; width:min(560px,40vw); max-width:none; aspect-ratio:400/420; margin:0; border:0; border-radius:0; background:none; box-shadow:none; overflow:visible; transform:translate(-50%,-46%); opacity:.75; pointer-events:none; }
+    .nh .hub-hero .nh-wrap { position:relative; z-index:1; }
+    .nh .hub-hero .nh-visual { display:flex; justify-content:flex-end; }
+    .nh .hub-hero .nh-callcard { position:relative; left:auto; bottom:auto; width:100%; max-width:420px; margin:0; background:rgba(251,248,243,.98); }
+    @media (min-width:1024px){ .nh .hub-hero .nh-callcard { left:auto; } }
+    @media (max-width:1023px){
+      .nh .hub-hero .nh-visual { justify-content:flex-start; }
+      .nh .hub-hero > .hub-map { display:none; }
+      .nh .hub-hero .nh-callcard { max-width:640px; }
+    }
+    .nh .hub-hero .nh-checks { grid-template-columns:1fr; gap:10px; max-width:640px; }
+    @media (min-width:640px){ .nh .hub-hero .nh-checks { grid-template-columns:1fr 1fr; } }
+    .nh .hub-hero .nh-checks li { align-items:center; gap:12px; padding:12px 14px; border:1px solid rgba(216,194,155,.2); border-radius:14px; background:rgba(246,241,232,.05); font-size:.9rem; line-height:1.4; }
+    .nh .hub-hero .nh-tick { width:22px; height:22px; margin:0; background:var(--gold); color:var(--ink); box-shadow:none; }
+    .nh .hub-hero .nh-ctas { gap:12px; }
+    @media (max-width:639px){ .nh .hub-hero .nh-ctas .nh-btn { width:100%; justify-content:center; } }
+    .nh .hub-hero .form-trust-badges { justify-content:center; gap:12px; }
+    .nh .form-trust-badges .trustpilot-widget { flex:0 0 auto !important; min-width:0 !important; }
+    .nh .form-trust-badges .form-trust-badge { min-height:48px; }
+    @media (prefers-reduced-motion: reduce) { .nh .region-card, .nh .region-card__accent { transition:none; } }
+
+    /* Areas hub hero: motion */
+    @keyframes hub-rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+    @keyframes hub-lift { from { transform:translateY(22px); } to { transform:none; } }
+    @keyframes hub-slide { from { opacity:0; transform:translateX(40px) scale(.98); } to { opacity:1; transform:none; } }
+    @keyframes hub-pop { 0% { opacity:0; transform:scale(0); } 70% { opacity:1; transform:scale(1.35); } 100% { opacity:1; transform:scale(1); } }
+    @keyframes hub-fade { from { opacity:0; } to { opacity:1; } }
+    @keyframes hub-shine { 0%,55% { background-position:150% 0; } 100% { background-position:-50% 0; } }
+    @keyframes hub-drift { 0%,100% { transform:translate(0,0) scale(1); } 50% { transform:translate(60px,40px) scale(1.12); } }
+    @keyframes hub-breathe { 0%,100% { opacity:.12; } 50% { opacity:.28; } }
+    .nh .hub-hero::before { animation:hub-drift 16s ease-in-out infinite; }
+    .nh .hub-hero .nh-crumbs { animation:hub-rise .7s var(--ease) both; }
+    .nh .hub-hero .hub-badge { animation:hub-rise .7s var(--ease) .08s both; }
+    .nh .hub-hero .nh-h1 { animation:hub-lift .9s var(--ease) .12s both; }
+    .nh .hub-hero .nh-hero__p { animation:hub-lift .9s var(--ease) .22s both; }
+    .nh .hub-hero .nh-checks li { animation:hub-rise .6s var(--ease) both; transition:transform .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease); }
+    .nh .hub-hero .nh-checks li:nth-child(1) { animation-delay:.34s; }
+    .nh .hub-hero .nh-checks li:nth-child(2) { animation-delay:.42s; }
+    .nh .hub-hero .nh-checks li:nth-child(3) { animation-delay:.50s; }
+    .nh .hub-hero .nh-checks li:nth-child(4) { animation-delay:.58s; }
+    .nh .hub-hero .nh-checks li:hover { transform:translateY(-2px); border-color:rgba(216,194,155,.55); background:rgba(246,241,232,.09); }
+    .nh .hub-hero .nh-ctas { animation:hub-rise .7s var(--ease) .68s both; }
+    .nh .hub-hero .nh-callcard { animation:hub-slide .9s var(--ease) .3s both; }
+    .nh .hub-hero .nh-h1 em { background:linear-gradient(100deg,var(--gold-l) 0%,var(--gold-l) 40%,#FFF4D6 50%,var(--gold-l) 60%,var(--gold-l) 100%); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:hub-shine 6s ease-in-out 1.2s infinite; }
+    .nh .hub-map__link { animation:hub-fade .6s ease-out calc(.5s + var(--i) * .06s) both, hub-dash 18s linear 1.4s infinite; }
+    .nh .hub-map__pin { transform-box:fill-box; transform-origin:center; animation:hub-pop .5s var(--ease) calc(.4s + var(--i) * .05s) both; }
+    .nh .hub-map__glow { animation:hub-breathe 3.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .nh .hub-hero::before, .nh .hub-hero .nh-crumbs, .nh .hub-hero .hub-badge, .nh .hub-hero .nh-h1, .nh .hub-hero .nh-hero__p, .nh .hub-hero .nh-checks li, .nh .hub-hero .nh-ctas, .nh .hub-hero .nh-callcard, .nh .hub-hero .nh-h1 em, .nh .hub-map__glow { animation:none; }
+      .nh .hub-map__link, .nh .hub-map__pin { animation:none; opacity:1; }
+      .nh .hub-map__van { display:none; }
+    }
+  </style>
+
+  <article class="nh">
+
+  <!-- Hero -->
+  <section class="nh-hero hub-hero" aria-labelledby="hub-title">
+    <div class="hub-map"><svg viewBox="0 0 400 420" aria-hidden="true" focusable="false"><g fill="#F6F1E8" opacity=".09"><circle cx="20" cy="20" r="1"/><circle cx="20" cy="44" r="1"/><circle cx="20" cy="68" r="1"/><circle cx="20" cy="92" r="1"/><circle cx="20" cy="116" r="1"/><circle cx="20" cy="140" r="1"/><circle cx="20" cy="164" r="1"/><circle cx="20" cy="188" r="1"/><circle cx="20" cy="212" r="1"/><circle cx="20" cy="236" r="1"/><circle cx="20" cy="260" r="1"/><circle cx="20" cy="284" r="1"/><circle cx="20" cy="308" r="1"/><circle cx="20" cy="332" r="1"/><circle cx="20" cy="356" r="1"/><circle cx="20" cy="380" r="1"/><circle cx="20" cy="404" r="1"/><circle cx="44" cy="20" r="1"/><circle cx="44" cy="44" r="1"/><circle cx="44" cy="68" r="1"/><circle cx="44" cy="92" r="1"/><circle cx="44" cy="116" r="1"/><circle cx="44" cy="140" r="1"/><circle cx="44" cy="164" r="1"/><circle cx="44" cy="188" r="1"/><circle cx="44" cy="212" r="1"/><circle cx="44" cy="236" r="1"/><circle cx="44" cy="260" r="1"/><circle cx="44" cy="284" r="1"/><circle cx="44" cy="308" r="1"/><circle cx="44" cy="332" r="1"/><circle cx="44" cy="356" r="1"/><circle cx="44" cy="380" r="1"/><circle cx="44" cy="404" r="1"/><circle cx="68" cy="20" r="1"/><circle cx="68" cy="44" r="1"/><circle cx="68" cy="68" r="1"/><circle cx="68" cy="92" r="1"/><circle cx="68" cy="116" r="1"/><circle cx="68" cy="140" r="1"/><circle cx="68" cy="164" r="1"/><circle cx="68" cy="188" r="1"/><circle cx="68" cy="212" r="1"/><circle cx="68" cy="236" r="1"/><circle cx="68" cy="260" r="1"/><circle cx="68" cy="284" r="1"/><circle cx="68" cy="308" r="1"/><circle cx="68" cy="332" r="1"/><circle cx="68" cy="356" r="1"/><circle cx="68" cy="380" r="1"/><circle cx="68" cy="404" r="1"/><circle cx="92" cy="20" r="1"/><circle cx="92" cy="44" r="1"/><circle cx="92" cy="68" r="1"/><circle cx="92" cy="92" r="1"/><circle cx="92" cy="116" r="1"/><circle cx="92" cy="140" r="1"/><circle cx="92" cy="164" r="1"/><circle cx="92" cy="188" r="1"/><circle cx="92" cy="212" r="1"/><circle cx="92" cy="236" r="1"/><circle cx="92" cy="260" r="1"/><circle cx="92" cy="284" r="1"/><circle cx="92" cy="308" r="1"/><circle cx="92" cy="332" r="1"/><circle cx="92" cy="356" r="1"/><circle cx="92" cy="380" r="1"/><circle cx="92" cy="404" r="1"/><circle cx="116" cy="20" r="1"/><circle cx="116" cy="44" r="1"/><circle cx="116" cy="68" r="1"/><circle cx="116" cy="92" r="1"/><circle cx="116" cy="116" r="1"/><circle cx="116" cy="140" r="1"/><circle cx="116" cy="164" r="1"/><circle cx="116" cy="188" r="1"/><circle cx="116" cy="212" r="1"/><circle cx="116" cy="236" r="1"/><circle cx="116" cy="260" r="1"/><circle cx="116" cy="284" r="1"/><circle cx="116" cy="308" r="1"/><circle cx="116" cy="332" r="1"/><circle cx="116" cy="356" r="1"/><circle cx="116" cy="380" r="1"/><circle cx="116" cy="404" r="1"/><circle cx="140" cy="20" r="1"/><circle cx="140" cy="44" r="1"/><circle cx="140" cy="68" r="1"/><circle cx="140" cy="92" r="1"/><circle cx="140" cy="116" r="1"/><circle cx="140" cy="140" r="1"/><circle cx="140" cy="164" r="1"/><circle cx="140" cy="188" r="1"/><circle cx="140" cy="212" r="1"/><circle cx="140" cy="236" r="1"/><circle cx="140" cy="260" r="1"/><circle cx="140" cy="284" r="1"/><circle cx="140" cy="308" r="1"/><circle cx="140" cy="332" r="1"/><circle cx="140" cy="356" r="1"/><circle cx="140" cy="380" r="1"/><circle cx="140" cy="404" r="1"/><circle cx="164" cy="20" r="1"/><circle cx="164" cy="44" r="1"/><circle cx="164" cy="68" r="1"/><circle cx="164" cy="92" r="1"/><circle cx="164" cy="116" r="1"/><circle cx="164" cy="140" r="1"/><circle cx="164" cy="164" r="1"/><circle cx="164" cy="188" r="1"/><circle cx="164" cy="212" r="1"/><circle cx="164" cy="236" r="1"/><circle cx="164" cy="260" r="1"/><circle cx="164" cy="284" r="1"/><circle cx="164" cy="308" r="1"/><circle cx="164" cy="332" r="1"/><circle cx="164" cy="356" r="1"/><circle cx="164" cy="380" r="1"/><circle cx="164" cy="404" r="1"/><circle cx="188" cy="20" r="1"/><circle cx="188" cy="44" r="1"/><circle cx="188" cy="68" r="1"/><circle cx="188" cy="92" r="1"/><circle cx="188" cy="116" r="1"/><circle cx="188" cy="140" r="1"/><circle cx="188" cy="164" r="1"/><circle cx="188" cy="188" r="1"/><circle cx="188" cy="212" r="1"/><circle cx="188" cy="236" r="1"/><circle cx="188" cy="260" r="1"/><circle cx="188" cy="284" r="1"/><circle cx="188" cy="308" r="1"/><circle cx="188" cy="332" r="1"/><circle cx="188" cy="356" r="1"/><circle cx="188" cy="380" r="1"/><circle cx="188" cy="404" r="1"/><circle cx="212" cy="20" r="1"/><circle cx="212" cy="44" r="1"/><circle cx="212" cy="68" r="1"/><circle cx="212" cy="92" r="1"/><circle cx="212" cy="116" r="1"/><circle cx="212" cy="140" r="1"/><circle cx="212" cy="164" r="1"/><circle cx="212" cy="188" r="1"/><circle cx="212" cy="212" r="1"/><circle cx="212" cy="236" r="1"/><circle cx="212" cy="260" r="1"/><circle cx="212" cy="284" r="1"/><circle cx="212" cy="308" r="1"/><circle cx="212" cy="332" r="1"/><circle cx="212" cy="356" r="1"/><circle cx="212" cy="380" r="1"/><circle cx="212" cy="404" r="1"/><circle cx="236" cy="20" r="1"/><circle cx="236" cy="44" r="1"/><circle cx="236" cy="68" r="1"/><circle cx="236" cy="92" r="1"/><circle cx="236" cy="116" r="1"/><circle cx="236" cy="140" r="1"/><circle cx="236" cy="164" r="1"/><circle cx="236" cy="188" r="1"/><circle cx="236" cy="212" r="1"/><circle cx="236" cy="236" r="1"/><circle cx="236" cy="260" r="1"/><circle cx="236" cy="284" r="1"/><circle cx="236" cy="308" r="1"/><circle cx="236" cy="332" r="1"/><circle cx="236" cy="356" r="1"/><circle cx="236" cy="380" r="1"/><circle cx="236" cy="404" r="1"/><circle cx="260" cy="20" r="1"/><circle cx="260" cy="44" r="1"/><circle cx="260" cy="68" r="1"/><circle cx="260" cy="92" r="1"/><circle cx="260" cy="116" r="1"/><circle cx="260" cy="140" r="1"/><circle cx="260" cy="164" r="1"/><circle cx="260" cy="188" r="1"/><circle cx="260" cy="212" r="1"/><circle cx="260" cy="236" r="1"/><circle cx="260" cy="260" r="1"/><circle cx="260" cy="284" r="1"/><circle cx="260" cy="308" r="1"/><circle cx="260" cy="332" r="1"/><circle cx="260" cy="356" r="1"/><circle cx="260" cy="380" r="1"/><circle cx="260" cy="404" r="1"/><circle cx="284" cy="20" r="1"/><circle cx="284" cy="44" r="1"/><circle cx="284" cy="68" r="1"/><circle cx="284" cy="92" r="1"/><circle cx="284" cy="116" r="1"/><circle cx="284" cy="140" r="1"/><circle cx="284" cy="164" r="1"/><circle cx="284" cy="188" r="1"/><circle cx="284" cy="212" r="1"/><circle cx="284" cy="236" r="1"/><circle cx="284" cy="260" r="1"/><circle cx="284" cy="284" r="1"/><circle cx="284" cy="308" r="1"/><circle cx="284" cy="332" r="1"/><circle cx="284" cy="356" r="1"/><circle cx="284" cy="380" r="1"/><circle cx="284" cy="404" r="1"/><circle cx="308" cy="20" r="1"/><circle cx="308" cy="44" r="1"/><circle cx="308" cy="68" r="1"/><circle cx="308" cy="92" r="1"/><circle cx="308" cy="116" r="1"/><circle cx="308" cy="140" r="1"/><circle cx="308" cy="164" r="1"/><circle cx="308" cy="188" r="1"/><circle cx="308" cy="212" r="1"/><circle cx="308" cy="236" r="1"/><circle cx="308" cy="260" r="1"/><circle cx="308" cy="284" r="1"/><circle cx="308" cy="308" r="1"/><circle cx="308" cy="332" r="1"/><circle cx="308" cy="356" r="1"/><circle cx="308" cy="380" r="1"/><circle cx="308" cy="404" r="1"/><circle cx="332" cy="20" r="1"/><circle cx="332" cy="44" r="1"/><circle cx="332" cy="68" r="1"/><circle cx="332" cy="92" r="1"/><circle cx="332" cy="116" r="1"/><circle cx="332" cy="140" r="1"/><circle cx="332" cy="164" r="1"/><circle cx="332" cy="188" r="1"/><circle cx="332" cy="212" r="1"/><circle cx="332" cy="236" r="1"/><circle cx="332" cy="260" r="1"/><circle cx="332" cy="284" r="1"/><circle cx="332" cy="308" r="1"/><circle cx="332" cy="332" r="1"/><circle cx="332" cy="356" r="1"/><circle cx="332" cy="380" r="1"/><circle cx="332" cy="404" r="1"/><circle cx="356" cy="20" r="1"/><circle cx="356" cy="44" r="1"/><circle cx="356" cy="68" r="1"/><circle cx="356" cy="92" r="1"/><circle cx="356" cy="116" r="1"/><circle cx="356" cy="140" r="1"/><circle cx="356" cy="164" r="1"/><circle cx="356" cy="188" r="1"/><circle cx="356" cy="212" r="1"/><circle cx="356" cy="236" r="1"/><circle cx="356" cy="260" r="1"/><circle cx="356" cy="284" r="1"/><circle cx="356" cy="308" r="1"/><circle cx="356" cy="332" r="1"/><circle cx="356" cy="356" r="1"/><circle cx="356" cy="380" r="1"/><circle cx="356" cy="404" r="1"/><circle cx="380" cy="20" r="1"/><circle cx="380" cy="44" r="1"/><circle cx="380" cy="68" r="1"/><circle cx="380" cy="92" r="1"/><circle cx="380" cy="116" r="1"/><circle cx="380" cy="140" r="1"/><circle cx="380" cy="164" r="1"/><circle cx="380" cy="188" r="1"/><circle cx="380" cy="212" r="1"/><circle cx="380" cy="236" r="1"/><circle cx="380" cy="260" r="1"/><circle cx="380" cy="284" r="1"/><circle cx="380" cy="308" r="1"/><circle cx="380" cy="332" r="1"/><circle cx="380" cy="356" r="1"/><circle cx="380" cy="380" r="1"/><circle cx="380" cy="404" r="1"/></g><g><path d="M70 120C110 60 190 30 260 40s120 60 130 140-20 170-90 210-170 30-220-30S30 180 70 120z" fill="none" stroke="#D8C29B" stroke-opacity=".18" stroke-width="1.5"/><g stroke="#D8C29B" stroke-opacity=".45" stroke-width="1.2" fill="none"><path class="hub-map__link" style="--i:0" d="M200 210L120 130"/><path class="hub-map__link" style="--i:1" d="M200 210L172 118"/><path class="hub-map__link" style="--i:2" d="M200 210L150 60"/><path class="hub-map__link" style="--i:3" d="M200 210L232 62"/><path class="hub-map__link" style="--i:4" d="M200 210L302 92"/><path class="hub-map__link" style="--i:5" d="M200 210L330 162"/><path class="hub-map__link" style="--i:6" d="M200 210L110 202"/><path class="hub-map__link" style="--i:7" d="M200 210L150 176"/><path class="hub-map__link" style="--i:8" d="M200 210L262 240"/><path class="hub-map__link" style="--i:9" d="M200 210L342 252"/><path class="hub-map__link" style="--i:10" d="M200 210L340 340"/><path class="hub-map__link" style="--i:11" d="M200 210L192 332"/><path class="hub-map__link" style="--i:12" d="M200 210L140 302"/><path class="hub-map__link" style="--i:13" d="M200 210L212 392"/><path class="hub-map__link" style="--i:14" d="M200 210L100 362"/></g><circle class="hub-map__van" r="2.8" fill="#F0C040" opacity="0"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M200 210L120 130"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="3.2s" begin="1.6s" repeatCount="indefinite"/></circle><circle class="hub-map__van" r="2.8" fill="#F0C040" opacity="0"><animateMotion dur="3.8s" begin="2.3s" repeatCount="indefinite" path="M200 210L232 62"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="3.8s" begin="2.3s" repeatCount="indefinite"/></circle><circle class="hub-map__van" r="2.8" fill="#F0C040" opacity="0"><animateMotion dur="4.4s" begin="3.0s" repeatCount="indefinite" path="M200 210L330 162"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="4.4s" begin="3.0s" repeatCount="indefinite"/></circle><circle class="hub-map__van" r="2.8" fill="#F0C040" opacity="0"><animateMotion dur="3.2s" begin="3.7s" repeatCount="indefinite" path="M200 210L262 240"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="3.2s" begin="3.7s" repeatCount="indefinite"/></circle><circle class="hub-map__van" r="2.8" fill="#F0C040" opacity="0"><animateMotion dur="3.8s" begin="4.4s" repeatCount="indefinite" path="M200 210L340 340"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="3.8s" begin="4.4s" repeatCount="indefinite"/></circle><circle class="hub-map__van" r="2.8" fill="#F0C040" opacity="0"><animateMotion dur="4.4s" begin="5.1s" repeatCount="indefinite" path="M200 210L212 392"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="4.4s" begin="5.1s" repeatCount="indefinite"/></circle><g class="hub-map__pin" style="--i:0"><circle cx="120" cy="130" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="120" cy="130" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:1"><circle cx="172" cy="118" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="172" cy="118" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:2"><circle cx="150" cy="60" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="150" cy="60" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:3"><circle cx="232" cy="62" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="232" cy="62" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:4"><circle cx="302" cy="92" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="302" cy="92" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:5"><circle cx="330" cy="162" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="330" cy="162" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:6"><circle cx="110" cy="202" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="110" cy="202" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:7"><circle cx="150" cy="176" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="150" cy="176" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:8"><circle cx="262" cy="240" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="262" cy="240" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:9"><circle cx="342" cy="252" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="342" cy="252" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:10"><circle cx="340" cy="340" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="340" cy="340" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:11"><circle cx="192" cy="332" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="192" cy="332" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:12"><circle cx="140" cy="302" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="140" cy="302" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:13"><circle cx="212" cy="392" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="212" cy="392" r="2.4" fill="#F0C040"/></g><g class="hub-map__pin" style="--i:14"><circle cx="100" cy="362" r="6" fill="#0E1626" stroke="#D8C29B" stroke-width="2"/><circle cx="100" cy="362" r="2.4" fill="#F0C040"/></g><circle class="hub-map__pin" style="--i:15" cx="226" cy="130" r="3" fill="#D8C29B" fill-opacity=".75"/><circle class="hub-map__pin" style="--i:16" cx="238" cy="114" r="3" fill="#D8C29B" fill-opacity=".75"/><circle class="hub-map__pin" style="--i:17" cx="244" cy="166" r="3" fill="#D8C29B" fill-opacity=".75"/><circle class="hub-map__pin" style="--i:18" cx="214" cy="158" r="3" fill="#D8C29B" fill-opacity=".75"/><circle class="hub-map__pin" style="--i:19" cx="228" cy="148" r="3" fill="#D8C29B" fill-opacity=".75"/><circle class="hub-map__pin" style="--i:20" cx="184" cy="266" r="3" fill="#D8C29B" fill-opacity=".75"/><circle class="hub-map__pin" style="--i:21" cx="206" cy="282" r="3" fill="#D8C29B" fill-opacity=".75"/><circle class="hub-map__pin" style="--i:22" cx="164" cy="290" r="3" fill="#D8C29B" fill-opacity=".75"/><circle class="hub-map__pin" style="--i:23" cx="158" cy="274" r="3" fill="#D8C29B" fill-opacity=".75"/><circle class="hub-map__pulse" cx="200" cy="210" r="18" fill="none" stroke="#F0C040" stroke-width="2"/><circle class="hub-map__pulse hub-map__pulse--2" cx="200" cy="210" r="18" fill="none" stroke="#F0C040" stroke-width="2"/><circle class="hub-map__glow" cx="200" cy="210" r="26" fill="#F0C040" opacity=".12"/><circle cx="200" cy="210" r="14" fill="#B08D57"/><path d="M200 200c-4.4 0-8 3.4-8 7.6 0 5.7 8 12.4 8 12.4s8-6.7 8-12.4c0-4.2-3.6-7.6-8-7.6z" fill="#0E1626"/><circle cx="200" cy="207.6" r="2.6" fill="#F0C040"/></g></svg></div>
+    <div class="nh-wrap nh-hero__grid">
+      <div>
+        <nav class="nh-crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Areas We Serve</li>
+          </ol>
+        </nav>
         
-        <h1 class="hero__h1">
-          Areas We <span class="gold-text">Serve</span>
-        </h1>
-        <p class="hero__sub">
-          The Royals Removals provides professional, fully insured removal services across Birmingham, the West Midlands, and beyond. Wherever you are moving, our experienced team delivers the same careful, reliable service. Explore our coverage areas below.
-        </p>
-        <ul class="hero__trust-list">
-          <li>
-            <span class="hero__trust-icon">✓</span>
-            <span>Fully insured &amp; vetted professional team</span>
-          </li>
-          <li>
-            <span class="hero__trust-icon">✓</span>
-            <span>Free no-obligation quotes in minutes</span>
-          </li>
-          <li>
-            <span class="hero__trust-icon">✓</span>
-            <span>Same-day response &amp; flexible move dates</span>
-          </li>
-          <li>
-            <span class="hero__trust-icon">✓</span>
-            <span>Careful handling &amp; damage protection guarantee</span>
-          </li>
+        <h1 class="nh-h1" id="hub-title">Areas We <em>Serve</em></h1>
+        <p class="nh-hero__p">The Royals Removals provides professional, fully insured removal services across Birmingham, the West Midlands, and beyond. Wherever you are moving, our experienced team delivers the same careful, reliable service. Explore our coverage areas below.</p>
+        <ul class="nh-checks">
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Fully insured &amp; vetted professional team</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Free no-obligation quotes in minutes</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Same-day response &amp; flexible move dates</span></li>
+          <li><span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span><span>Careful handling &amp; damage protection guarantee</span></li>
         </ul>
-
-        <div class="hero__ctas" style="margin-top: 1.5rem; margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="/get-a-quote/" class="btn btn--gold">📝 Get a Quote</a>
-          <a href="tel:+447345624506" class="btn btn--outline" style="color:var(--white);border-color:rgba(255,255,255,0.3);">📞 07345 624506</a>
-          <a href="https://wa.me/447345624506" class="btn btn--outline" target="_blank" style="color:var(--white);border-color:rgba(255,255,255,0.3);">📱 WhatsApp Us</a>
+        <div class="nh-ctas">
+          <a href="/get-a-quote/" class="nh-btn nh-btn--gold"><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8C29B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> Get a Quote</a>
+          <a href="tel:+447345624506" class="nh-btn hub-btn--line"><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8C29B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 07345 624506</a>
+          <a href="https://wa.me/447345624506" class="nh-btn hub-btn--line" target="_blank"><svg class="nh-ic nh-wa" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413z"/></svg> WhatsApp Us</a>
         </div>
       </div>
 
-      <!-- Right: Quick Callback Form -->
-      <div class="hero__form-wrap" id="quote-form">
-        <div class="glass-card" style="padding: 2.5rem; text-align: left; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
-          <h3 style="margin-bottom: 1.5rem; color: #fff; font-size: 1.5rem; font-family: var(--font-serif);">Request a Quick Call Back</h3>
-          <form class="quick-cta-form" action="https://api.web3forms.com/submit" method="POST">
+      <div class="nh-visual">
+        <aside class="nh-callcard" id="quote-form" aria-label="Request a call back">
+          <h3>Request a Quick Call Back</h3>
+          <form class="quick-cta-form nh-form" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="257bfd98-b90f-4f5b-ae99-f9566a6e35bb">
             <input type="hidden" name="subject" value="New Call Back Request - The Royals Removals Website">
             <input type="hidden" name="from_name" value="The Royals Removals Website">
-            <input type="checkbox" name="botcheck" style="display:none">
-            <div class="form-field" style="margin-bottom: 1rem;">
-              <input type="text" name="name" class="form-input" placeholder="Your Name" required style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; padding: 0.8rem 1rem; border-radius: 6px; font-size: 1rem;" />
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
-               <div class="form-field">
-                 <input type="email" name="email" class="form-input" placeholder="Email Address" required style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; padding: 0.8rem 1rem; border-radius: 6px; font-size: 1rem;" />
-               </div>
-               <div class="form-field">
-                 <input type="tel" name="phone" class="form-input" placeholder="Phone Number" required style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; padding: 0.8rem 1rem; border-radius: 6px; font-size: 1rem;" />
-               </div>
-            </div>
-            <button type="submit" class="btn btn--gold btn--full" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Get Started →</button>
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
+            <div class="nh-field"><input id="hub-hero-name" type="text" name="name" placeholder="Your Name" autocomplete="name" required /><label for="hub-hero-name">Your Name</label></div>
+            <div class="nh-field"><input id="hub-hero-email" type="email" name="email" placeholder="Email Address" autocomplete="email" required /><label for="hub-hero-email">Email Address</label></div>
+            <div class="nh-field"><input id="hub-hero-phone" type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required /><label for="hub-hero-phone">Phone Number</label></div>
+            <button type="submit" class="nh-btn nh-btn--gold">Get Started </svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
           </form>
-          <!-- Trust Badges -->
-          <div class="form-trust-badges">
+                    <div class="form-trust-badges">
             <!-- TrustBox widget - Review Collector -->
-            <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="69f6211d68a3e45cacfe1f93" data-style-height="52px" data-style-width="100%" data-token="329da09d-6ed3-4aff-8a41-45443a14059e" data-theme="dark" style="flex: 1; min-width: 140px;">
+            <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="69f6211d68a3e45cacfe1f93" data-style-height="52px" data-style-width="100%" data-token="329da09d-6ed3-4aff-8a41-45443a14059e" data-theme="light" style="flex: 1; min-width: 140px;">
               <a href="https://www.trustpilot.com/review/theroyalsremovals.co.uk" target="_blank" rel="noopener">Trustpilot</a>
             </div>
             <!-- End TrustBox widget -->
@@ -192,18 +536,19 @@
               </div>
             </a>
           </div>
-        </div>
+        </aside>
       </div>
-
     </div>
   </section>
 
   <!-- All Regions -->
-  <section class="section">
-    <div class="container">
-      <h2>Your Local West Midlands Moving Network</h2>
-      <p style="margin-bottom: 2rem;">Moving house or relocating your business shouldn't depend on luck when finding a local removals company. Whether you're navigating the busy one-way systems of central Birmingham or settling into the quieter suburbs, The Royals Removals provides dedicated, local expertise across the West Midlands. We’ve organized our service areas into distinct regions below. Selecting your region hub will show you every neighbourhood we cover, detailed logistical advice including parking and Clean Air Zone insights, and specific moving services tailored to your local area.</p>
-      <div class="regions-grid" style="margin-top:2rem;">
+  <section class="nh-sec hub-regions" aria-labelledby="hub-network" style="background:var(--iv50)">
+    <div class="nh-wrap">
+      <div class="nh-head">
+        <h2 class="nh-h2" id="hub-network">Your Local West Midlands Moving Network</h2>
+        <p class="nh-p">Moving house or relocating your business shouldn't depend on luck when finding a local removals company. Whether you're navigating the busy one-way systems of central Birmingham or settling into the quieter suburbs, The Royals Removals provides dedicated, local expertise across the West Midlands. We’ve organized our service areas into distinct regions below. Selecting your region hub will show you every neighbourhood we cover, detailed logistical advice including parking and Clean Air Zone insights, and specific moving services tailored to your local area.</p>
+      </div>
+      <div class="regions-grid">
         
     <a href="/areas/birmingham/" class="region-card" style="--card-index: 0">
       <div class="region-card__accent"></div>
@@ -709,59 +1054,35 @@
     </div>
   </section>
 
-  <!-- CTA -->
-  <!-- ===== FINAL CTA ===== -->
-  <section class="section cta-section" id="cta">
-    <div class="cta-section__bg">
-      <img src="/images/modern_home_exterior.png" alt="Beautiful home" />
-    </div>
-    <div class="cta-section__overlay" style="background: rgba(17,17,17, 0.9);"></div>
-    <div class="container cta-section__inner split-section" style="align-items: center; gap: 48px;">
-      
-      <!-- LEFT SIDE: Text + Call Button -->
-      <div class="cta-section__copy">
-        <h2 class="cta-section__title" style="margin-bottom: 1rem;">Ready for a <span class="gold-text">Royal Move?</span></h2>
-        <p class="cta-section__sub" style="margin-bottom: 2rem; font-size: 1.15rem; color: #e5e5e5; line-height: 1.6;">Get your free, no-obligation quote in under 2 minutes. Fill out the quick form or call us directly. Our team responds in 10 to 15 minutes.</p>
-        
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
-          <a href="tel:+447345624506" class="btn btn--gold btn--large">
-            📞 Call 07345 624506
-          </a>
-          <a href="https://wa.me/447345624506" class="btn btn--outline btn--large" target="_blank" style="color:var(--white);border-color:var(--white);">
-            📱 WhatsApp Us
-          </a>
+  <!-- Final CTA -->
+  <section class="nh-sec nh-cta nh-dark" id="cta" aria-labelledby="hub-cta">
+    <div class="nh-cta__bg"><img src="/images/modern_home_exterior.png" alt="Beautiful home" width="640" height="640" loading="lazy" decoding="async" /></div>
+    <div class="nh-wrap nh-cta__grid">
+      <div>
+        <h2 class="nh-h2" id="hub-cta">Ready for a <span class="nh-gold">Royal Move?</span></h2>
+        <p class="nh-p">Get your free, no-obligation quote in under 2 minutes. Fill out the quick form or call us directly. Our team responds in 10 to 15 minutes.</p>
+        <div class="nh-ctas">
+          <a href="tel:+447345624506" class="nh-btn nh-btn--gold"><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8C29B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call 07345 624506</a>
+          <a href="https://wa.me/447345624506" class="nh-btn hub-btn--line" target="_blank"><svg class="nh-ic nh-wa" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413z"/></svg> WhatsApp Us</a>
         </div>
-        
-        <div class="cta-section__badges">
-          <span>✓ No Hidden Fees</span>
-          <span>✓ Fully Insured</span>
+        <div class="nh-cta__badges">
+          <span><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> No Hidden Fees</span>
+          <span><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Fully Insured</span>
         </div>
       </div>
-      
-      <!-- RIGHT SIDE: Quick Form -->
-      <div class="cta-section__form-wrap">
-        <div class="glass-card" style="padding: 2.5rem; text-align: left; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
-          <h3 style="margin-bottom: 1.5rem; color: #fff; font-size: 1.5rem; font-family: var(--font-serif);">Request a Quick Call Back</h3>
-          <form class="quick-cta-form" action="https://api.web3forms.com/submit" method="POST">
+      <aside class="nh-cta__card" aria-label="Request a call back about your move">
+        <h3>Request a Quick Call Back</h3>
+        <form class="quick-cta-form nh-form" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="257bfd98-b90f-4f5b-ae99-f9566a6e35bb">
             <input type="hidden" name="subject" value="New Call Back Request - The Royals Removals Website">
             <input type="hidden" name="from_name" value="The Royals Removals Website">
-            <input type="checkbox" name="botcheck" style="display:none">
-            <div class="form-field" style="margin-bottom: 1rem;">
-              <input type="text" name="name" class="form-input" placeholder="Your Name" required style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; padding: 0.8rem 1rem; border-radius: 6px; font-size: 1rem;" />
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
-               <div class="form-field">
-                 <input type="email" name="email" class="form-input" placeholder="Email Address" required style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; padding: 0.8rem 1rem; border-radius: 6px; font-size: 1rem;" />
-               </div>
-               <div class="form-field">
-                 <input type="tel" name="phone" class="form-input" placeholder="Phone Number" required style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; padding: 0.8rem 1rem; border-radius: 6px; font-size: 1rem;" />
-               </div>
-            </div>
-            <button type="submit" class="btn btn--gold btn--full" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Get Started →</button>
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
+            <div class="nh-field"><input id="hub-cta-name" type="text" name="name" placeholder="Your Name" autocomplete="name" required /><label for="hub-cta-name">Your Name</label></div>
+            <div class="nh-field"><input id="hub-cta-email" type="email" name="email" placeholder="Email Address" autocomplete="email" required /><label for="hub-cta-email">Email Address</label></div>
+            <div class="nh-field"><input id="hub-cta-phone" type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required /><label for="hub-cta-phone">Phone Number</label></div>
+            <button type="submit" class="nh-btn nh-btn--gold">Get Started <svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
           </form>
-          <!-- Trust Badges -->
-          <div class="form-trust-badges">
+                  <div class="form-trust-badges">
             <!-- TrustBox widget - Review Collector -->
             <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="69f6211d68a3e45cacfe1f93" data-style-height="52px" data-style-width="100%" data-token="329da09d-6ed3-4aff-8a41-45443a14059e" data-theme="dark" style="flex: 1; min-width: 140px;">
               <a href="https://www.trustpilot.com/review/theroyalsremovals.co.uk" target="_blank" rel="noopener">Trustpilot</a>
@@ -775,11 +1096,11 @@
               </div>
             </a>
           </div>
-        </div>
-      </div>
-      
+      </aside>
     </div>
   </section>
+
+  </article>
 
   <!-- Schema -->
   <script type="application/ld+json">
@@ -792,8 +1113,6 @@
       ]
     }
     </script>
-
-
 
   </main>
     <footer class="rf">

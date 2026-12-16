@@ -598,7 +598,7 @@ function buildAreaPages() {
   console.log('\n📍 Building area pages...');
 
   // Areas hub
-  const hubTpl = readTemplate('area-hub.html');
+  const hubTpl = readTemplate('area-hub-nh.html');
   const regionCardsHtml = regions.map((r, i) => `
     <a href="/areas/${r.slug}/" class="region-card" style="--card-index: ${i}">
       <div class="region-card__accent"></div>
