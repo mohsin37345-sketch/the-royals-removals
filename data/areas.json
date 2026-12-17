@@ -4031,7 +4031,9 @@
           "house removal foleshill",
           "man with a van foleshill"
         ],
-        "nearbyAreas": [],
+        "nearbyAreas": [
+          "longford"
+        ],
         "propertyTypes": "modern apartment complexes and new-build houses",
         "accessNotes": "busy main routes requiring careful van positioning",
         "mainRoads": "local routes connecting to Coventry"
@@ -4186,7 +4188,9 @@
           "house removal bell green",
           "man with a van bell green"
         ],
-        "nearbyAreas": [],
+        "nearbyAreas": [
+          "longford"
+        ],
         "propertyTypes": "post-war semi-detached houses and bungalows",
         "accessNotes": "permit parking zones in place on several roads",
         "mainRoads": "local routes connecting to Coventry"
@@ -4194,17 +4198,86 @@
       {
         "slug": "longford",
         "name": "Longford",
-        "primaryKeyword": "house removals longford",
+        "customTemplate": "area-longford.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Longford, Coventry",
+        "metaTitle": "House Removals Longford, Coventry | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Longford, Coventry. Packing, storage and furniture moves across CV6, Bedworth and Exhall. Get a free quote today.",
+        "primaryKeyword": "house removals longford coventry",
         "secondaryKeywords": [
           "house removals in longford",
-          "house removal company longford",
-          "house removal longford",
-          "man with a van longford"
+          "removals longford coventry",
+          "removal company longford",
+          "house movers longford coventry",
+          "man and van longford coventry",
+          "house removals cv6"
         ],
-        "nearbyAreas": [],
-        "propertyTypes": "modern apartment complexes and new-build houses",
-        "accessNotes": "busy main routes requiring careful van positioning",
-        "mainRoads": "local routes connecting to Coventry"
+        "intro": "House removals in Longford, Coventry, for terraced houses, semis and flats across CV6, from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-17",
+        "primaryImage": "/images/house-removals-longford-coventry-van-loaded.jpg",
+        "primaryImageDetails": {
+          "width": 800,
+          "height": 600,
+          "caption": "The Royals Removals van loaded and strapped on a residential street for house removals in Longford, Coventry",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Longford, Coventry",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.444,
+              "longitude": -1.472
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Longford, Coventry",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.444,
+            "longitude": -1.472
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Coventry",
+            "postalCode": "CV6",
+            "addressRegion": "West Midlands",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "Coventry"
+          }
+        },
+        "nearbyAreas": [
+          "foleshill",
+          "bell-green"
+        ],
+        "propertyTypes": "terraced houses, semis and flats",
+        "accessNotes": "terraced streets with cars parked on both kerbs and no driveways",
+        "mainRoads": "B4113, A444, M6",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Longford, Coventry?",
+            "a": "<strong>Prices run from £400 – £700 (1-bed) to £1,000 – £1,800 (4-bed) for a local move from Longford, Coventry.</strong> Most 3-bed houses fall in the £800 – £1,400 band. For man and van work, minimum 2 hours, 1 man costs £40 – £60 an hour and 2 men cost £60 – £95."
+          },
+          {
+            "q": "Do you cover Bedworth, Exhall and Holbrooks too?",
+            "a": "<strong>Yes, Bedworth, Exhall and Holbrooks are all covered, as are Alderman's Green, Foleshill and Bell Green.</strong> A move between any of them and Longford is priced as a local move."
+          },
+          {
+            "q": "Do you do small moves and single items?",
+            "a": "<strong>Yes, single items and small loads are booked as man and van work, paid hourly with a 2-hour minimum.</strong> Heavier pieces, like an American fridge or a 3-seater sofa, are lifted by 2 people."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes, both are extras you can add to a Longford move.</strong> Packing has 3 levels: fragile items only (£80 – £200), a partial pack (£100 – £300) or a full pack (£200 – £800+). Monthly storage costs £80 – £150 for a small load, £100 – £200 for medium and £200 – £400 for large."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes: £50,000 of Goods in Transit (GIT) cover protects your belongings on every move, and public liability cover reaches £5 million.</strong> <a href=\"/insurance/\">Read about our insurance cover</a>."
+          }
+        ]
       },
       {
         "slug": "stoke-coventry",
