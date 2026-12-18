@@ -1466,21 +1466,89 @@
       {
         "slug": "water-orton",
         "name": "Water Orton",
+        "customTemplate": "area-water-orton.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Water Orton",
+        "metaTitle": "House Removals Water Orton, B46 | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Water Orton (B46). Packing, storage and furniture moves across Coleshill and Castle Bromwich. Get a free quote today.",
         "primaryKeyword": "house removals water orton",
         "secondaryKeywords": [
           "house removals in water orton",
-          "house removal company water orton",
-          "house removal water orton",
-          "man with a van water orton"
+          "removals water orton",
+          "removal company water orton",
+          "house movers water orton",
+          "man and van water orton",
+          "removals water orton birmingham",
+          "house removals b46"
         ],
+        "intro": "House removals in Water Orton (B46), between Castle Bromwich and Coleshill, local and long-distance, from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-18",
+        "primaryImage": "/images/house-removals-water-orton-luton-van.jpg",
+        "primaryImageDetails": {
+          "width": 864,
+          "height": 1157,
+          "caption": "The Royals Removals Luton van loaded on a residential street for house removals in Water Orton",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Water Orton",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.518,
+              "longitude": -1.743
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Water Orton",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.518,
+            "longitude": -1.743
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Birmingham",
+            "postalCode": "B46",
+            "addressRegion": "Warwickshire",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "North Warwickshire"
+          }
+        },
         "nearbyAreas": [
+          "shard-end",
+          "kingshurst",
           "castle-bromwich",
-          "sheldon",
-          "erdington"
+          "chelmsley-wood"
         ],
-        "propertyTypes": "predominantly 1970s and 1980s residential estates",
-        "accessNotes": "narrow residential streets with high on-street parking",
-        "mainRoads": "local routes connecting to Birmingham"
+        "propertyTypes": "village family houses, semis and some newer builds",
+        "accessNotes": "village roads on the Warwickshire side of the county line",
+        "mainRoads": "M6, M6 Toll",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Water Orton?",
+            "a": "<strong>Local moves from Water Orton cost £400 – £700 for a 1-bed home, up to £1,400 – £2,500+ for 5 bedrooms or more.</strong> A 3-bed semi is £800 – £1,400. Hourly man and van rates, minimum 2 hours: 1 man £40 – £60, 2 men £60 – £95."
+          },
+          {
+            "q": "Do you cover Coleshill and Castle Bromwich too?",
+            "a": "<strong>Yes, Coleshill and Castle Bromwich are both covered, along with Minworth, Curdworth, Kingshurst and Shard End.</strong> Each is a local move from Water Orton."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes, packing is sold in 3 levels and storage by the month.</strong> Packing: £80 – £200 (fragile), £100 – £300 (partial) or £200 – £800+ (full). Storage: £80 – £400 a month, by load size."
+          },
+          {
+            "q": "Can you do long distance moves from Water Orton?",
+            "a": "<strong>Yes, moves over 50 miles (80 km) are priced on the quote.</strong> The village sits between the M6 and the M6 Toll, and storage covers a late completion at the far end."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes, every move from Water Orton is insured, with £50,000 of Goods in Transit (GIT) protection for your belongings and £5 million of public liability cover.</strong> <a href=\"/insurance/\">Check what the insurance covers</a>."
+          }
+        ]
       },
       {
         "slug": "deritend",
