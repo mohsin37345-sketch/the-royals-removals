@@ -2664,7 +2664,8 @@
         "nearbyAreas": [
           "pelsall",
           "walsall-town",
-          "walsall-wood"
+          "walsall-wood",
+          "leamore"
         ],
         "propertyTypes": "Victorian and Edwardian terraced houses",
         "accessNotes": "some tight corners and restricted parking zones",
@@ -2703,7 +2704,8 @@
           "streetly",
           "brownhills",
           "great-barr",
-          "walsall-town"
+          "walsall-town",
+          "leamore"
         ],
         "propertyTypes": "Victorian and Edwardian terraced houses",
         "accessNotes": "some tight corners and restricted parking zones",
@@ -2723,7 +2725,8 @@
           "wednesfield",
           "darlaston",
           "walsall",
-          "pleck"
+          "pleck",
+          "leamore"
         ],
         "propertyTypes": "a variety of terraced homes and traditional semis",
         "accessNotes": "mostly unrestricted residential parking with easy van access",
@@ -2762,7 +2765,8 @@
         "nearbyAreas": [
           "bloxwich",
           "brownhills",
-          "walsall-wood"
+          "walsall-wood",
+          "leamore"
         ],
         "propertyTypes": "predominantly 1970s and 1980s residential estates",
         "accessNotes": "narrow residential streets with high on-street parking",
@@ -2872,17 +2876,89 @@
       {
         "slug": "leamore",
         "name": "Leamore",
+        "customTemplate": "area-leamore.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Leamore",
+        "metaTitle": "House Removals Leamore, Walsall | The Royals Removals",
+        "metaDescription": "Man and van and house removals in Leamore, Walsall (WS2, WS3). Flats, maisonettes and single items, fully insured, 7 days a week. Call 07345 624506.",
         "primaryKeyword": "house removals leamore",
         "secondaryKeywords": [
           "house removals in leamore",
-          "house removal company leamore",
-          "house removal leamore",
-          "man with a van leamore"
+          "removals leamore",
+          "removal company leamore",
+          "house movers leamore",
+          "man and van leamore",
+          "removals leamore walsall",
+          "house removals ws2",
+          "house removals ws3"
         ],
-        "nearbyAreas": [],
-        "propertyTypes": "a variety of terraced homes and traditional semis",
-        "accessNotes": "mostly unrestricted residential parking with easy van access",
-        "mainRoads": "local routes connecting to Walsall"
+        "intro": "House removals and man and van in Leamore, Walsall (WS2 and WS3), from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-19",
+        "primaryImage": "/images/man-and-van-leamore-walsall-loading.jpg",
+        "primaryImageDetails": {
+          "width": 720,
+          "height": 960,
+          "caption": "The Royals Removals man and van loading for house removals in Leamore, Walsall",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Leamore, Walsall",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.602,
+              "longitude": -2.008
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Leamore, Walsall",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.602,
+            "longitude": -2.008
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Walsall",
+            "addressRegion": "West Midlands",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Metropolitan Borough of Walsall"
+          }
+        },
+        "nearbyAreas": [
+          "bloxwich",
+          "birchills",
+          "blakenall",
+          "streetly"
+        ],
+        "propertyTypes": "terraced houses, family semis, maisonettes and flats",
+        "accessNotes": "stairs and lifts in flat blocks; terraced streets under Walsall Council parking rules",
+        "mainRoads": "Bloxwich Road, Green Lane, A34",
+        "customFaqs": [
+          {
+            "q": "How much does a man and van or house removal cost in Leamore?",
+            "a": "<strong>Hourly man and van rates in Leamore are £40 – £60 for 1 mover and £60 – £95 for 2 (2-hour minimum).</strong> For a whole home, allow £400 – £700 with 1 bedroom and £800 – £1,400 with 3."
+          },
+          {
+            "q": "Do you cover Bloxwich and the rest of Walsall?",
+            "a": "<strong>Yes, crews cover Bloxwich, Birchills, Blakenall Heath, Beechdale, Bentley, Walsall town centre and Streetly.</strong> All are local moves."
+          },
+          {
+            "q": "Do you move flats and maisonettes without lifts?",
+            "a": "<strong>Yes, large furniture comes apart upstairs and goes down by hand.</strong> Include your floor in the quote request."
+          },
+          {
+            "q": "Can you do same day or short notice moves?",
+            "a": "<strong>Yes, short-notice moves are booked when a crew is free.</strong> Same-day moves cannot be promised. Giving 2–4 weeks’ notice secures a set date."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes, Goods in Transit (GIT) insurance covers a Leamore move up to £50,000, and public liability cover goes up to £5 million.</strong> <a href=\"/insurance/\">Read about our cover</a>."
+          }
+        ]
       },
       {
         "slug": "blakenall",
@@ -2894,7 +2970,9 @@
           "house removal blakenall",
           "man with a van blakenall"
         ],
-        "nearbyAreas": [],
+        "nearbyAreas": [
+          "leamore"
+        ],
         "propertyTypes": "a mix of historic cottages and mid-century family homes",
         "accessNotes": "quiet cul-de-sacs perfect for large removal vehicles",
         "mainRoads": "local routes connecting to Walsall"
@@ -2909,7 +2987,9 @@
           "house removal birchills",
           "man with a van birchills"
         ],
-        "nearbyAreas": [],
+        "nearbyAreas": [
+          "leamore"
+        ],
         "propertyTypes": "a mix of historic cottages and mid-century family homes",
         "accessNotes": "quiet cul-de-sacs perfect for large removal vehicles",
         "mainRoads": "local routes connecting to Walsall"
