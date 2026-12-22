@@ -2726,7 +2726,8 @@
           "darlaston",
           "walsall",
           "pleck",
-          "leamore"
+          "leamore",
+          "fallings-park"
         ],
         "propertyTypes": "a variety of terraced homes and traditional semis",
         "accessNotes": "mostly unrestricted residential parking with easy van access",
@@ -3091,7 +3092,8 @@
           "wednesbury",
           "darlaston",
           "coseley",
-          "wolverhampton-city-centre"
+          "wolverhampton-city-centre",
+          "fallings-park"
         ],
         "propertyTypes": "modern apartment complexes and new-build houses",
         "accessNotes": "busy main routes requiring careful van positioning",
@@ -3110,7 +3112,8 @@
         "nearbyAreas": [
           "willenhall",
           "wolverhampton-city-centre",
-          "essington"
+          "essington",
+          "fallings-park"
         ],
         "propertyTypes": "modern apartment complexes and new-build houses",
         "accessNotes": "busy main routes requiring careful van positioning",
@@ -3182,7 +3185,8 @@
         "nearbyAreas": [
           "wednesfield",
           "wolverhampton-city-centre",
-          "essington"
+          "essington",
+          "fallings-park"
         ],
         "propertyTypes": "Victorian and Edwardian terraced houses",
         "accessNotes": "some tight corners and restricted parking zones",
@@ -3191,17 +3195,88 @@
       {
         "slug": "fallings-park",
         "name": "Fallings Park",
+        "customTemplate": "area-fallings-park.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Fallings Park",
+        "metaTitle": "House Removals Fallings Park, WV10 | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Fallings Park, Wolverhampton. Packing, storage and furniture moves across WV10, Bushbury and Wednesfield. Free quote.",
         "primaryKeyword": "house removals fallings park",
         "secondaryKeywords": [
           "house removals in fallings park",
-          "house removal company fallings park",
-          "house removal fallings park",
-          "man with a van fallings park"
+          "removals fallings park",
+          "removal company fallings park",
+          "house movers fallings park",
+          "man and van fallings park",
+          "removals fallings park wolverhampton",
+          "house removals wv10"
         ],
-        "nearbyAreas": [],
-        "propertyTypes": "a mix of historic cottages and mid-century family homes",
-        "accessNotes": "quiet cul-de-sacs perfect for large removal vehicles",
-        "mainRoads": "local routes connecting to Wolverhampton"
+        "intro": "House removals in Fallings Park, Wolverhampton (WV10), for older semis, cottages and 1930s homes, from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-22",
+        "primaryImage": "/images/house-removals-fallings-park-crew-loading.jpg",
+        "primaryImageDetails": {
+          "width": 864,
+          "height": 1152,
+          "caption": "The Royals Removals crew loading a van for house removals in Fallings Park, Wolverhampton",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Fallings Park, Wolverhampton",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.5995,
+              "longitude": -2.1112
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Fallings Park, Wolverhampton",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.5995,
+            "longitude": -2.1112
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Wolverhampton",
+            "postalCode": "WV10",
+            "addressRegion": "West Midlands",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "Wolverhampton"
+          }
+        },
+        "nearbyAreas": [
+          "bushbury",
+          "wednesfield",
+          "wolverhampton-city-centre"
+        ],
+        "propertyTypes": "older semis and cottages, 1930s family homes and flats",
+        "accessNotes": "narrow stairs and doorways in older homes; City of Wolverhampton Council parking rules",
+        "mainRoads": "Cannock Road, Bushbury Road, Victoria Road",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Fallings Park?",
+            "a": "<strong>Local moves from Fallings Park run from £400 – £700 for 1 bedroom to £1,000 – £1,800 for 4.</strong> A 3-bed semi is £800 – £1,400. Hourly work costs £40 – £60 with 1 mover and a van, or £60 – £95 with 2."
+          },
+          {
+            "q": "Do you cover Bushbury, Wednesfield and the rest of Wolverhampton?",
+            "a": "<strong>Yes, Bushbury, Wednesfield, Low Hill, Heath Town, Fordhouses and Wolverhampton city centre are all covered.</strong> All are local moves."
+          },
+          {
+            "q": "Do you do small moves and single items?",
+            "a": "<strong>Yes, our man and van is booked by the hour, with a 2-hour minimum.</strong> Send 2 movers for anything heavy, such as a wardrobe or a fridge-freezer."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes, packing comes in 3 levels and storage is charged monthly.</strong> Fragile-only packing is £80 – £200, partial £100 – £300 and full £200 – £800+. Storage starts at £80 a month."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes, every Fallings Park move carries Goods in Transit (GIT) cover up to £50,000, with £5 million of public liability cover.</strong> <a href=\"/insurance/\">Read how our cover works</a>."
+          }
+        ]
       },
       {
         "slug": "finchfield",
