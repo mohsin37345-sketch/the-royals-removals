@@ -1,56 +1,174 @@
-  <!-- Breadcrumb -->
-  <section class="breadcrumb-bar">
-    <div class="container">
-      <nav aria-label="Breadcrumb">
-        <ol class="breadcrumb">
+    <style>
+    .ab { --ink:#0E1626; --ink7:#1E2B45; --iv:#F6F1E8; --iv50:#FBF8F3; --gold:#B08D57; --gold-l:#D8C29B; --gold-d:#765930; --line:#E3DACB;
+      --disp:'Fraunces',Georgia,serif; color:var(--ink); background:var(--iv50); font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; }
+    .ab * { box-sizing:border-box; }
+    .ab-wrap { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+    @media (min-width:768px){ .ab-wrap { padding:0 32px; } }
+    .ab-kicker { display:block; margin:0 0 14px; font-size:.72rem; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-d); }
+    .ab-h2 { margin:0; font-family:var(--disp); font-weight:300; font-size:2.1rem; line-height:1.1; letter-spacing:-.02em; color:var(--ink); }
+    @media (min-width:768px){ .ab-h2 { font-size:2.9rem; } }
+    .ab-p { margin:0 0 1.25rem; font-size:1.06rem; line-height:1.8; color:rgba(14,22,38,.76); }
+    .ab-p:last-child { margin-bottom:0; }
+
+    /* Masthead: centred, dark, editorial */
+    .ab-mast { position:relative; overflow:hidden; padding:128px 0 0; background:var(--ink); color:var(--iv); text-align:center; }
+    @media (min-width:1024px){ .ab-mast { padding-top:152px; } }
+    .ab-mast::before { content:""; position:absolute; inset:0; background:
+      repeating-linear-gradient(90deg, rgba(246,241,232,.035) 0 1px, transparent 1px 120px); pointer-events:none; }
+    .ab-crumbs ol { display:flex; justify-content:center; gap:8px; margin:0 0 36px; padding:0; list-style:none; font-size:.8rem; color:rgba(246,241,232,.62); }
+    .ab-crumbs li + li::before { content:"·"; margin-right:8px; color:var(--gold); }
+    .ab-crumbs a { color:rgba(246,241,232,.85); text-decoration:none; }
+    .ab-crumbs a:hover { color:var(--gold-l); }
+    .ab-mast h1 { position:relative; max-width:16ch; margin:0 auto; font-family:var(--disp); font-weight:300; font-size:2.7rem; line-height:1.02; letter-spacing:-.03em; color:var(--iv); }
+    @media (min-width:640px){ .ab-mast h1 { font-size:4rem; } }
+    @media (min-width:1024px){ .ab-mast h1 { font-size:5.2rem; } }
+    .ab-mast h1 .gold-text { display:block; font-style:italic; background:none; -webkit-text-fill-color:currentColor; color:var(--gold-l); }
+    .ab-rule { width:64px; height:1px; margin:32px auto; background:var(--gold); }
+    .ab-sub { position:relative; max-width:36rem; margin:0 auto; font-size:1.12rem; line-height:1.7; color:rgba(246,241,232,.78); }
+    .ab-frame { position:relative; margin:56px auto 0; max-width:1080px; padding:0 20px; }
+    .ab-frame picture, .ab-frame img { display:block; width:100%; }
+    .ab-frame img { aspect-ratio:4/3; height:auto; object-fit:cover; object-position:center 0%; border-radius:4px 4px 0 0; }
+    @media (min-width:768px){ .ab-frame img { aspect-ratio:16/9; } }
+    .ab-mast::after { content:""; position:absolute; left:0; right:0; bottom:0; height:min(22%,140px); background:var(--iv50); }
+    .ab-frame { z-index:1; }
+
+    /* Chapters: sticky numbered label + text column */
+    .ab-ch { padding:88px 0; border-bottom:1px solid var(--line); }
+    @media (min-width:768px){ .ab-ch { padding:112px 0; } }
+    .ab-ch__grid { display:grid; gap:28px; }
+    @media (min-width:900px){ .ab-ch__grid { grid-template-columns:4fr 7fr; gap:64px; } }
+    .ab-ch__side { align-self:start; }
+    @media (min-width:900px){ .ab-ch__side { position:sticky; top:120px; } }
+    .ab-num { display:block; margin:0 0 6px; font-family:var(--disp); font-weight:300; font-size:4.5rem; line-height:1; color:transparent; -webkit-text-stroke:1px var(--gold); }
+    .ab-lede::first-letter { float:left; margin:6px 12px 0 0; font-family:var(--disp); font-weight:300; font-size:4.6rem; line-height:.8; color:var(--gold-d); }
+
+    /* Drives: pull-quote with portrait photo */
+    .ab-drive { padding:88px 0; background:var(--iv); }
+    @media (min-width:768px){ .ab-drive { padding:112px 0; } }
+    .ab-drive__grid { display:grid; gap:40px; align-items:center; }
+    @media (min-width:900px){ .ab-drive__img { max-width:380px; } .ab-drive__grid { grid-template-columns:5fr 7fr; gap:72px; } }
+    .ab-drive__img { position:relative; max-width:280px; margin:0 auto; }
+    .ab-drive__img img { display:block; width:100%; height:auto; aspect-ratio:760/1014; object-fit:cover; border-radius:200px 200px 4px 4px; }
+    .ab-drive__img::after { content:""; position:absolute; inset:16px -16px -16px 16px; z-index:-1; border:1px solid var(--gold); border-radius:200px 200px 4px 4px; }
+    .ab-drive__img { z-index:0; isolation:isolate; }
+    .ab-quote { margin:24px 0 28px; padding-left:24px; border-left:2px solid var(--gold); font-family:var(--disp); font-weight:300; font-size:1.45rem; line-height:1.5; color:var(--ink); }
+    @media (min-width:768px){ .ab-quote { font-size:1.7rem; } }
+
+    /* Values: three ruled columns on ink */
+    .ab-vals { padding:88px 0; background:var(--ink); color:var(--iv); }
+    @media (min-width:768px){ .ab-vals { padding:112px 0; } }
+    .ab-vals .ab-kicker { color:var(--gold-l); }
+    .ab-vals .ab-h2 { color:var(--iv); text-align:center; }
+    .ab-vals__head { text-align:center; margin-bottom:56px; }
+    .ab-vals__list { display:grid; gap:0; margin:0; padding:0; list-style:none; border-top:1px solid rgba(246,241,232,.14); }
+    @media (min-width:900px){ .ab-vals__list { grid-template-columns:repeat(3,1fr); border-top:0; } }
+    .ab-val { padding:36px 0; border-bottom:1px solid rgba(246,241,232,.14); }
+    @media (min-width:900px){ .ab-val { padding:8px 40px 8px; border-bottom:0; border-left:1px solid rgba(246,241,232,.14); }
+      .ab-val:first-child { border-left:0; padding-left:0; } }
+    .ab-val__n { display:block; font-size:.75rem; font-weight:600; letter-spacing:.3em; color:var(--gold); }
+    .ab-val h3 { margin:14px 0 12px; font-family:var(--disp); font-weight:300; font-style:italic; font-size:2.2rem; line-height:1.1; color:var(--iv); }
+    .ab-val p { margin:0; font-size:1rem; line-height:1.75; color:rgba(246,241,232,.74); }
+
+    /* Coverage: two-column with large statement heading */
+    .ab-reach { padding:88px 0 104px; }
+    @media (min-width:768px){ .ab-reach { padding:112px 0 128px; } }
+    .ab-reach__head { max-width:44rem; margin-bottom:40px; }
+    .ab-reach__cols { display:grid; gap:24px; padding-top:32px; border-top:1px solid var(--line); }
+    @media (min-width:900px){ .ab-reach__cols { grid-template-columns:1fr 1fr; gap:56px; } }
+  </style>
+
+  <div class="ab">
+  <section class="ab-mast">
+    <div class="ab-wrap">
+      <nav class="ab-crumbs" aria-label="Breadcrumb">
+        <ol>
           <li><a href="/">Home</a></li>
-          <li class="active">About Us</li>
+          <li aria-current="page">About Us</li>
         </ol>
       </nav>
+      <h1>About <span class="gold-text">The Royals Removals</span></h1>
+      <div class="ab-rule" aria-hidden="true"></div>
+      <p class="ab-sub">Birmingham's trusted premium removal company — built on care, honesty, and hard work.</p>
+    </div>
+    <div class="ab-frame">
+      <picture>
+        <source type="image/avif" srcset="/images/about-the-royals-removals-van-strapped-load-640.avif 640w, /images/about-the-royals-removals-van-strapped-load.avif 800w" sizes="(min-width:1080px) 1040px, 100vw">
+        <source type="image/webp" srcset="/images/about-the-royals-removals-van-strapped-load-640.webp 640w, /images/about-the-royals-removals-van-strapped-load.webp 800w" sizes="(min-width:1080px) 1040px, 100vw">
+        <img src="/images/about-the-royals-removals-van-strapped-load.jpg" srcset="/images/about-the-royals-removals-van-strapped-load-640.jpg 640w, /images/about-the-royals-removals-van-strapped-load.jpg 800w" sizes="(min-width:1080px) 1040px, 100vw" width="800" height="600" alt="A removal van by The Royals Removals loaded with shelving, storage boxes and a plant, strapped securely for the move" fetchpriority="high" decoding="async">
+      </picture>
     </div>
   </section>
 
-    <section class="inner-hero">
-    <div class="container">
-      <h1 class="inner-hero__h1">About <span class="gold-text">The Royals Removals</span></h1>
-      <p class="inner-hero__sub">Birmingham's trusted premium removal company — built on care, honesty, and hard work.</p>
+  <section class="ab-ch">
+    <div class="ab-wrap ab-ch__grid">
+      <div class="ab-ch__side">
+        <span class="ab-num" aria-hidden="true">01</span>
+        <h2 class="ab-h2">Our Story</h2>
+      </div>
+      <div>
+        <p class="ab-p ab-lede">The Royals Removals was founded with a simple belief: moving home should not be stressful. Too many families in Birmingham were dealing with unreliable removal companies, hidden charges, and careless handling of their most valued possessions. We set out to change that.</p>
+        <p class="ab-p">Based in Small Heath, Birmingham, we have grown from a single van to a professional team serving the entire West Midlands. Our growth has come entirely through word-of-mouth recommendations and repeat customers — the best endorsement any business can receive.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container content-section">
-      <h2>Our Story</h2>
-      <p>The Royals Removals was founded with a simple belief: moving home should not be stressful. Too many families in Birmingham were dealing with unreliable removal companies, hidden charges, and careless handling of their most valued possessions. We set out to change that.</p>
-      <p>Based in Small Heath, Birmingham, we have grown from a single van to a professional team serving the entire West Midlands. Our growth has come entirely through word-of-mouth recommendations and repeat customers — the best endorsement any business can receive.</p>
+  <section class="ab-drive">
+    <div class="ab-wrap ab-drive__grid">
+      <div class="ab-drive__img">
+        <picture>
+          <source type="image/avif" srcset="/images/about-the-royals-removals-sofas-strapped-van.avif">
+          <source type="image/webp" srcset="/images/about-the-royals-removals-sofas-strapped-van.webp">
+          <img src="/images/about-the-royals-removals-sofas-strapped-van.jpg" width="760" height="1014" alt="Sofas, mattresses and flat-packed furniture strapped securely inside a removal van by The Royals Removals" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div>
+        <span class="ab-num" aria-hidden="true">02</span>
+        <h2 class="ab-h2">What Drives Us</h2>
+        <p class="ab-quote">Every move tells a story. A young couple getting their first home together. A family upsizing for a new baby. A retired couple downsizing after decades in the same house. A business taking the next step with a bigger office. Behind every box and every piece of furniture is a life in transition, and we take that responsibility seriously.</p>
+        <p class="ab-p">Our team is trained not just in the physical aspects of removals — careful lifting, proper wrapping, efficient loading — but in customer service. We communicate clearly, arrive when we say we will, and treat your home with the same respect we would want shown to ours.</p>
+      </div>
+    </div>
+  </section>
 
-      <h2>What Drives Us</h2>
-      <p>Every move tells a story. A young couple getting their first home together. A family upsizing for a new baby. A retired couple downsizing after decades in the same house. A business taking the next step with a bigger office. Behind every box and every piece of furniture is a life in transition, and we take that responsibility seriously.</p>
-      <p>Our team is trained not just in the physical aspects of removals — careful lifting, proper wrapping, efficient loading — but in customer service. We communicate clearly, arrive when we say we will, and treat your home with the same respect we would want shown to ours.</p>
-
-      <h2>Our Values</h2>
-      <div class="features-grid" style="margin-top:1.5rem;">
-        <div class="feature-card glass-card">
-          <div class="feature-card__icon">🤝</div>
+  <section class="ab-vals">
+    <div class="ab-wrap">
+      <div class="ab-vals__head">
+        <span class="ab-num" aria-hidden="true" style="margin:0 auto 6px;">03</span>
+        <h2 class="ab-h2">Our Values</h2>
+      </div>
+      <ul class="ab-vals__list">
+        <li class="ab-val">
+          <span class="ab-val__n" aria-hidden="true">I</span>
           <h3>Honesty</h3>
           <p>Transparent pricing with no hidden fees. The quote we give is the price you pay.</p>
-        </div>
-        <div class="feature-card glass-card">
-          <div class="feature-card__icon">👑</div>
+        </li>
+        <li class="ab-val">
+          <span class="ab-val__n" aria-hidden="true">II</span>
           <h3>Care</h3>
           <p>Your belongings are handled as if they were our own. Professional wrapping and careful handling on every job.</p>
-        </div>
-        <div class="feature-card glass-card">
-          <div class="feature-card__icon">⏰</div>
+        </li>
+        <li class="ab-val">
+          <span class="ab-val__n" aria-hidden="true">III</span>
           <h3>Reliability</h3>
           <p>We arrive on time, communicate clearly, and deliver on our promises. Every single time.</p>
-        </div>
-      </div>
-
-      <h2>Serving Birmingham and Beyond</h2>
-      <p>While we are proudly based in Birmingham, our service area covers the entire West Midlands region. From Solihull to Wolverhampton, Coventry to Dudley, and everywhere in between — we bring the same level of professionalism and care to every move, regardless of distance.</p>
-      <p>Whether you need a full house removal, a man and van for a quick job, professional packing, or an office relocation, The Royals Removals has the experience, equipment, and people to make your move a success.</p>
+        </li>
+      </ul>
     </div>
   </section>
+
+  <section class="ab-reach">
+    <div class="ab-wrap">
+      <div class="ab-reach__head">
+        <span class="ab-num" aria-hidden="true">04</span>
+        <h2 class="ab-h2">Serving Birmingham and Beyond</h2>
+      </div>
+      <div class="ab-reach__cols">
+        <p class="ab-p">While we are proudly based in Birmingham, our service area covers the entire West Midlands region. From Solihull to Wolverhampton, Coventry to Dudley, and everywhere in between — we bring the same level of professionalism and care to every move, regardless of distance.</p>
+        <p class="ab-p">Whether you need a full house removal, a man and van for a quick job, professional packing, or an office relocation, The Royals Removals has the experience, equipment, and people to make your move a success.</p>
+      </div>
+    </div>
+  </section>
+  </div>
 
   <!-- CTA -->
   <!-- ===== FINAL CTA ===== -->
