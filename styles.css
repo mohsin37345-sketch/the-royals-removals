@@ -4104,7 +4104,7 @@ body.flow-student .form-progress__connector--student {
 
 /* Trust badges: two equal boxes, centred, no wrapping (2026-12-24) */
 .form-trust-badges { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 10px; }
-.form-trust-badges > .trustpilot-widget { display: flex; align-items: center; justify-content: center; min-width: 0 !important; min-height: 54px; padding: 0 6px; overflow: hidden; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(201, 168, 76, 0.2); border-radius: 10px; }
+.form-trust-badges > .trustpilot-widget { display: flex; align-items: center; justify-content: center; min-width: 0 !important; min-height: 54px; padding: 0; overflow: visible; background: none; border: 0; }
 .form-trust-badges > .trustpilot-widget iframe { display: block; max-width: 100%; }
 .form-trust-badges > .form-trust-badge { justify-content: center; min-width: 0; min-height: 54px; }
 .form-trust-badge__name, .form-trust-badge__stars { white-space: nowrap; }
