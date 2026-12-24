@@ -338,8 +338,14 @@
     .nh .hub-hero .nh-ctas { gap:12px; }
     @media (max-width:639px){ .nh .hub-hero .nh-ctas .nh-btn { width:100%; justify-content:center; } }
     .nh .hub-hero .form-trust-badges { justify-content:center; gap:12px; }
+    .nh .hub-hero .form-trust-badges > .trustpilot-widget { min-height:0; padding:0; overflow:visible; background:none; border:0; border-radius:0; }
+    .nh .hub-hero .form-trust-badges > .form-trust-badge { justify-content:flex-start; min-width:140px; min-height:48px; }
     .nh .form-trust-badges .trustpilot-widget { flex:0 0 auto !important; min-width:0 !important; }
     .nh .form-trust-badges .form-trust-badge { min-height:48px; }
+    .nh .nh-cta__card .form-trust-badges { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; }
+    .nh .nh-cta__card .form-trust-badges .trustpilot-widget { min-height:54px; background:rgba(246,241,232,.06); border-color:rgba(246,241,232,.15); border-radius:14px; }
+    .nh .nh-cta__card .form-trust-badge { justify-content:center; min-height:54px; padding:8px 12px; }
+    @media (max-width:480px){ .nh .nh-cta__card .form-trust-badge { padding:8px 6px; gap:6px; } .nh .nh-cta__card .form-trust-badge svg { width:16px; height:16px; } .nh .nh-cta__card .form-trust-badge__name { font-size:.7rem; } .nh .nh-cta__card .form-trust-badge__stars { font-size:.64rem; } }
     @media (prefers-reduced-motion: reduce) { .nh .region-card, .nh .region-card__accent { transition:none; } }
 
     /* Areas hub hero: motion */
