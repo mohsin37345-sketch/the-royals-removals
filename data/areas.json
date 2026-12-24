@@ -2915,17 +2915,88 @@
       {
         "slug": "rushall",
         "name": "Rushall",
-        "primaryKeyword": "house removals rushall",
+        "customTemplate": "area-rushall.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Rushall, Walsall",
+        "metaTitle": "House Removals Rushall, Walsall | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Rushall, Walsall. Packing, storage, small moves and furniture moves across WS4, Pelsall and Aldridge. Get a free quote.",
+        "primaryKeyword": "house removals rushall walsall",
         "secondaryKeywords": [
           "house removals in rushall",
-          "house removal company rushall",
-          "house removal rushall",
-          "man with a van rushall"
+          "removals rushall",
+          "removal company rushall",
+          "house movers rushall walsall",
+          "man and van rushall",
+          "house removals ws4"
         ],
-        "nearbyAreas": [],
-        "propertyTypes": "modern apartment complexes and new-build houses",
-        "accessNotes": "busy main routes requiring careful van positioning",
-        "mainRoads": "local routes connecting to Walsall"
+        "intro": "House removals in Rushall, Walsall (WS4), for family homes, small moves and single items, from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-24",
+        "primaryImage": "/images/house-removals-rushall-walsall-crew-loading.jpg",
+        "primaryImageDetails": {
+          "width": 720,
+          "height": 960,
+          "caption": "The Royals Removals crew loading a van for house removals in Rushall, Walsall",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Rushall, Walsall",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.6073,
+              "longitude": -1.9612
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Rushall, Walsall",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.6073,
+            "longitude": -1.9612
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Walsall",
+            "postalCode": "WS4",
+            "addressRegion": "West Midlands",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Metropolitan Borough of Walsall"
+          }
+        },
+        "nearbyAreas": [
+          "leamore",
+          "streetly",
+          "pelsall",
+          "aldridge"
+        ],
+        "propertyTypes": "family semis and newer estates",
+        "accessNotes": "driveway loading or residential street parking; Walsall Council parking rules",
+        "mainRoads": "Lichfield Road (A461), Daw End Lane, Pelsall Lane",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Rushall, Walsall?",
+            "a": "<strong>House removals in Rushall, Walsall cost £400 – £700 for a 1-bed home and up to £1,400 – £2,500+ for 5 bedrooms, on a local move.</strong> A 3-bed costs £800 – £1,400, and hourly work £40 – £60."
+          },
+          {
+            "q": "Do you cover Pelsall, Aldridge and Shelfield too?",
+            "a": "<strong>Yes, Pelsall, Aldridge, Shelfield, Walsall Wood and Bloxwich are covered.</strong>"
+          },
+          {
+            "q": "Do you do small moves and single items?",
+            "a": "<strong>Yes, by the hour with a 2-hour minimum, for a wardrobe or a washing machine.</strong>"
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes, both start at £80: 3 packing levels and monthly storage, collected and redelivered.</strong>"
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes. Each move has £5 million of public liability cover and Goods in Transit (GIT) insurance up to £50,000.</strong> <a href=\"/insurance/\">Read about our insurance</a>."
+          }
+        ]
       },
       {
         "slug": "shelfield",
