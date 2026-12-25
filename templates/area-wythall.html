@@ -442,57 +442,48 @@
   </section>
 
   <!-- Final CTA -->
-  <section class="section cta-section" id="cta" aria-labelledby="wythall-plan">
-    <div class="cta-section__bg">
-      <img src="/images/modern_home_exterior.png" alt="" width="640" height="640" loading="lazy" decoding="async" />
-    </div>
-    <div class="cta-section__overlay" style="background: rgba(17,17,17, 0.9);"></div>
-    <div class="container cta-section__inner split-section" style="align-items: center; gap: 48px;">
-
-      <!-- LEFT SIDE: Text + Call Button -->
-      <div class="cta-section__copy">
-        <h2 class="cta-section__title" id="wythall-plan" style="margin-bottom: 1rem;">Your Wythall Move Deserves a Proper Plan</h2>
-        <p class="cta-section__sub" style="margin-bottom: 1.25rem; font-size: 1.15rem; color: #e5e5e5; line-height: 1.6;"><strong>House removals in Wythall start with a fixed quote, and you get yours within 15 minutes.</strong> Your move is fully insured, and our crews work 7 days a week.</p>
-
-        <address class="wythall-address">
+  <section class="rc" id="cta" aria-labelledby="wythall-plan">
+    <div class="rc__wrap">
+      <div>
+        <h2 class="rc__title" id="wythall-plan">Your Wythall Move Deserves a Proper Plan</h2>
+        <p class="rc__sub"><strong>House removals in Wythall start with a fixed quote, and you get yours within 15 minutes.</strong> Your move is fully insured, and our crews work 7 days a week.</p>
+        <address class="rc__addr">
           The Royals Removals, 22 Whitehall Rd, Small Heath, Birmingham B9 5EJ<br />
           Phone: <a href="tel:+447345624506">{{phoneDisplay}}</a> · <a href="{{whatsapp}}" target="_blank" rel="noopener">Message us on WhatsApp</a>
         </address>
-
-        <p class="wythall-closing-links"><a href="/get-a-quote/">Start your online quote</a> · <a href="/contact/">Contact our team</a> · <a href="/reviews/">Read our customer reviews</a></p>
-
-        <div class="cta-section__badges">
-          <span>✓ Fixed Quote</span>
-          <span>✓ Fully Insured</span>
+        <p class="rc__links"><a href="/get-a-quote/">Start your online quote</a> · <a href="/contact/">Contact our team</a> · <a href="/reviews/">Read our customer reviews</a></p>
+        <div class="rc__badges">
+          <span><span class="rc__tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span> Fixed Quote</span>
+          <span><span class="rc__tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span> Fully Insured</span>
         </div>
-        <p class="wythall-updated">Page updated <time datetime="{{dateModified}}">6 November 2026</time></p>
+        <p class="rc__updated">Page updated <time datetime="{{dateModified}}">6 November 2026</time></p>
       </div>
-
-      <!-- RIGHT SIDE: Quick Form -->
-      <aside class="cta-section__form-wrap" aria-label="Request a call back about your move">
-        <div class="glass-card" style="padding: 2.5rem; text-align: left; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
-          <h3 style="margin-bottom: 1.5rem; color: #fff; font-size: 1.5rem; font-family: var(--font-serif);">Request a Quick Call Back</h3>
-          <form class="quick-cta-form" action="https://api.web3forms.com/submit" method="POST">
+      <aside aria-label="Request a call back about your move" class="rc__panel">
+        <img src="/images/modern_home_exterior.png" alt="" width="640" height="640" loading="lazy" decoding="async" />
+        <div class="rc__card">
+          <h3>Request a Quick Call Back</h3>
+          <form class="quick-cta-form rc__form" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="257bfd98-b90f-4f5b-ae99-f9566a6e35bb">
             <input type="hidden" name="subject" value="New Call Back Request - The Royals Removals Website">
             <input type="hidden" name="from_name" value="The Royals Removals Website">
             <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
-            <div class="form-field" style="margin-bottom: 1rem;">
-              <input type="text" name="name" class="form-input" placeholder="Your Name" aria-label="Your name" required style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; padding: 0.8rem 1rem; border-radius: 6px; font-size: 1rem;" />
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
-               <div class="form-field">
-                 <input type="email" name="email" class="form-input" placeholder="Email Address" aria-label="Email address" required style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; padding: 0.8rem 1rem; border-radius: 6px; font-size: 1rem;" />
-               </div>
-               <div class="form-field">
-                 <input type="tel" name="phone" class="form-input" placeholder="Phone Number" aria-label="Phone number" required style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; padding: 0.8rem 1rem; border-radius: 6px; font-size: 1rem;" />
-               </div>
-            </div>
-            <button type="submit" class="btn btn--gold btn--full" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Request My Call Back</button>
+            <div class="rc__field"><input id="rc-name" type="text" name="name" placeholder="Your Name" autocomplete="name" required /><label for="rc-name">Your Name</label></div>
+            <div class="rc__field"><input id="rc-email" type="email" name="email" placeholder="Email Address" autocomplete="email" required /><label for="rc-email">Email Address</label></div>
+            <div class="rc__field"><input id="rc-phone" type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required /><label for="rc-phone">Phone Number</label></div>
+            <button type="submit" class="rc__btn rc__btn--gold">Request My Call Back</button>
           </form>
+          <div class="rc__trust">
+          <a href="https://www.trustpilot.com/review/theroyalsremovals.co.uk" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#00B67A" d="M12 1.5l2.6 7.9H23l-6.8 4.9 2.6 7.9L12 17.3l-6.8 4.9 2.6-7.9L1 9.4h8.4z"/></svg>
+            <span><span>Trustpilot</span><span class="rc__stars">Leave a review</span></span>
+          </a>
+          <a href="https://maps.app.goo.gl/kka4CMmj98foBFqT8?g_st=iw" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span><span>Google Reviews</span><span class="rc__stars">★★★★★ 5.0 Rating</span></span>
+          </a>
+          </div>
         </div>
       </aside>
-
     </div>
   </section>
 
