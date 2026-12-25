@@ -1,110 +1,182 @@
-  <!-- Breadcrumb -->
-  <section class="breadcrumb-bar">
-    <div class="container">
-      <nav aria-label="Breadcrumb">
-        <ol class="breadcrumb">
+  <style>
+    .ct { --ink:#0E1626; --ink7:#1E2B45; --iv:#F6F1E8; --iv50:#FBF8F3; --gold:#B08D57; --gold-l:#D8C29B; --gold-d:#765930; --line:#E3DACB;
+      --disp:'Fraunces',Georgia,serif; color:var(--ink); background:var(--iv50); font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; }
+    .ct * { box-sizing:border-box; }
+    .ct-wrap { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+    @media (min-width:768px){ .ct-wrap { padding:0 32px; } }
+
+    /* Masthead: dark, left aligned, form card rises into it */
+    .ct-mast { position:relative; overflow:hidden; padding:124px 0 72px; background:var(--ink); color:var(--iv); }
+    @media (min-width:1024px){ .ct-mast { padding:150px 0 150px; } }
+    .ct-mast::before { content:""; position:absolute; right:-160px; top:-160px; width:560px; height:560px; border-radius:50%;
+      border:1px solid rgba(216,194,155,.18); box-shadow:0 0 0 80px rgba(216,194,155,.035), 0 0 0 160px rgba(216,194,155,.025); pointer-events:none; }
+    .ct-crumbs ol { display:flex; gap:8px; margin:0 0 28px; padding:0; list-style:none; font-size:.8rem; color:rgba(246,241,232,.62); }
+    .ct-crumbs li + li::before { content:"/"; margin-right:8px; color:var(--gold); }
+    .ct-crumbs a { color:rgba(246,241,232,.85); text-decoration:none; }
+    .ct-crumbs a:hover { color:var(--gold-l); }
+    .ct-mast__in { position:relative; max-width:40rem; }
+    @media (min-width:1024px){ .ct-mast__in { max-width:calc(58.33% - 40px); } }
+    .ct-mast h1 { margin:0; font-family:var(--disp); font-weight:300; font-size:3rem; line-height:1; letter-spacing:-.03em; color:var(--iv); }
+    @media (min-width:640px){ .ct-mast h1 { font-size:4.2rem; } }
+    @media (min-width:1024px){ .ct-mast h1 { font-size:5.6rem; } }
+    .ct-mast h1 .gold-text { font-style:italic; background:none; -webkit-text-fill-color:currentColor; color:var(--gold-l); }
+    .ct-sub { margin:24px 0 0; padding-left:20px; border-left:2px solid var(--gold); font-size:1.1rem; line-height:1.7; color:rgba(246,241,232,.8); }
+
+    /* Body grid */
+    .ct-body { padding:56px 0 96px; }
+    @media (min-width:1024px){ .ct-body { padding:0 0 112px; } }
+    .ct-grid { display:grid; gap:56px; }
+    @media (min-width:1024px){ .ct-grid { grid-template-columns:7fr 5fr; gap:80px; align-items:start; } }
+    .ct-h2 { margin:0 0 28px; font-family:var(--disp); font-weight:300; font-size:2rem; line-height:1.1; letter-spacing:-.02em; color:var(--ink); }
+    @media (min-width:768px){ .ct-h2 { font-size:2.5rem; } }
+    @media (min-width:1024px){ .ct-info { padding-top:72px; } }
+
+    /* Channel tiles */
+    .ct-tiles { display:grid; gap:14px; margin:0; padding:0; list-style:none; }
+    @media (min-width:560px){ .ct-tiles { grid-template-columns:1fr 1fr; } }
+    .ct-tile { position:relative; display:flex; gap:16px; align-items:flex-start; padding:22px; background:#fff; border:1px solid var(--line); border-radius:6px;
+      transition:border-color .2s, transform .2s, box-shadow .2s; }
+    .ct-tile:hover { border-color:var(--gold); transform:translateY(-2px); box-shadow:0 14px 30px -18px rgba(14,22,38,.35); }
+    .ct-tile--wide { grid-column:1 / -1; }
+    .ct-ico { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--iv); color:var(--gold-d); }
+    .ct-ico svg { width:20px; height:20px; }
+    .ct-tile strong { display:block; margin:0 0 4px; font-size:.72rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-d); }
+    .ct-tile a, .ct-tile span.ct-val { display:block; font-size:1.05rem; line-height:1.45; color:var(--ink); text-decoration:none; overflow-wrap:anywhere; }
+    .ct-tile a::after { content:""; position:absolute; inset:0; border-radius:6px; }
+    .ct-tile a:focus-visible { outline:none; } .ct-tile:focus-within { outline:2px solid var(--gold); outline-offset:2px; }
+    .ct-tile--phone { background:var(--ink); border-color:var(--ink); }
+    .ct-tile--phone .ct-ico { background:rgba(216,194,155,.14); color:var(--gold-l); }
+    .ct-tile--phone strong { color:var(--gold-l); }
+    .ct-tile--phone a { font-family:var(--disp); font-weight:300; font-size:1.9rem; letter-spacing:-.01em; color:var(--iv); }
+    .ct-ico--fb { color:#1877F2; } .ct-ico--ig { color:#E1306C; }
+
+    /* Address + hours strip */
+    .ct-where { display:grid; gap:0; margin:14px 0 0; padding:0; list-style:none; border-top:1px solid var(--line); }
+    @media (min-width:560px){ .ct-where { grid-template-columns:3fr 2fr; } }
+    .ct-where li { display:flex; gap:16px; align-items:flex-start; padding:22px 0; border-bottom:1px solid var(--line); }
+    @media (min-width:560px){ .ct-where li + li { padding-left:24px; border-left:1px solid var(--line); } .ct-where li:first-child { padding-right:24px; } }
+    .ct-where strong { display:block; margin:0 0 4px; font-size:.72rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-d); }
+    .ct-where span.ct-val { display:block; font-size:1rem; line-height:1.55; color:var(--ink); }
+
+    /* Form card */
+    .ct-form-wrap { position:relative; padding:32px 24px; background:#fff; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:6px;
+      box-shadow:0 30px 60px -30px rgba(14,22,38,.45); }
+    @media (min-width:768px){ .ct-form-wrap { padding:40px 36px; } }
+    @media (min-width:1024px){ .ct-form-wrap { margin-top:-110px; position:sticky; top:110px; } }
+    .ct-form-wrap .ct-h2 { margin-bottom:24px; }
+    .ct .contact-form { margin:0; padding:0; background:none; border:0; box-shadow:none; }
+    .ct .form-field { margin:0 0 20px; }
+    .ct .form-label { display:block; margin:0 0 6px; font-size:.75rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(14,22,38,.7); }
+    .ct .form-label .req { color:var(--gold-d); }
+    .ct .form-input { display:block; width:100%; padding:12px 2px; font:inherit; font-size:1rem; color:var(--ink); background:transparent;
+      border:0; border-bottom:1px solid #CFC3AE; border-radius:0; box-shadow:none; transition:border-color .2s; }
+    .ct .form-input::placeholder { color:rgba(14,22,38,.45); }
+    .ct .form-input:focus { outline:none; border-bottom-color:var(--gold-d); box-shadow:0 1px 0 0 var(--gold-d); }
+    .ct .form-textarea { min-height:120px; resize:vertical; }
+    .ct-form-wrap .btn { margin-top:8px; }
+  </style>
+
+  <div class="ct">
+  <section class="ct-mast">
+    <div class="ct-wrap">
+      <nav class="ct-crumbs" aria-label="Breadcrumb">
+        <ol>
           <li><a href="/">Home</a></li>
-          <li class="active">Contact</li>
+          <li aria-current="page">Contact</li>
         </ol>
       </nav>
-    </div>
-  </section>
-
-    <section class="inner-hero">
-    <div class="container">
-      <h1 class="inner-hero__h1">Contact <span class="gold-text">Us</span></h1>
-      <p class="inner-hero__sub">Have a question or need a quick answer? Get in touch with The Royals Removals team. We typically respond within 10–15 minutes.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h2>Get In Touch</h2>
-          <div class="contact-card glass-card">
-            <div class="contact-card__item">
-              <span class="contact-card__icon">📞</span>
-              <div>
-                <strong>Phone</strong>
-                <a href="tel:{{phoneTel}}">{{phoneDisplay}}</a>
-              </div>
-            </div>
-            <div class="contact-card__item">
-              <span class="contact-card__icon">✉</span>
-              <div>
-                <strong>Email</strong>
-                <a href="mailto:{{email}}">{{email}}</a>
-              </div>
-            </div>
-            <div class="contact-card__item">
-              <span class="contact-card__icon">💬</span>
-              <div>
-                <strong>WhatsApp</strong>
-                <a href="{{whatsapp}}" target="_blank" rel="noopener">Send a message</a>
-              </div>
-            </div>
-            <div class="contact-card__item">
-              <span class="contact-card__icon" style="color:#1877F2;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-10 4.48-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.54-4.5-10.02-10-10.02z"/></svg>
-              </span>
-              <div>
-                <strong>Facebook</strong>
-                <a href="{{facebook}}" target="_blank" rel="noopener">@theroyalsremovals</a>
-              </div>
-            </div>
-            <div class="contact-card__item">
-              <span class="contact-card__icon" style="color:#E1306C;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.05-.41-2.22-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.77.13 4.9.31 4.14.6c-.79.3-1.46.73-2.13 1.4C1.34 2.67.91 3.35.6 4.14.31 4.9.13 5.77.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.24 2.15.53 2.91.3.79.73 1.46 1.4 2.13.67.67 1.35 1.1 2.13 1.4.76.29 1.63.47 2.91.53 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.15-.24 2.91-.53.79-.3 1.46-.73 2.13-1.4.67-.67 1.1-1.35 1.4-2.13.29-.76.47-1.63.53-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.24-2.15-.53-2.91-.3-.79-.73-1.46-1.4-2.13-.67-.67-1.35-1.1-2.13-1.4-.76-.29-1.63-.47-2.91-.53C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm5.8-9.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
-              </span>
-              <div>
-                <strong>Instagram</strong>
-                <a href="{{instagram}}" target="_blank" rel="noopener">@theroyalsremovals</a>
-              </div>
-            </div>
-            <div class="contact-card__item">
-              <span class="contact-card__icon">📍</span>
-              <div>
-                <strong>Address</strong>
-                <span>{{address}}</span>
-              </div>
-            </div>
-            <div class="contact-card__item">
-              <span class="contact-card__icon">🕐</span>
-              <div>
-                <strong>Hours</strong>
-                <span>{{hours}}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-form-wrap">
-          <h2>Send Us a Message</h2>
-          <form class="contact-form glass-card" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="257bfd98-b90f-4f5b-ae99-f9566a6e35bb">
-            <input type="hidden" name="subject" value="New Contact Message - The Royals Removals Website">
-            <input type="hidden" name="from_name" value="The Royals Removals Website">
-            <input type="checkbox" name="botcheck" style="display:none">
-            <div class="form-field">
-              <label for="contactName" class="form-label">Full Name <span class="req">*</span></label>
-              <input type="text" id="contactName" name="name" class="form-input" placeholder="Your name" required />
-            </div>
-            <div class="form-field">
-              <label for="contactEmail" class="form-label">Email <span class="req">*</span></label>
-              <input type="email" id="contactEmail" name="email" class="form-input" placeholder="Your email" required />
-            </div>
-            <div class="form-field">
-              <label for="contactPhone" class="form-label">Phone</label>
-              <input type="tel" id="contactPhone" name="phone" class="form-input" placeholder="Your phone number" />
-            </div>
-            <div class="form-field">
-              <label for="contactMessage" class="form-label">Message <span class="req">*</span></label>
-              <textarea id="contactMessage" name="message" class="form-input form-textarea" rows="5" placeholder="How can we help you?" required></textarea>
-            </div>
-            <button type="submit" class="btn btn--gold btn--full">Send Message</button>
-          </form>
-        </div>
+      <div class="ct-mast__in">
+        <h1>Contact <span class="gold-text">Us</span></h1>
+        <p class="ct-sub">Have a question or need a quick answer? Get in touch with The Royals Removals team. We typically respond within 10–15 minutes.</p>
       </div>
     </div>
   </section>
+
+  <section class="ct-body">
+    <div class="ct-wrap ct-grid">
+      <div class="ct-info">
+        <h2 class="ct-h2">Get In Touch</h2>
+        <ul class="ct-tiles">
+          <li class="ct-tile ct-tile--phone ct-tile--wide">
+            <span class="ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div>
+              <strong>Phone</strong>
+              <a href="tel:{{phoneTel}}">{{phoneDisplay}}</a>
+            </div>
+          </li>
+          <li class="ct-tile ct-tile--wide">
+            <span class="ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:{{email}}">{{email}}</a>
+            </div>
+          </li>
+          <li class="ct-tile">
+            <span class="ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+            <div>
+              <strong>WhatsApp</strong>
+              <a href="{{whatsapp}}" target="_blank" rel="noopener">Send a message</a>
+            </div>
+          </li>
+          <li class="ct-tile">
+            <span class="ct-ico ct-ico--fb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-10 4.48-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.54-4.5-10.02-10-10.02z"/></svg></span>
+            <div>
+              <strong>Facebook</strong>
+              <a href="{{facebook}}" target="_blank" rel="noopener">@theroyalsremovals</a>
+            </div>
+          </li>
+          <li class="ct-tile ct-tile--wide">
+            <span class="ct-ico ct-ico--ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
+            <div>
+              <strong>Instagram</strong>
+              <a href="{{instagram}}" target="_blank" rel="noopener">@theroyalsremovals</a>
+            </div>
+          </li>
+        </ul>
+        <ul class="ct-where">
+          <li>
+            <span class="ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div>
+              <strong>Address</strong>
+              <span class="ct-val">{{address}}</span>
+            </div>
+          </li>
+          <li>
+            <span class="ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <div>
+              <strong>Hours</strong>
+              <span class="ct-val">{{hours}}</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ct-form-wrap">
+        <h2 class="ct-h2">Send Us a Message</h2>
+        <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="257bfd98-b90f-4f5b-ae99-f9566a6e35bb">
+          <input type="hidden" name="subject" value="New Contact Message - The Royals Removals Website">
+          <input type="hidden" name="from_name" value="The Royals Removals Website">
+          <input type="checkbox" name="botcheck" style="display:none">
+          <div class="form-field">
+            <label for="contactName" class="form-label">Full Name <span class="req">*</span></label>
+            <input type="text" id="contactName" name="name" class="form-input" placeholder="Your name" required />
+          </div>
+          <div class="form-field">
+            <label for="contactEmail" class="form-label">Email <span class="req">*</span></label>
+            <input type="email" id="contactEmail" name="email" class="form-input" placeholder="Your email" required />
+          </div>
+          <div class="form-field">
+            <label for="contactPhone" class="form-label">Phone</label>
+            <input type="tel" id="contactPhone" name="phone" class="form-input" placeholder="Your phone number" />
+          </div>
+          <div class="form-field">
+            <label for="contactMessage" class="form-label">Message <span class="req">*</span></label>
+            <textarea id="contactMessage" name="message" class="form-input form-textarea" rows="5" placeholder="How can we help you?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--gold btn--full">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  </div>
