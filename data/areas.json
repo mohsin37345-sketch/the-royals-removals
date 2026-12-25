@@ -5023,17 +5023,88 @@
       {
         "slug": "burntwood",
         "name": "Burntwood",
+        "customTemplate": "area-burntwood.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Burntwood",
+        "metaTitle": "House Removals Burntwood, WS7 | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Burntwood, Staffordshire. Packing, storage and furniture moves across WS7, Chasetown, Chase Terrace and Hammerwich. Free quote.",
         "primaryKeyword": "house removals burntwood",
         "secondaryKeywords": [
           "house removals in burntwood",
-          "house removal company burntwood",
-          "house removal burntwood",
-          "man with a van burntwood"
+          "removals burntwood",
+          "removal company burntwood",
+          "house movers burntwood",
+          "man and van burntwood",
+          "removals burntwood staffordshire",
+          "house removals ws7"
         ],
-        "nearbyAreas": [],
-        "propertyTypes": "predominantly 1970s and 1980s residential estates",
-        "accessNotes": "narrow residential streets with high on-street parking",
-        "mainRoads": "local routes connecting to Lichfield"
+        "intro": "House removals in Burntwood, Staffordshire (WS7), for family homes, new builds, small moves and single items, from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-25",
+        "primaryImage": "/images/house-removals-burntwood-wrapped-furniture-van.jpg",
+        "primaryImageDetails": {
+          "width": 720,
+          "height": 960,
+          "caption": "Furniture wrapped and strapped in a removal van for house removals in Burntwood, Staffordshire",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Burntwood, Staffordshire",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.6806,
+              "longitude": -1.9204
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Burntwood, Staffordshire",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.6806,
+            "longitude": -1.9204
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Burntwood",
+            "postalCode": "WS7",
+            "addressRegion": "Staffordshire",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Lichfield District"
+          }
+        },
+        "nearbyAreas": [
+          "streethay",
+          "hammerwich",
+          "little-aston"
+        ],
+        "propertyTypes": "terraced streets in the former mining villages and estates built since the 1960s",
+        "accessNotes": "driveway loading on estates, on-street parking on terraced streets; Staffordshire County Council parking rules",
+        "mainRoads": "A5190, A5",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Burntwood?",
+            "a": "<strong>House removals in Burntwood cost from £400 – £700 for a 1-bed flat to £1,400 – £2,500+ for a 5-bed home, on a local move.</strong> A 3-bed house costs £800 – £1,400, and man and van work from £40 – £60 an hour."
+          },
+          {
+            "q": "Do you cover Chasetown, Chase Terrace and Hammerwich?",
+            "a": "<strong>Yes, Chasetown, Chase Terrace and Hammerwich are covered, with Boney Hay and Gorstey Lea.</strong> Moves between them use the same price table."
+          },
+          {
+            "q": "Do you do small moves and single items?",
+            "a": "<strong>Yes, small moves and single items are booked by the hour, for at least 2 hours.</strong> A sofa, a cot or a few boxes suit a man and van. Short-notice dates are taken when a crew is free."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes. Packing starts at £80 for fragile items, and monthly storage starts at £80 for a small load.</strong> Collection and redelivery are arranged with the move."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes, every move has £50,000 of Goods in Transit (GIT) insurance and £5 million of public liability cover.</strong> <a href=\"/insurance/\">Read the details of our insurance cover</a>."
+          }
+        ]
       },
       {
         "slug": "armitage",
@@ -5150,7 +5221,9 @@
           "house removal hammerwich",
           "man with a van hammerwich"
         ],
-        "nearbyAreas": [],
+        "nearbyAreas": [
+          "burntwood"
+        ],
         "propertyTypes": "1930s semi-detached and detached homes",
         "accessNotes": "ample driveway space for smooth loading",
         "mainRoads": "local routes connecting to Lichfield"
