@@ -4827,17 +4827,89 @@
       {
         "slug": "leomansley",
         "name": "Leomansley",
-        "primaryKeyword": "house removals leomansley",
+        "customTemplate": "area-leomansley.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Leomansley, Lichfield",
+        "metaTitle": "House Removals Leomansley, Lichfield | The Royals Removals",
+        "metaDescription": "Local house removals in Leomansley, Lichfield. Packing, storage and furniture moves across WS13, Beacon Park and Burntwood. Fully insured. Free quote.",
+        "primaryKeyword": "house removals leomansley lichfield",
         "secondaryKeywords": [
           "house removals in leomansley",
-          "house removal company leomansley",
-          "house removal leomansley",
-          "man with a van leomansley"
+          "removals leomansley",
+          "removal company leomansley",
+          "house movers leomansley lichfield",
+          "man and van leomansley",
+          "removals lichfield ws13",
+          "downsizing removals leomansley"
         ],
-        "nearbyAreas": [],
-        "propertyTypes": "post-war semi-detached houses and bungalows",
-        "accessNotes": "permit parking zones in place on several roads",
-        "mainRoads": "local routes connecting to Lichfield"
+        "intro": "House removals in Leomansley, Lichfield (WS13), for family houses, flats and downsizing moves, from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-28",
+        "primaryImage": "/images/house-removals-leomansley-lichfield-loaded-van.jpg",
+        "primaryImageDetails": {
+          "width": 720,
+          "height": 960,
+          "caption": "The Royals Removals Luton van loaded with wrapped furniture, drawers and boxes for house removals in Leomansley, Lichfield",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Leomansley, Lichfield",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.6783,
+              "longitude": -1.8455
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Leomansley, Lichfield",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.6783,
+            "longitude": -1.8455
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lichfield",
+            "postalCode": "WS13",
+            "addressRegion": "Staffordshire",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "Lichfield"
+          }
+        },
+        "nearbyAreas": [
+          "burntwood",
+          "streethay",
+          "boley-park"
+        ],
+        "propertyTypes": "1920s council houses off Christchurch Lane, a 1960s private estate and newer homes",
+        "accessNotes": "driveway and cul-de-sac loading; Staffordshire County Council parking rules",
+        "mainRoads": "Walsall Road, Beacon Street",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Leomansley, Lichfield?",
+            "a": "<strong>House removals in Leomansley, Lichfield range between £400 – £700 (1-bed) and £1,400 – £2,500+ (5+ bed) on a local move.</strong> For a 3-bed house, budget £800 – £1,400."
+          },
+          {
+            "q": "Do you cover all areas of Lichfield?",
+            "a": "<strong>Yes, all of Lichfield is covered, including Leomansley, Christchurch, Boley Park, Streethay and the city centre, plus Burntwood nearby.</strong> Leomansley, spelt Leamonsley on older maps, is on the west side of the city."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes. There are 3 packing levels: fragile only at £80 – £200, partial at £100 – £300 and full at £200 – £800+.</strong> Storage starts at £80 a month. See our <a href=\"/prices/\">price list</a>."
+          },
+          {
+            "q": "Can you help with downsizing moves?",
+            "a": "<strong>Yes. A downsizing move combines packing, furniture taken apart and rebuilt, and storage for pieces that will not fit.</strong> You say what stays behind, and the price covers only what moves."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes. Goods in Transit (GIT) insurance covers each move up to £50,000, with public liability cover up to £5 million.</strong> <a href=\"/insurance/\">See how our insurance works</a>."
+          }
+        ],
+        "serviceName": "House removals in Leomansley, Lichfield"
       },
       {
         "slug": "nether-stowe",
@@ -4932,7 +5004,8 @@
           "boley-park",
           "curborough",
           "shenstone",
-          "tamworth"
+          "tamworth",
+          "leomansley"
         ],
         "customFaqs": [
           {
@@ -5078,7 +5151,8 @@
         "nearbyAreas": [
           "streethay",
           "hammerwich",
-          "little-aston"
+          "little-aston",
+          "leomansley"
         ],
         "propertyTypes": "terraced streets in the former mining villages and estates built since the 1960s",
         "accessNotes": "driveway loading on estates, on-street parking on terraced streets; Staffordshire County Council parking rules",

@@ -1033,7 +1033,7 @@ function buildCustomAreaPage(region, parent) {
       },
       {
         '@type': 'Service',
-        name: `House removals in ${region.name}`,
+        name: region.serviceName || `House removals in ${region.name}`,
         serviceType: 'House removals',
         provider: { '@id': orgId },
         areaServed: region.areaServed,
