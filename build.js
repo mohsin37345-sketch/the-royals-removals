@@ -1040,6 +1040,7 @@ function buildCustomAreaPage(region, parent) {
         url: pageUrl,
         offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: region.minPrice || 400, maxPrice: 2500, priceCurrency: 'GBP' } },
       },
+      ...(region.extraServices || []).map(s => ({ '@type': 'Service', ...s, provider: { '@id': orgId }, areaServed: region.areaServed, url: pageUrl })),
       {
         '@type': 'BreadcrumbList',
         '@id': `${pageUrl}#breadcrumb`,

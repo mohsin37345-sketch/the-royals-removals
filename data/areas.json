@@ -1000,23 +1000,110 @@
       {
         "slug": "selly-oak",
         "name": "Selly Oak",
+        "customTemplate": "area-selly-oak.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Selly Oak",
+        "metaTitle": "House Removals Selly Oak | Man and Van | The Royals Removals",
+        "metaDescription": "Fully insured house removals and man and van in Selly Oak, Birmingham. Student moves, flat moves, packing and storage across B29 and Bournbrook. Free quote.",
         "primaryKeyword": "house removals selly oak",
         "secondaryKeywords": [
           "house removals in selly oak",
-          "house removal company selly oak",
-          "house removal selly oak",
-          "man with a van selly oak"
+          "removals selly oak",
+          "removal company selly oak",
+          "man and van selly oak",
+          "student removals selly oak",
+          "removals selly oak birmingham",
+          "house removals b29"
+        ],
+        "intro": "House removals, man and van and student moves in Selly Oak, Birmingham (B29), from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-29",
+        "primaryImage": "/images/house-removals-selly-oak-birmingham-loaded-luton-van.jpg",
+        "primaryImageDetails": {
+          "width": 720,
+          "height": 958,
+          "caption": "The Royals Removals Luton van loaded with blanket-wrapped furniture and gym equipment for house removals in Selly Oak, Birmingham",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Selly Oak, Birmingham",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.4353,
+              "longitude": -1.9461
+            }
+          }
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Selly Oak, Birmingham",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.4353,
+            "longitude": -1.9461
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Birmingham",
+            "postalCode": "B29",
+            "addressRegion": "West Midlands",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "Birmingham"
+          }
+        },
+        "extraServices": [
+          {
+            "name": "Man and van in Selly Oak",
+            "serviceType": "Man and van",
+            "offers": {
+              "@type": "Offer",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "minPrice": 40,
+                "maxPrice": 110,
+                "priceCurrency": "GBP",
+                "unitCode": "HUR"
+              }
+            }
+          }
         ],
         "nearbyAreas": [
-          "harborne",
           "bournville",
+          "harborne",
           "edgbaston",
           "stirchley",
           "kings-norton"
         ],
-        "propertyTypes": "Victorian and Edwardian terraced and semi-detached homes; student flat conversions near university",
-        "accessNotes": "Bristol Road has loading restrictions; Oak Tree Lane and side streets mostly unrestricted",
-        "mainRoads": "Bristol Road (A38), Oak Tree Lane"
+        "propertyTypes": "terraced student houses and HMOs, flats, and family semis in Selly Park",
+        "accessNotes": "Birmingham City Council parking dispensation; narrow terraced streets; load on side roads off the Bristol Road",
+        "mainRoads": "Bristol Road (A38), Pershore Road (A441)",
+        "customFaqs": [
+          {
+            "q": "How much does a cheap man and van cost in Selly Oak?",
+            "a": "<strong>£40 – £60 an hour for 1 man and a van, with a 2-hour minimum, so the shortest booking costs £80 – £120.</strong> 2 men and a van cost £60 – £95 an hour."
+          },
+          {
+            "q": "Do you do student moves and end of term removals?",
+            "a": "<strong>Yes, student moves and end of term removals are booked by the hour, for one room or a whole house.</strong> Book June, July and September dates early."
+          },
+          {
+            "q": "Can you store my belongings over the summer?",
+            "a": "<strong>Yes. The crew collects, stores and redelivers your belongings when the next tenancy starts.</strong> Storage costs £80 – £150 a month for a small space. See the <a href=\"/prices/\">full price list</a>."
+          },
+          {
+            "q": "Do you move flats and shared houses?",
+            "a": "<strong>Yes, flats and shared houses move on the same price table, with stairs and lifts noted on the quote.</strong> Housemates' things are labelled and kept apart."
+          },
+          {
+            "q": "Can you do same day moves in Selly Oak?",
+            "a": "<strong>Yes, same-day man and van jobs run 7 days a week in Selly Oak.</strong> Call 07345 624506 with your items and both addresses. Full house moves need booking 2–4 weeks ahead."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes. Every Selly Oak move is insured: Goods in Transit (GIT) cover to £50,000, and public liability to £5 million.</strong> <a href=\"/insurance/\">Read about our insurance</a>."
+          }
+        ]
       },
       {
         "slug": "sheldon",
