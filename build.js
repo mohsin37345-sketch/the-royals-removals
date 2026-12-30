@@ -483,7 +483,22 @@ function buildServicePages() {
   writePage('services/index.html', hubHtml);
 
   // Individual service pages
-  const serviceTpl = readTemplate('service-page.html');
+  // Service detail pages. To roll back to the previous design, change this to 'service-page.html'.
+  const SERVICE_PAGE_TEMPLATE = process.env.SERVICE_PAGE_TEMPLATE || 'service-page.html';
+  const serviceTpl = readTemplate(SERVICE_PAGE_TEMPLATE);
+  const spTick = '<span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span>';
+  const spArrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+  // Section photo sizes, so the new design can reserve space (no layout shift).
+  const keywordImageSizes = {
+    '/images/the-royals-removals-birmingham.webp': [960, 1280],
+    '/images/the-royals-removals-birmingham15.webp': [1530, 2040],
+    '/images/the-royals-removals-birmingham16.webp': [2040, 1530],
+    '/images/the-royals-removals-birmingham17.webp': [1476, 1454],
+    '/images/the-royals-removals-birmingham18.webp': [1179, 1573],
+    '/images/the-royals-removals-birmingham19.webp': [1200, 1600],
+    '/images/the-royals-removals-birmingham12.webp': [1530, 2040],
+    '/images/the-royals-removals-birmingham8.webp': [1600, 900],
+  };
   publishedServices.forEach(s => {
     const includedHtml = s.sections.included.map(item =>
       `<li><span class="check-icon">✓</span> ${item}</li>`
@@ -586,6 +601,17 @@ function buildServicePages() {
       keywordSectionImage: keywordImageMap[s.slug] || '/images/the-royals-removals-birmingham.webp',
       keywordSectionImageAlt: s.keywordSection ? s.keywordSection.imageAlt : '',
       keywordSectionContent: s.keywordSection ? s.keywordSection.content.replace(/\n\n/g, '</p><p>') : '',
+      // New-design markup for the same content (used by service-page-next.html only)
+      spIncluded: s.sections.included.map(item => `<li>${spTick}<span>${item}</span></li>`).join('\n'),
+      spWho: s.sections.whoIsItFor.map(item => `<li>${item}</li>`).join('\n'),
+      spFaqs: s.sections.faqs.map(faq => `<details class="faq-item"><summary class="faq-item__question"><span class="sp-q">${faq.q}</span><span class="faq-item__icon" aria-hidden="true">+</span></summary><div class="faq-item__answer">${faq.a}</div></details>`).join('\n'),
+      spAreas: regions.slice(0, 5).map(r => `<li><a class="nh-area" href="/areas/${r.slug}/">${r.name}${spArrow}</a></li>`).join('\n'),
+      spRelated: publishedServices
+        .filter(other => other.slug !== s.slug)
+        .slice(0, 3)
+        .map(other => `<li class="sv-item"><div class="sv-row"><span class="sv-ic" aria-hidden="true">${other.icon || '📦'}</span><h3>${other.title}</h3><p>${(other.heroIntro || '').substring(0, 100)}...</p><a href="/services/${other.slug}/" class="nh-btn nh-btn--ink" aria-label="Learn more about ${other.title}">Learn More ${spArrow}</a></div></li>`).join('\n'),
+      keywordSectionImageW: (keywordImageSizes[keywordImageMap[s.slug]] || [960, 1280])[0],
+      keywordSectionImageH: (keywordImageSizes[keywordImageMap[s.slug]] || [960, 1280])[1],
     };
     const content = render(serviceTpl, vars);
     const html = buildPage(content, vars);
