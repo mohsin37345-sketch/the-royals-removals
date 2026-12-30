@@ -609,7 +609,7 @@ function buildServicePages() {
       spRelated: publishedServices
         .filter(other => other.slug !== s.slug)
         .slice(0, 3)
-        .map(other => `<li class="sv-item"><div class="sv-row"><span class="sv-ic" aria-hidden="true">${other.icon || '📦'}</span><h3>${other.title}</h3><p>${(other.heroIntro || '').substring(0, 100)}...</p><a href="/services/${other.slug}/" class="nh-btn nh-btn--ink" aria-label="Learn more about ${other.title}">Learn More ${spArrow}</a></div></li>`).join('\n'),
+        .map(other => `<li class="sv-item"><div class="sv-row"><span class="sv-ic" aria-hidden="true">${svIcon(other)}</span><h3>${other.title}</h3><p>${(other.heroIntro || '').substring(0, 100)}...</p><a href="/services/${other.slug}/" class="nh-btn nh-btn--ink" aria-label="Learn more about ${other.title}">Learn More ${spArrow}</a></div></li>`).join('\n'),
       keywordSectionImageW: (keywordImageSizes[keywordImageMap[s.slug]] || [960, 1280])[0],
       keywordSectionImageH: (keywordImageSizes[keywordImageMap[s.slug]] || [960, 1280])[1],
     };
