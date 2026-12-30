@@ -5001,17 +5001,107 @@
       {
         "slug": "nether-stowe",
         "name": "Nether Stowe",
-        "primaryKeyword": "house removals nether stowe",
+        "customTemplate": "area-nether-stowe.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Nether Stowe, Lichfield",
+        "metaTitle": "House Removals Nether Stowe, Lichfield | The Royals Removals",
+        "metaDescription": "Fully insured house removals and man and van in Nether Stowe, Lichfield. Flat moves, packing and storage across WS13, Stowe and Streethay. Free quote.",
+        "primaryKeyword": "house removals nether stowe lichfield",
         "secondaryKeywords": [
           "house removals in nether stowe",
-          "house removal company nether stowe",
-          "house removal nether stowe",
-          "man with a van nether stowe"
+          "house removals netherstowe",
+          "removals nether stowe",
+          "removal company nether stowe",
+          "man and van nether stowe",
+          "removals lichfield ws13"
         ],
-        "nearbyAreas": [],
-        "propertyTypes": "predominantly 1970s and 1980s residential estates",
-        "accessNotes": "narrow residential streets with high on-street parking",
-        "mainRoads": "local routes connecting to Lichfield"
+        "intro": "House removals and man and van in Nether Stowe, Lichfield (WS13), from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-30",
+        "primaryImage": "/images/house-removals-nether-stowe-lichfield-luton-van-tail-lift.jpg",
+        "primaryImageDetails": {
+          "width": 720,
+          "height": 960,
+          "caption": "The Royals Removals crew loading a Luton van with a tail lift for house removals in Nether Stowe, Lichfield",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Nether Stowe, Lichfield",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.6959,
+              "longitude": -1.8172
+            }
+          }
+        },
+        "serviceName": "House removals in Nether Stowe, Lichfield",
+        "areaServed": {
+          "@type": "Place",
+          "name": "Nether Stowe, Lichfield",
+          "alternateName": "Netherstowe",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.6959,
+            "longitude": -1.8172
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lichfield",
+            "postalCode": "WS13",
+            "addressRegion": "Staffordshire",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "City",
+            "name": "Lichfield"
+          }
+        },
+        "extraServices": [
+          {
+            "name": "Man and van in Nether Stowe",
+            "serviceType": "Man and van",
+            "offers": {
+              "@type": "Offer",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "minPrice": 40,
+                "maxPrice": 110,
+                "priceCurrency": "GBP",
+                "unitCode": "HUR"
+              }
+            }
+          }
+        ],
+        "nearbyAreas": [
+          "streethay",
+          "leomansley",
+          "stowe",
+          "curborough",
+          "boley-park"
+        ],
+        "propertyTypes": "post-war family semis, terraces, flats and maisonettes",
+        "accessNotes": "estate roads with cars parked on both sides; on-street parking matters handled by Staffordshire County Council",
+        "mainRoads": "A38 and A51 for longer moves",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Nether Stowe, Lichfield?",
+            "a": "<strong>House removals in Nether Stowe, Lichfield range from £400 – £700 (1-bed flat) to £1,400 – £2,500+ (5+ bed house).</strong> A 2-bed home costs £600 – £1,000."
+          },
+          {
+            "q": "Do you offer a man and van for small moves?",
+            "a": "<strong>Yes, 1 man and a van costs £40 – £60 an hour, with a 2-hour minimum, so £80 – £120 for the shortest booking.</strong> Same-day jobs run 7 days a week."
+          },
+          {
+            "q": "Do you cover all areas of Lichfield?",
+            "a": "<strong>Yes, including Nether Stowe, written Netherstowe on some maps and signs.</strong> We also cover Stowe, Curborough, Streethay, Boley Park, Leomansley and the city centre."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes, packing is offered at 3 levels, from £80 for fragile items only, and storage costs £80 – £400 a month.</strong>"
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes, each move carries Goods in Transit (GIT) insurance up to £50,000 and public liability cover up to £5 million.</strong> Read <a href=\"/insurance/\">the insurance details</a>."
+          }
+        ]
       },
       {
         "slug": "stowe",
