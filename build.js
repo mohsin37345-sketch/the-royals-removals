@@ -484,7 +484,7 @@ function buildServicePages() {
 
   // Individual service pages
   // Service detail pages. To roll back to the previous design, change this to 'service-page.html'.
-  const SERVICE_PAGE_TEMPLATE = process.env.SERVICE_PAGE_TEMPLATE || 'service-page.html';
+  const SERVICE_PAGE_TEMPLATE = process.env.SERVICE_PAGE_TEMPLATE || 'service-page-next.html';
   const serviceTpl = readTemplate(SERVICE_PAGE_TEMPLATE);
   const spTick = '<span class="nh-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.5 3.6"/></svg></span>';
   const spArrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
