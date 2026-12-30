@@ -396,7 +396,13 @@
     .nh .sp-ins__figs > div { padding:22px 26px; border:1px solid rgba(216,194,155,.22); border-radius:22px; background:rgba(246,241,232,.04); }
     .nh .sp-ins__figs dt { font-size:.75rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-l); }
     .nh .sp-ins__figs dd { margin:6px 0 0; font-family:var(--disp); font-weight:300; font-size:1.5rem; line-height:1.3; color:var(--iv); }
+    .nh .sp-who { background:var(--champ); }
     .nh .sp-who .nh-h2 { margin-top:0; }
+    .nh .sp-who__list { display:grid; gap:16px; margin:48px 0 0; padding:0; list-style:none; counter-reset:w; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+    .nh .sp-who__list li { position:relative; display:flex; flex-direction:column; gap:20px; min-height:180px; padding:28px 26px; border:1px solid rgba(176,141,87,.28); border-radius:24px 24px 64px 24px; background:#fff; box-shadow:var(--card); font-size:1.02rem; font-weight:500; line-height:1.5; color:var(--ink); counter-increment:w; transition:transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s; }
+    .nh .sp-who__list li::before { content:counter(w,decimal-leading-zero); display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--ink); font-family:var(--disp); font-style:italic; font-size:1.15rem; color:var(--gold-l); }
+    .nh .sp-who__list li:hover { transform:translateY(-4px); border-color:rgba(176,141,87,.55); box-shadow:var(--soft); }
+    @media (max-width:639px){ .nh .sp-who__list li { flex-direction:row; align-items:center; min-height:0; padding:20px 22px; border-radius:22px; } .nh .sp-who__list li::before { flex:none; width:42px; height:42px; } }
     .nh .sp-areas .nh-area-list { margin-top:40px; }
     .nh .faq-item__question .sp-q { font-family:var(--disp); font-size:1.25rem; font-weight:300; line-height:1.35; color:var(--ink); }
     @media (min-width:640px){ .nh .faq-item__question .sp-q { font-size:1.4rem; } }
@@ -536,13 +542,13 @@
   </section>
 
   <!-- Who Is This For -->
-  <section class="nh-sec nh-down sp-who" aria-labelledby="sp-who" style="background:var(--iv50)">
-    <div class="nh-wrap nh-down__grid">
-      <div>
+  <section class="nh-sec sp-who" aria-labelledby="sp-who">
+    <div class="nh-wrap">
+      <div class="sp-who__head">
         <span class="sp-rule" aria-hidden="true"></span>
         <h2 class="nh-h2" id="sp-who">Who Is This <span class="nh-gold">Service For?</span></h2>
       </div>
-      <ul class="nh-steps3">
+      <ul class="sp-who__list">
         {{spWho}}
       </ul>
     </div>
