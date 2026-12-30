@@ -5131,3 +5131,9 @@ html.rr-has-offerbar body { padding-bottom: var(--rr-offerbar-h, 60px); }
 .rc__addr a:hover, .rc__links a:hover { color:var(--rc-gold-d); }
 .rc__sub strong { color:var(--rc-ink); }
 .rc__updated { margin:24px 0 0; font-size:.8rem; color:rgba(14,22,38,.62); }
+
+/* Gold button hover: a richer gold with a lift and a gold glow.
+   The old hover faded to pale beige with a dark shadow, which looked disabled on the navy sections. */
+.nh .nh-btn.nh-btn--gold:hover, .nh .nh-btn.nh-btn--gold:focus-visible { background:#C9A26A; transform:translateY(-2px); box-shadow:0 14px 30px -12px rgba(201,162,106,.65), inset 0 1px 0 rgba(255,255,255,.28); }
+.nh .nh-btn.nh-btn--gold:active { transform:translateY(0) scale(.97); }
+.nh .nh-cta.nh-dark .nh-ctas .nh-btn--gold:hover, .nh .nh-cta.nh-dark .nh-cta__btns .nh-btn--gold:hover { background:#1E2B45; box-shadow:0 14px 30px -14px rgba(14,22,38,.55); }
