@@ -4916,14 +4916,22 @@ body.rh-locked { overflow: hidden; }
 .rr-consent__yes { background: #D8C29B; color: #0E1626; border: 1px solid #D8C29B; }
 .rr-consent button:focus-visible { outline: 2px solid #D8C29B; outline-offset: 2px; }
 
-/* ---------- Christmas offers popup (script.js builds it) ---------- */
+/* ---------- New Year offers popup (script.js builds it) ---------- */
 .rr-xmas { position: fixed; inset: 0; z-index: 1300; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(6,11,20,.72); opacity: 0; transition: opacity .35s ease; font-family: Inter, system-ui, sans-serif; }
 .rr-xmas.is-open { opacity: 1; }
 .rr-xmas__box { position: relative; width: 100%; max-width: 760px; max-height: calc(100dvh - 32px); overflow-y: auto; padding: 34px 28px 24px; border-radius: 22px; color: #F6F1E8; background: radial-gradient(120% 80% at 50% 0%, #1B2A47 0%, #0E1626 60%, #0A101C 100%); border: 1px solid rgba(216,194,155,.4); box-shadow: 0 30px 80px rgba(0,0,0,.5); transform: translateY(24px) scale(.96); transition: transform .45s cubic-bezier(.2,.8,.2,1); overscroll-behavior: contain; }
 .rr-xmas.is-open .rr-xmas__box { transform: none; }
 .rr-xmas__snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
-.rr-xmas__snow i { position: absolute; top: -12px; width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .7; animation: rr-snow linear infinite; }
-@keyframes rr-snow { to { transform: translate3d(var(--dx, 20px), 560px, 0); opacity: 0; } }
+.rr-xmas__snow i { position: absolute; top: -14px; width: 6px; height: 10px; border-radius: 1px; background: #F0C040; opacity: .85; animation: rr-snow linear infinite; }
+@keyframes rr-snow { to { transform: translate3d(var(--dx, 20px), 560px, 0) rotate(var(--rot, 540deg)); opacity: 0; } }
+/* New Year art: fireworks pop in turn, the 2027 header glows */
+.rr-ny__fw { transform-box: fill-box; transform-origin: center; animation: rr-ny-pop 2.4s ease-out infinite; }
+.rr-ny__fw--2 { animation-delay: .8s; }
+.rr-ny__fw--3 { animation-delay: 1.6s; }
+@keyframes rr-ny-pop { 0% { transform: scale(.2); opacity: 0; } 25% { opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.12); opacity: 0; } }
+.rr-ny__head { filter: drop-shadow(0 0 14px rgba(240,192,64,.35)); }
+.rr-ny__baric { animation: rr-ny-spin 6s linear infinite; }
+@keyframes rr-ny-spin { to { transform: rotate(360deg); } }
 .rr-xmas__close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(216,194,155,.5); background: rgba(14,22,38,.8); color: #F6F1E8; font-size: 26px; line-height: 1; cursor: pointer; }
 .rr-xmas__close:hover { background: #D8C29B; color: #0E1626; }
 .rr-xmas__head { position: relative; text-align: center; margin-bottom: 22px; }
@@ -4970,14 +4978,21 @@ body.rh-locked { overflow: hidden; }
   .rr-xmas__snow { display: none; }
 }
 
-/* ---------- Christmas snowfall (script.js adds it; turn off with SNOW_ON) ---------- */
+/* ---------- New Year confetti and fireworks (script.js adds them; turn off with NY_ON) ---------- */
 .rr-snow { position: fixed; inset: 0; z-index: 1050; pointer-events: none; overflow: hidden; contain: strict; }
 .rr-snow i { position: absolute; top: -10px; left: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .6px rgba(80,100,130,.35), 0 1px 4px rgba(30,50,80,.4); will-change: transform; animation: rr-snowfall linear infinite; }
 @keyframes rr-snowfall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--dx, 0), calc(100vh + 20px), 0); } }
+.rr-confetti i { box-shadow: none; animation-name: rr-confetti; }
+@keyframes rr-confetti { from { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(calc(var(--dx, 0) * -.4), 50vh, 0) rotate(calc(var(--rot, 720deg) / 2)); } to { transform: translate3d(var(--dx, 0), calc(100vh + 20px), 0) rotate(var(--rot, 720deg)); } }
+.rr-fw { position: absolute; width: 0; height: 0; }
+.rr-fw b { position: absolute; left: 0; top: -1.5px; width: 22px; height: 3px; border-radius: 3px; opacity: 0; transform-origin: 0 50%; box-shadow: 0 0 6px rgba(255,220,120,.6); animation: rr-fw 1.6s cubic-bezier(.12,.75,.3,1) both; }
+.rr-fw::before { content: ""; position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,170,.95), rgba(232,192,48,.35) 40%, transparent 70%); opacity: 0; animation: rr-fw-flash .9s ease-out both; animation-delay: inherit; }
+@keyframes rr-fw-flash { 0% { transform: scale(.3); opacity: 0; } 20% { opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes rr-fw { 0% { transform: rotate(var(--a)) translateX(6px) scaleX(.3); opacity: 1; } 35% { transform: rotate(var(--a)) translateX(calc(var(--r) * .6)) scaleX(1); opacity: 1; } 100% { transform: rotate(var(--a)) translateX(var(--r)) translateY(10px) scaleX(.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rr-snow { display: none; } }
 @media print { .rr-snow { display: none; } }
 
-/* Christmas offer bar (bottom strip). Remove with its script block after the season. */
+/* New Year offer bar (bottom strip). Remove with its script block after the season. */
 .rr-offerbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; background: linear-gradient(90deg, #0E1626, #1B2A47 50%, #0E1626); color: #F6F1E8; border-top: 2px solid #C9A84C; box-shadow: 0 -8px 28px rgba(6,11,20,.28); padding-bottom: env(safe-area-inset-bottom, 0); transform: translateY(110%); transition: transform .5s cubic-bezier(.22,1,.36,1); font-family: Inter, system-ui, sans-serif; }
 .rr-offerbar.is-open { transform: translateY(0); }
 .rr-offerbar__in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 10px 56px 10px 20px; position: relative; }

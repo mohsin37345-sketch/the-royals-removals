@@ -2733,10 +2733,10 @@
   });
 })();
 
-/* Christmas offers popup: shown once, a few seconds after the page loads.
+/* New Year offers popup: shown once, a few seconds after the page loads.
    Closing it (or claiming an offer) is remembered in localStorage. */
 (function () {
-  var KEY = 'rr_xmas_2026_seen';
+  var KEY = 'rr_newyear_2027_seen';
   var EMAIL = 'theroyalsremovals@gmail.com'; // same as data/config.json
   var autoShow = !/^\/(get-a-quote|privacy|terms|thank)/.test(location.pathname);
   try { if (localStorage.getItem(KEY)) autoShow = false; } catch (e) { autoShow = false; }
@@ -2745,14 +2745,29 @@
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
   var details = '\n\nMoving from (postcode):\nMoving to (postcode):\nProperty size:\nPreferred move date:\nPhone number:\n\nThank you.';
-  var xmasMail = mailto('Christmas 20% Discount Enquiry',
-    'Hello The Royals Removals,\n\nI would like to claim the Christmas 20% discount on a home removal. My move details are below.' + details);
+  var xmasMail = mailto('New Year 20% Discount Enquiry',
+    'Hello The Royals Removals,\n\nI would like to claim the New Year 20% discount on a home removal. My move details are below.' + details);
   var careMail = mailto('Special Care 30% Discount Enquiry',
     'Hello The Royals Removals,\n\nI would like to ask about the Special Care 30% discount. The move is for (myself / a family member), who is (elderly / living with a disability). Any help needed on the day:' + details);
 
-  var tree = '<svg class="rr-xmas__art" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="75" rx="54" ry="4" fill="#F6F1E8" opacity=".18"/><path d="M42 2l11 13h-6l9 11H28l9-11h-6z" fill="#2F7D5B"/><rect x="39" y="26" width="6" height="4" fill="#8A5A2B"/><path d="M42-1l1.5 3 3.3.4-2.4 2.3.6 3.3L42 6.4l-3 1.6.6-3.3-2.4-2.3 3.3-.4z" fill="#F0C040"/><circle cx="37" cy="20" r="1.6" fill="#E25B5B"/><circle cx="47" cy="22" r="1.6" fill="#F0C040"/><circle cx="43" cy="12" r="1.4" fill="#F6F1E8"/><path d="M24 30l40 0M30 30l-2 0" stroke="#E25B5B" stroke-width="2" stroke-linecap="round"/><rect x="12" y="30" width="62" height="34" rx="4" fill="#F6F1E8"/><rect x="18" y="44" width="50" height="4" rx="2" fill="#C9A84C"/><path d="M74 40h17l12 13v11H74z" fill="#D8C29B"/><path d="M78 44h11l9 9H78z" fill="#1B2A47"/><rect x="100" y="57" width="5" height="3" rx="1" fill="#F0C040"/><circle cx="29" cy="66" r="7" fill="#0E1626" stroke="#D8C29B" stroke-width="3"/><circle cx="88" cy="66" r="7" fill="#0E1626" stroke="#D8C29B" stroke-width="3"/><g fill="#F6F1E8" opacity=".8"><circle cx="8" cy="14" r="1.5"/><circle cx="100" cy="10" r="2"/><circle cx="112" cy="30" r="1.3"/><circle cx="70" cy="8" r="1.2"/></g></svg>';
-  var care = '<svg class="rr-xmas__art" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="75" rx="46" ry="4" fill="#F6F1E8" opacity=".18"/><path d="M60 8L98 38h-9v34H31V38h-9z" fill="rgba(246,241,232,.08)" stroke="#D8C29B" stroke-width="3" stroke-linejoin="round"/><path d="M60 64c-11-7.5-16-13-16-19 0-4.5 3.4-7.8 7.6-7.8 3.4 0 6.3 2 8.4 5 2.1-3 5-5 8.4-5 4.2 0 7.6 3.3 7.6 7.8 0 6-5 11.5-16 19z" fill="#E25B5B"/><path d="M50 44.5c.6-2.4 2.4-3.8 4.6-3.8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><g transform="translate(60 9)"><ellipse cx="-6" cy="-2" rx="7" ry="3.2" transform="rotate(-25 -6 -2)" fill="#2F7D5B"/><ellipse cx="6" cy="-2" rx="7" ry="3.2" transform="rotate(25 6 -2)" fill="#2F7D5B"/><circle cx="-2" cy="-4" r="2.4" fill="#E25B5B"/><circle cx="2.4" cy="-4.6" r="2.4" fill="#C0392B"/><circle cx="0" cy="-1" r="2.4" fill="#E25B5B"/></g><g fill="#F6F1E8" opacity=".8"><circle cx="14" cy="18" r="1.6"/><circle cx="106" cy="16" r="1.8"/><circle cx="110" cy="52" r="1.2"/><circle cx="10" cy="50" r="1.3"/></g></svg>';
-  var garland = '<svg class="rr-xmas__garland" width="190" height="24" viewBox="0 0 190 24" aria-hidden="true"><path d="M4 6q46 18 91 0t91 0" fill="none" stroke="#2F7D5B" stroke-width="3"/><g fill="#F0C040"><circle cx="30" cy="13" r="4"/><circle cx="95" cy="7" r="4"/><circle cx="160" cy="13" r="4"/></g><g fill="#E25B5B"><circle cx="62" cy="13" r="4"/><circle cx="128" cy="13" r="4"/></g></svg>';
+  // Firework burst: n rays around (cx, cy), drawn as SVG lines
+  function burst(cx, cy, r, color, n) {
+    var out = '<g stroke="' + color + '" stroke-width="2" stroke-linecap="round">';
+    for (var k = 0; k < n; k++) {
+      var t = k / n * Math.PI * 2;
+      out += '<line x1="' + (cx + Math.cos(t) * r * .35).toFixed(1) + '" y1="' + (cy + Math.sin(t) * r * .35).toFixed(1) + '" x2="' + (cx + Math.cos(t) * r).toFixed(1) + '" y2="' + (cy + Math.sin(t) * r).toFixed(1) + '"/>';
+    }
+    return out + '</g><circle cx="' + cx + '" cy="' + cy + '" r="1.8" fill="' + color + '"/>';
+  }
+  var tree = '<svg class="rr-xmas__art rr-ny__art" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="75" rx="54" ry="4" fill="#F6F1E8" opacity=".18"/>'
+    + '<g class="rr-ny__fw">' + burst(30, 16, 13, '#F0C040', 12) + '</g><g class="rr-ny__fw rr-ny__fw--2">' + burst(84, 12, 10, '#E25B5B', 10) + '</g><g class="rr-ny__fw rr-ny__fw--3">' + burst(104, 27, 7, '#F6F1E8', 8) + '</g>'
+    + '<rect x="12" y="34" width="62" height="30" rx="4" fill="#F6F1E8"/><text x="43" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#B8972A">2027</text>'
+    + '<path d="M74 42h17l12 13v9H74z" fill="#D8C29B"/><path d="M78 46h11l9 9H78z" fill="#1B2A47"/><rect x="100" y="58" width="5" height="3" rx="1" fill="#F0C040"/>'
+    + '<circle cx="29" cy="66" r="7" fill="#0E1626" stroke="#D8C29B" stroke-width="3"/><circle cx="88" cy="66" r="7" fill="#0E1626" stroke="#D8C29B" stroke-width="3"/></svg>';
+  var care = '<svg class="rr-xmas__art" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="75" rx="46" ry="4" fill="#F6F1E8" opacity=".18"/><path d="M60 8L98 38h-9v34H31V38h-9z" fill="rgba(246,241,232,.08)" stroke="#D8C29B" stroke-width="3" stroke-linejoin="round"/><path d="M60 64c-11-7.5-16-13-16-19 0-4.5 3.4-7.8 7.6-7.8 3.4 0 6.3 2 8.4 5 2.1-3 5-5 8.4-5 4.2 0 7.6 3.3 7.6 7.8 0 6-5 11.5-16 19z" fill="#E25B5B"/><path d="M50 44.5c.6-2.4 2.4-3.8 4.6-3.8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M60 -3l2.2 6.3 6.3 2.2-6.3 2.2L60 14l-2.2-6.3-6.3-2.2 6.3-2.2z" fill="#F0C040"/><path d="M98 8l1.4 3.6 3.6 1.4-3.6 1.4L98 18l-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#F6F1E8"/><g fill="#F6F1E8" opacity=".8"><circle cx="14" cy="18" r="1.6"/><circle cx="106" cy="16" r="1.8"/><circle cx="110" cy="52" r="1.2"/><circle cx="10" cy="50" r="1.3"/></g></svg>';
+  var garland = '<svg class="rr-xmas__garland rr-ny__head" width="220" height="52" viewBox="0 0 220 52" aria-hidden="true"><defs><linearGradient id="rr-ny-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DC8A"/><stop offset=".55" stop-color="#C9A84C"/><stop offset="1" stop-color="#F0C040"/></linearGradient></defs>'
+    + '<g class="rr-ny__fw">' + burst(24, 24, 18, '#F0C040', 12) + '</g><g class="rr-ny__fw rr-ny__fw--2">' + burst(196, 22, 16, '#E25B5B', 12) + '</g>'
+    + '<text x="110" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" letter-spacing="3" fill="url(#rr-ny-gold)">2027</text></svg>';
 
   function open() {
     if (document.querySelector('.rr-xmas')) return;
@@ -2765,11 +2780,11 @@
       + '<button type="button" class="rr-xmas__close" aria-label="Close offers">&times;</button>'
       + '<div class="rr-xmas__head">' + garland
       + '<p class="rr-xmas__eyebrow">The Royals Removals</p>'
-      + '<h2 class="rr-xmas__title" id="rr-xmas-title">Christmas <em>Offers</em> on Home Removals</h2></div>'
+      + '<h2 class="rr-xmas__title" id="rr-xmas-title">New Year <em>Offers</em> on Home Removals</h2></div>'
       + '<div class="rr-xmas__cards">'
       + '<div class="rr-xmas__card">' + tree
-      + '<p class="rr-xmas__pct">20<span>%</span></p><h3 class="rr-xmas__name">Christmas Special</h3>'
-      + '<p class="rr-xmas__text">20% off home removal services this Christmas, with a fixed quote and fully insured crews.</p>'
+      + '<p class="rr-xmas__pct">20<span>%</span></p><h3 class="rr-xmas__name">New Year Special</h3>'
+      + '<p class="rr-xmas__text">Start 2027 in your new home with 20% off home removal services, a fixed quote and fully insured crews.</p>'
       + '<a class="rr-xmas__cta" href="' + xmasMail + '">Claim Your 20% Discount</a></div>'
       + '<div class="rr-xmas__card rr-xmas__card--care">' + care
       + '<p class="rr-xmas__pct">30<span>%</span></p><h3 class="rr-xmas__name">Special Care Discount</h3>'
@@ -2782,9 +2797,10 @@
 
     if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var snow = wrap.querySelector('.rr-xmas__snow'), html = '';
-      for (var i = 0; i < 18; i++) {
-        var s = 3 + Math.random() * 4;
-        html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) + 'px;--dx:' + Math.round(Math.random() * 60 - 30) + 'px;animation-duration:' + (6 + Math.random() * 6).toFixed(1) + 's;animation-delay:-' + (Math.random() * 8).toFixed(1) + 's"></i>';
+      var pc = ['#F0C040', '#C9A84C', '#F6F1E8', '#E25B5B', '#D8C29B'];
+      for (var i = 0; i < 26; i++) {
+        var s = 4 + Math.random() * 4;
+        html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + (s * 1.7).toFixed(1) + 'px;background:' + pc[i % pc.length] + ';--dx:' + Math.round(Math.random() * 60 - 30) + 'px;--rot:' + Math.round(360 + Math.random() * 540) + 'deg;animation-duration:' + (5 + Math.random() * 5).toFixed(1) + 's;animation-delay:-' + (Math.random() * 8).toFixed(1) + 's"></i>';
       }
       snow.innerHTML = html;
     }
@@ -2815,7 +2831,7 @@
     wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
     wrap.querySelectorAll('.rr-xmas__cta').forEach(function (a, i) {
       a.addEventListener('click', function () {
-        if (window.rrTrack) window.rrTrack('promo_claim', { offer: i ? 'special care 30' : 'christmas 20' });
+        if (window.rrTrack) window.rrTrack('promo_claim', { offer: i ? 'special care 30' : 'new year 20' });
         try { localStorage.setItem(KEY, '1'); } catch (e) {}
         setTimeout(close, 300);
       });
@@ -2828,26 +2844,26 @@
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
 
-/* Christmas offer bar: slim strip fixed to the bottom of the screen.
+/* New Year offer bar: slim strip fixed to the bottom of the screen.
    "View Offers" opens the offers popup; the close button hides it for the season.
    Set OFFERBAR_ON to false (or delete this block and its CSS) after the season. */
 (function () {
   var OFFERBAR_ON = true;
-  var KEY = 'rr_offerbar_2026_closed';
+  var KEY = 'rr_offerbar_ny2027_closed';
   if (!OFFERBAR_ON || /^\/(get-a-quote|privacy|terms|thank)/.test(location.pathname)) return;
   try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
 
-  var tree = '<svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1l7 8h-4l6 7h-4l5 6H2l5-6H3l6-7H5z" fill="#2F7D5B"/><rect x="9" y="22" width="4" height="4" fill="#8A5A2B"/><circle cx="11" cy="2" r="1.8" fill="#F0C040"/><circle cx="8" cy="13" r="1.2" fill="#E25B5B"/><circle cx="14" cy="17" r="1.2" fill="#F0C040"/><circle cx="12" cy="9" r="1" fill="#F6F1E8"/></svg>';
+  var tree = '<svg class="rr-ny__baric" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2v5M13 19v5M2 13h5M19 13h5M5.2 5.2l3.5 3.5M17.3 17.3l3.5 3.5M5.2 20.8l3.5-3.5M17.3 8.7l3.5-3.5" stroke="#F0C040" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="13" r="2.6" fill="#E25B5B"/></svg>';
 
   function show() {
     var bar = document.createElement('div');
     bar.className = 'rr-offerbar';
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'Christmas offers');
+    bar.setAttribute('aria-label', 'New Year offers');
     bar.innerHTML =
       '<div class="rr-offerbar__in">'
       + '<span class="rr-offerbar__ic">' + tree + '</span>'
-      + '<p class="rr-offerbar__text"><strong>Christmas Offers</strong>'
+      + '<p class="rr-offerbar__text"><strong>New Year Offers</strong>'
       + '<span class="rr-offerbar__long"> 20% off home removals, and 30% off for elderly and disabled customers.</span>'
       + '<span class="rr-offerbar__short"> Up to 30% off your move</span></p>'
       + '<button type="button" class="rr-offerbar__cta">View Offers</button>'
@@ -2886,28 +2902,39 @@
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
 
-/* Christmas snowfall: light, decorative, never clickable.
-   Set SNOW_ON to false (or delete this block and its CSS) after the season. */
+/* New Year confetti and fireworks: light, decorative, never clickable.
+   Confetti keeps falling; 3 firework bursts play once after each page load.
+   Set NY_ON to false (or delete this block and its CSS) after the season. */
 (function () {
-  var SNOW_ON = true;
-  if (!SNOW_ON) return;
+  var NY_ON = true;
+  if (!NY_ON) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var colours = ['#C9A84C', '#E8C030', '#B08D57', '#1B2A47', '#C0392B', '#D8C29B'];
 
   function start() {
     var w = window.innerWidth;
-    var count = w < 600 ? 14 : w < 1024 ? 22 : 34; // kept low on purpose
+    var count = w < 600 ? 14 : w < 1024 ? 22 : 32; // kept low on purpose
     var box = document.createElement('div'), html = '';
-    box.className = 'rr-snow';
+    box.className = 'rr-snow rr-confetti';
     box.setAttribute('aria-hidden', 'true');
     for (var i = 0; i < count; i++) {
-      var size = 2.5 + Math.random() * 3.5;
-      var dur = 9 + Math.random() * 12;
-      html += '<i style="left:' + (Math.random() * 100).toFixed(2) + '%;width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1)
-        + 'px;opacity:' + (0.35 + Math.random() * 0.5).toFixed(2) + ';--dx:' + Math.round(Math.random() * 120 - 60)
-        + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) + 's"></i>';
+      var size = 5 + Math.random() * 5, round = Math.random() < .25;
+      var dur = 10 + Math.random() * 12;
+      html += '<i style="left:' + (Math.random() * 100).toFixed(2) + '%;width:' + size.toFixed(1) + 'px;height:' + (round ? size : size * 0.45).toFixed(1)
+        + 'px;border-radius:' + (round ? '50%' : '1px') + ';background:' + colours[i % colours.length]
+        + ';opacity:' + (0.55 + Math.random() * 0.4).toFixed(2) + ';--dx:' + Math.round(Math.random() * 140 - 70) + 'px;--rot:' + Math.round(360 + Math.random() * 900)
+        + 'deg;animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) + 's"></i>';
+    }
+    // Firework show: 3 bursts in the top part of the screen, then removed
+    for (var b = 0; b < 3; b++) {
+      var x = [22, 72, 48][b] + Math.random() * 10 - 5, y = 16 + Math.random() * 18, n = 22, pal = [['#E8C030', '#C0392B'], ['#C0392B', '#E8C030'], ['#C9A84C', '#1B2A47']][b];
+      html += '<span class="rr-fw" style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;animation-delay:' + (0.6 + b * 0.9).toFixed(1) + 's">';
+      for (var k = 0; k < n; k++) html += '<b style="--a:' + Math.round(k * 360 / n) + 'deg;--r:' + Math.round(110 + Math.random() * 60) + 'px;background:' + pal[k % 2] + ';animation-delay:' + (0.6 + b * 0.9).toFixed(1) + 's"></b>';
+      html += '</span>';
     }
     box.innerHTML = html;
     document.body.appendChild(box);
+    setTimeout(function () { box.querySelectorAll('.rr-fw').forEach(function (f) { f.remove(); }); }, 6000);
     // Stop the animation while the tab is hidden
     document.addEventListener('visibilitychange', function () {
       box.style.display = document.hidden ? 'none' : '';
