@@ -3592,21 +3592,106 @@
       {
         "slug": "essington",
         "name": "Essington",
+        "customTemplate": "area-essington.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Essington",
+        "metaTitle": "House Removals Essington, WV11 | The Royals Removals",
+        "metaDescription": "Fully insured house removals and man and van in Essington, near Wolverhampton. Packing, storage and furniture moves across WV11, Wednesfield and Featherstone.",
         "primaryKeyword": "house removals essington",
         "secondaryKeywords": [
           "house removals in essington",
-          "house removal company essington",
-          "house removal essington",
-          "man with a van essington"
+          "removals essington",
+          "removal company essington",
+          "house movers essington",
+          "man and van essington",
+          "removals essington wolverhampton",
+          "house removals wv11"
+        ],
+        "intro": "House removals and man and van in Essington, near Wolverhampton (WV11), from The Royals Removals, 7 days a week.",
+        "dateModified": "2026-12-31",
+        "primaryImage": "/images/house-removals-essington-luton-van-loaded.jpg",
+        "primaryImageDetails": {
+          "width": 720,
+          "height": 960,
+          "caption": "A Royals Removals Luton van loaded with blanket-wrapped furniture for house removals in Essington, near Wolverhampton",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Essington, near Wolverhampton",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.6284,
+              "longitude": -2.0573
+            }
+          }
+        },
+        "serviceName": "House removals in Essington",
+        "areaServed": {
+          "@type": "Place",
+          "name": "Essington, near Wolverhampton",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.6284,
+            "longitude": -2.0573
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Essington",
+            "postalCode": "WV11",
+            "addressRegion": "Staffordshire",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "South Staffordshire"
+          }
+        },
+        "extraServices": [
+          {
+            "name": "Man and van in Essington",
+            "serviceType": "Man and van",
+            "offers": {
+              "@type": "Offer",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "minPrice": 40,
+                "maxPrice": 110,
+                "priceCurrency": "GBP",
+                "unitCode": "HUR"
+              }
+            }
+          }
         ],
         "nearbyAreas": [
+          "fallings-park",
           "wednesfield",
           "bushbury",
           "wolverhampton-city-centre"
         ],
-        "propertyTypes": "predominantly 1970s and 1980s residential estates",
-        "accessNotes": "narrow residential streets with high on-street parking",
-        "mainRoads": "local routes connecting to Wolverhampton"
+        "propertyTypes": "village semis, bungalows and newer family homes, most with driveways",
+        "accessNotes": "most homes have a driveway; on-street parking matters handled by Staffordshire County Council",
+        "mainRoads": "A460, with the M6 and M54 for longer moves",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Essington?",
+            "a": "<strong>House removals in Essington, near Wolverhampton, cost £400 – £2,500+ for a local move, depending on the size of the home.</strong> A 3-bed semi costs £800 – £1,400, and the quote is fixed once agreed."
+          },
+          {
+            "q": "Do you cover Wednesfield, Featherstone and Cheslyn Hay?",
+            "a": "<strong>Yes, we cover Wednesfield, Featherstone and Cheslyn Hay.</strong> Springhill, Newtown and Great Wyrley are covered too."
+          },
+          {
+            "q": "Do you offer a cheap man and van in Essington for small moves?",
+            "a": "<strong>Yes, an hourly rate of £40 – £60 covers 1 man and a van in Essington.</strong> The 2-hour minimum makes the shortest booking £80 – £120, and same-day bookings are taken 7 days a week."
+          },
+          {
+            "q": "Do you offer packing and storage?",
+            "a": "<strong>Yes, you can add packing at 3 levels and storage by the month.</strong> Packing costs £80 – £200 for fragile items, £100 – £300 partial and £200 – £800+ full; storage is £80 – £400 a month."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes, each Essington move is covered by Goods in Transit (GIT) insurance to £50,000, plus public liability cover to £5 million.</strong> Full details are on <a href=\"/insurance/\">our insurance page</a>."
+          }
+        ]
       },
       {
         "slug": "compton",
