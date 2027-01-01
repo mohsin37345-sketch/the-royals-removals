@@ -1,18 +1,85 @@
-  <section class="breadcrumb-bar">
-    <div class="container">
-      <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li class="active">Sitemap</li></ol></nav>
+  <style>
+    .pg { --ink:#0E1626; --ink7:#1E2B45; --iv:#F6F1E8; --iv50:#FBF8F3; --champ:#EFE6D5; --gold:#B08D57; --gold-l:#D8C29B; --gold-d:#765930; --line:#E3DACB;
+      --disp:'Fraunces',Georgia,serif; color:var(--ink); background:var(--iv50); font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; }
+    .pg * { box-sizing:border-box; }
+    .pg-wrap { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+    @media (min-width:768px){ .pg-wrap { padding:0 32px; } }
+    .pg-mast { position:relative; overflow:hidden; padding:124px 0 72px; background:var(--ink); color:var(--iv); }
+    @media (min-width:1024px){ .pg-mast { padding:150px 0 104px; } }
+    .pg-mast::before { content:""; position:absolute; right:-160px; top:-160px; width:560px; height:560px; border-radius:50%;
+      border:1px solid rgba(216,194,155,.18); box-shadow:0 0 0 80px rgba(216,194,155,.035), 0 0 0 160px rgba(216,194,155,.025); pointer-events:none; }
+    .pg-crumbs ol { display:flex; gap:8px; margin:0 0 28px; padding:0; list-style:none; font-size:.8rem; color:rgba(246,241,232,.62); }
+    .pg-crumbs li + li::before { content:"/"; margin-right:8px; color:var(--gold); }
+    .pg-crumbs a { color:rgba(246,241,232,.85); text-decoration:none; }
+    .pg-crumbs a:hover { color:var(--gold-l); }
+    .pg-mast__in { position:relative; max-width:46rem; }
+    .pg-mast h1 { margin:0; font-family:var(--disp); font-weight:300; font-size:2.8rem; line-height:1.02; letter-spacing:-.03em; color:var(--iv); }
+    @media (min-width:640px){ .pg-mast h1 { font-size:4rem; } }
+    @media (min-width:1024px){ .pg-mast h1 { font-size:5.2rem; } }
+    .pg-mast h1 .gold-text { font-style:italic; background:none; -webkit-text-fill-color:currentColor; color:var(--gold-l); }
+    .pg-sub { margin:24px 0 0; padding-left:20px; border-left:2px solid var(--gold); font-size:1.1rem; line-height:1.7; color:rgba(246,241,232,.8); }
+    .pg-sec { padding:80px 0; border-top:1px solid var(--line); }
+    @media (min-width:1024px){ .pg-sec { padding:104px 0; } }
+    .pg-sec--alt { background:var(--iv); }
+    .pg-sec--ink { background:var(--ink); color:var(--iv); border-top:0; }
+    .pg-split { display:grid; gap:20px; }
+    @media (min-width:900px){ .pg-split { grid-template-columns:4fr 8fr; column-gap:64px; } }
+    .pg-num { display:block; margin:0 0 10px; font-family:var(--disp); font-weight:300; font-size:3.6rem; line-height:1; color:transparent; -webkit-text-stroke:1px var(--gold); }
+    .pg h2 { margin:0; font-family:var(--disp); font-weight:300; font-size:2.1rem; line-height:1.1; letter-spacing:-.02em; color:var(--ink); }
+    @media (min-width:768px){ .pg h2 { font-size:2.6rem; } }
+    .pg-sec--ink h2 { color:var(--iv); }
+    .pg-copy p { margin:0; font-size:1.1rem; line-height:1.8; color:rgba(14,22,38,.76); }
+    .pg-copy p + p { margin-top:18px; }
+    .pg-sec--ink .pg-copy p { color:rgba(246,241,232,.74); }
+    .pg-copy strong { color:var(--ink); font-weight:600; }
+    .pg-sec--ink .pg-copy strong { color:var(--iv); }
+    .pg h3 { margin:0; font-family:var(--disp); font-weight:400; font-size:1.45rem; line-height:1.2; color:var(--ink); }
+    .pg-ic { display:grid; place-items:center; width:52px; height:52px; margin-bottom:22px; border-radius:50%; background:var(--champ); color:var(--gold-d); }
+    .pg-cols { display:grid; gap:0; margin-top:56px; border-top:1px solid var(--line); }
+    @media (min-width:900px){ .pg-cols { grid-template-columns:repeat(3,1fr); } }
+    .pg-col { padding:32px 0; border-bottom:1px solid var(--line); }
+    @media (min-width:900px){ .pg-col { padding:40px 32px 8px; border-bottom:0; border-left:1px solid var(--line); } .pg-col:first-child { padding-left:0; border-left:0; } }
+    .pg-col p { margin:12px 0 0; font-size:1rem; line-height:1.75; color:rgba(14,22,38,.72); }
+    .pg-col p strong { color:var(--ink); font-weight:600; }
+    .pg [id] { scroll-margin-top:100px; }
+    .pg { counter-reset:pgsec; }
+    .pg-sec { counter-increment:pgsec; }
+    .pg-lead::before { content:counter(pgsec, decimal-leading-zero); display:block; margin:0 0 10px; font-family:var(--disp); font-weight:300; font-size:3.6rem; line-height:1; color:transparent; -webkit-text-stroke:1px var(--gold); }
+    .pg .sitemap-columns { display:grid; gap:0; grid-template-columns:1fr; border-top:1px solid var(--line); }
+    @media (min-width:900px){ .pg .sitemap-columns { grid-template-columns:repeat(3,1fr); } }
+    .pg .sitemap-columns > div { padding:36px 0; border-bottom:1px solid var(--line); }
+    @media (min-width:900px){ .pg .sitemap-columns > div { padding:44px 36px 12px; border-bottom:0; border-left:1px solid var(--line); } .pg .sitemap-columns > div:first-child { padding-left:0; border-left:0; } }
+    .pg .sitemap-columns h2 { margin:0 0 22px; padding:0; border:0; font-family:var(--disp); font-weight:300; font-size:2rem; color:var(--ink); }
+    .pg .sitemap-columns h2::before { content:counter(pgcol, decimal-leading-zero); counter-increment:pgcol; display:block; margin-bottom:10px; font-size:2.6rem; line-height:1; color:transparent; -webkit-text-stroke:1px var(--gold); }
+    .pg .sitemap-columns { counter-reset:pgcol; }
+    .pg .sitemap-columns ul { display:flex; flex-direction:column; gap:0; margin:0; padding:0; }
+    .pg .sitemap-columns li { list-style:none; padding:11px 0; border-bottom:1px solid rgba(227,218,203,.7); font-size:.98rem; color:rgba(14,22,38,.55); }
+    .pg .sitemap-columns li:last-child { border-bottom:0; }
+    .pg .sitemap-columns a { position:relative; padding-left:22px; font-size:.98rem; color:var(--ink); text-decoration:none; transition:color .2s; }
+    .pg .sitemap-columns a::before { content:""; position:absolute; left:0; top:50%; width:10px; height:1.5px; background:var(--gold); transition:width .2s; }
+    .pg .sitemap-columns a:hover { color:var(--gold-d); }
+    .pg .sitemap-columns a:hover::before { width:14px; }
+    .pg-sub:empty { display:none; }
+  </style>
+
+<div class="pg">
+  <section class="pg-mast">
+    <div class="pg-wrap">
+      <nav class="pg-crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Sitemap</li>
+        </ol>
+      </nav>
+      <div class="pg-mast__in">
+        <h1>Site<span class="gold-text">map</span></h1>
+        <p class="pg-sub">{{heroIntro}}</p>
+      </div>
     </div>
   </section>
 
-    <section class="inner-hero">
-    <div class="container">
-      <h1 class="inner-hero__h1">Site<span class="gold-text">map</span></h1>
-      <p class="inner-hero__sub">{{heroIntro}}</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container content-section">
+  <section class="pg-sec pg-sec--alt">
+    <div class="pg-wrap">
       <div class="sitemap-columns">
         <div>
           <h2>Main Pages</h2>
@@ -47,3 +114,4 @@
       </div>
     </div>
   </section>
+</div>
