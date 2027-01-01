@@ -5670,17 +5670,90 @@
       {
         "slug": "elford",
         "name": "Elford",
+        "customTemplate": "area-elford.html",
+        "faqHeadings": true,
+        "h1": "House Removals in Elford",
+        "metaTitle": "House Removals Elford, near Lichfield | The Royals Removals",
+        "metaDescription": "Fully insured house removals in Elford. Full packing, period furniture and storage for village and country homes near Lichfield and Tamworth. Free quote.",
         "primaryKeyword": "house removals elford",
         "secondaryKeywords": [
           "house removals in elford",
-          "house removal company elford",
-          "house removal elford",
-          "man with a van elford"
+          "removals elford",
+          "removal company elford",
+          "house movers elford",
+          "removals elford tamworth",
+          "removals elford lichfield",
+          "house removals b79"
         ],
-        "nearbyAreas": [],
-        "propertyTypes": "beautiful period properties and converted flats",
-        "accessNotes": "generally good access with wide tree-lined roads",
-        "mainRoads": "local routes connecting to Lichfield"
+        "intro": "House removals in Elford, near Lichfield and Tamworth (B79), from The Royals Removals, 7 days a week.",
+        "dateModified": "2027-01-01",
+        "primaryImage": "/images/house-removals-elford-crew-loading-luton-van.jpg",
+        "primaryImageDetails": {
+          "width": 720,
+          "height": 960,
+          "caption": "The Royals Removals crew loading a Luton van for house removals in Elford, near Lichfield and Tamworth",
+          "contentLocation": {
+            "@type": "Place",
+            "name": "Elford, near Lichfield and Tamworth",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 52.6919,
+              "longitude": -1.7218
+            }
+          }
+        },
+        "serviceName": "House removals in Elford",
+        "areaServed": {
+          "@type": "Place",
+          "name": "Elford, near Lichfield and Tamworth",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.6919,
+            "longitude": -1.7218
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Elford",
+            "postalCode": "B79",
+            "addressRegion": "Staffordshire",
+            "addressCountry": "GB"
+          },
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Lichfield District"
+          }
+        },
+        "nearbyAreas": [
+          "streethay",
+          "whittington",
+          "edingale",
+          "alrewas"
+        ],
+        "propertyTypes": "period cottages, larger detached houses and farm properties",
+        "accessNotes": "country lanes and long driveways; on-street parking matters handled by Staffordshire County Council",
+        "mainRoads": "A513 to Lichfield and Tamworth, with the A38 for longer moves",
+        "customFaqs": [
+          {
+            "q": "How much do house removals cost in Elford?",
+            "a": "<strong>Elford house moves cost £400 – £2,500+ locally, depending on how many bedrooms you have.</strong> A 4-bed detached house is £1,000 – £1,800, fixed once you agree the quote."
+          },
+          {
+            "q": "Can your vans access rural lanes and properties near Elford?",
+            "a": "<strong>Yes, rural access is planned at the quote stage.</strong> Send details and photos of the lane, gateway and driveway; if the van cannot reach the door, the carry is priced in."
+          },
+          {
+            "q": "Do you offer a free home survey before quoting?",
+            "a": "<strong>No. The free quote comes back within 15 minutes</strong>, worked out from your room list, the access details and the photos you send by WhatsApp."
+          },
+          {
+            "q": "Can you safely move antiques and period furniture?",
+            "a": "<strong>Yes, antiques and period furniture are wrapped in blankets, and pieces that come apart are taken apart and rebuilt.</strong> Choose fragile-only or full packing for china and glass; goods-in-transit cover runs to £50,000."
+          },
+          {
+            "q": "Are your removals fully insured?",
+            "a": "<strong>Yes. Goods in Transit (GIT) insurance covers each Elford move to £50,000, and public liability cover runs to £5 million.</strong> The cover is set out on <a href=\"/insurance/\">our insurance page</a>."
+          }
+        ]
       },
       {
         "slug": "edingale",
