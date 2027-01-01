@@ -5723,6 +5723,22 @@
             "name": "Lichfield District"
           }
         },
+        "extraServices": [
+          {
+            "name": "Man and van in Elford",
+            "serviceType": "Man and van",
+            "offers": {
+              "@type": "Offer",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "minPrice": 40,
+                "maxPrice": 110,
+                "priceCurrency": "GBP",
+                "unitCode": "HUR"
+              }
+            }
+          }
+        ],
         "nearbyAreas": [
           "streethay",
           "whittington",

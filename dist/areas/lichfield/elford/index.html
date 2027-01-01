@@ -400,6 +400,28 @@
     .nh .nh-areas .nh-head .nh-p + .nh-p { margin-top:16px; }
     .nh .el-nearby-more { margin-top:28px; }
     .nh .nh-services .oa-list { margin-top:40px; }
+    .nh .el-van .nh-head + .el-tablewrap { margin-top:40px; }
+    .nh .el-tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; padding:2px; }
+    .nh .el-tablewrap:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
+    .nh .el-vantable tbody th { color:var(--ink); }
+    .nh .el-van .nh-table caption { color:var(--gold-l); }
+    @media (min-width:640px){ .nh .el-vantable { min-width:560px; } }
+    @media (max-width:639px){
+      .nh .el-tablewrap { overflow:visible; padding:0; }
+      .nh .el-vantable caption { display:block; }
+      .nh .el-vantable { border:0; background:transparent; box-shadow:none; }
+      .nh .el-vantable thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+      .nh .el-vantable, .nh .el-vantable tbody, .nh .el-vantable tr, .nh .el-vantable th, .nh .el-vantable td { display:block; }
+      .nh .el-vantable tr { margin-top:12px; overflow:hidden; border-radius:22px; background:#fff; }
+      .nh .el-vantable tbody th { padding:16px 20px; border-radius:0 !important; background:var(--champ); font-size:1.2rem; }
+      .nh .el-vantable td { display:flex; justify-content:space-between; gap:16px; padding:12px 20px; border-radius:0 !important; white-space:normal; text-align:right; }
+      .nh .el-vantable td::before { content:attr(data-label); flex-shrink:0; text-align:left; font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:rgba(14,22,38,.6); }
+      .nh .el-vantable tbody tr td:last-child { border-bottom:0; }
+    }
+    .nh .el-same { margin-top:40px; padding:32px; border:1px solid rgba(176,141,87,.45); border-radius:30px 30px 90px 30px; background:rgba(246,241,232,.04); }
+    @media (min-width:640px){ .nh .el-same { padding:40px 48px; } }
+    .nh .el-same .nh-p { max-width:52rem; }
+    .nh .el-same .nh-p + .nh-p { margin-top:16px; }
   </style>
 
   <article class="nh">
@@ -531,6 +553,32 @@
     </div>
   </section>
 
+  <!-- Man and van -->
+  <section class="nh-sec nh-why nh-dark el-van" aria-labelledby="el-van">
+    <div class="nh-wrap">
+      <div class="nh-head">
+        <p class="nh-eyebrow">Small Moves</p>
+        <h2 class="nh-h2" id="el-van">Man and Van <span class="nh-gold">in Elford</span></h2>
+        <p class="nh-p"><strong>A man and van in Elford costs £40 – £60 an hour for 1 man and a van, with a 2-hour minimum.</strong> It suits jobs smaller than a full house move, around the village and into Lichfield or Tamworth.</p>
+      </div>
+      <div class="el-tablewrap" role="region" aria-label="Man and van prices in Elford" tabindex="0">
+        <table class="nh-table el-vantable">
+          <caption>Man and van prices in Elford</caption>
+          <thead><tr><th scope="col">Crew and van</th><th scope="col">Hourly rate</th><th scope="col">Cost at the 2-hour minimum</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1 man + van</th><td data-label="Hourly rate">£40 – £60</td><td data-label="2-hour minimum">£80 – £120</td></tr>
+            <tr><th scope="row">2 men + van</th><td data-label="Hourly rate">£60 – £95</td><td data-label="2-hour minimum">£120 – £190</td></tr>
+            <tr><th scope="row">3 men + Luton van</th><td data-label="Hourly rate">£70 – £110</td><td data-label="2-hour minimum">£140 – £220</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="el-same">
+        <p class="nh-p">A man and van handles <strong>4 kinds of job in Elford: one room, a few large pieces, a single item, or a collection from a shop or private seller.</strong> Same-day jobs can be booked 7 days a week; full house moves are planned further ahead.</p>
+        <p class="nh-p"><a class="nh-tl" href="/services/man-and-van-services/">See our man and van service</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- Services -->
   <section class="nh-sec nh-services" aria-labelledby="el-services" style="background:var(--iv50)">
     <div class="nh-wrap">
@@ -542,7 +590,6 @@
       <ul class="oa-list">
         <li><span class="oa-list__n">Home removals</span><span>Cottages and detached family homes.</span><a class="nh-more" href="/services/house-removals-services/">House removals <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a></li>
         <li><span class="oa-list__n">Furniture removals</span><span>A single dresser or dining set.</span><a class="nh-more" href="/services/furniture-removals-services/">Furniture removals <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a></li>
-        <li><span class="oa-list__n">Man and van</span><span>Small moves and single items from £40 – £60 an hour, 2-hour minimum, same-day jobs available.</span><a class="nh-more" href="/services/man-and-van-services/">Man and van <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a></li>
         <li><span class="oa-list__n">Workplace moves</span><span>Offices, shops and business premises.</span><span class="oa-list__links"><a class="nh-more" href="/services/office-relocation-services/">Office relocation <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a><a class="nh-more" href="/services/commercial-removals-services/">Commercial removals <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a></span></li>
         <li><span class="oa-list__n">Student moves</span><span>Moves to and from halls at the end of term.</span><a class="nh-more" href="/services/student-removals-services/">Student removals <span class="nh-more__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a></li>
         <li><span class="oa-list__n">Downsizing</span><span>Packing, rebuilding and storage for what the smaller home cannot take.</span></li>
@@ -783,6 +830,45 @@
           "priceCurrency": "GBP"
         }
       }
+    },
+    {
+      "@type": "Service",
+      "name": "Man and van in Elford",
+      "serviceType": "Man and van",
+      "offers": {
+        "@type": "Offer",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "minPrice": 40,
+          "maxPrice": 110,
+          "priceCurrency": "GBP",
+          "unitCode": "HUR"
+        }
+      },
+      "provider": {
+        "@id": "https://www.theroyalsremovals.co.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Elford, near Lichfield and Tamworth",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.6919,
+          "longitude": -1.7218
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Elford",
+          "postalCode": "B79",
+          "addressRegion": "Staffordshire",
+          "addressCountry": "GB"
+        },
+        "containedInPlace": {
+          "@type": "AdministrativeArea",
+          "name": "Lichfield District"
+        }
+      },
+      "url": "https://www.theroyalsremovals.co.uk/areas/lichfield/elford/"
     },
     {
       "@type": "BreadcrumbList",
