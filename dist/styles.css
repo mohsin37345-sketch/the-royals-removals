@@ -5082,6 +5082,9 @@ html.rr-has-offerbar body { padding-bottom: var(--rr-offerbar-h, 60px); }
 .nh .nh-cta.nh-dark .nh-gold { color:var(--rc-gold-t); }
 .nh .nh-cta.nh-dark .nh-p, .nh .nh-cta.nh-dark address, .nh .nh-cta.nh-dark .nh-cta__links { color:rgba(14,22,38,.74); }
 .nh .nh-cta.nh-dark .nh-p strong { color:var(--rc-ink); }
+/* Home page CTA uses a plain h2 and .nh-cta__p, so colour those too */
+.nh .nh-cta.nh-dark h2 { color:var(--rc-ink); }
+.nh .nh-cta.nh-dark .nh-cta__p { color:rgba(14,22,38,.74); }
 .nh .nh-cta.nh-dark address a, .nh .nh-cta.nh-dark .nh-cta__links a, .nh .nh-cta.nh-dark .nh-p a { color:var(--rc-ink); text-decoration-color:var(--rc-gold); }
 .nh .nh-cta.nh-dark address a:hover, .nh .nh-cta.nh-dark .nh-cta__links a:hover { color:var(--rc-gold-d); }
 .nh .nh-cta.nh-dark .nh-cta__badges { gap:10px; }
