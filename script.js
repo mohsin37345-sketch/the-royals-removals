@@ -2738,7 +2738,8 @@
 (function () {
   var KEY = 'rr_newyear_2027_seen';
   var EMAIL = 'theroyalsremovals@gmail.com'; // same as data/config.json
-  var autoShow = !/^\/(get-a-quote|privacy|terms|thank)/.test(location.pathname);
+  var OFFERS_ON = false; // offer ended 2027-01-02: set to true to bring the popup back
+  var autoShow = OFFERS_ON && !/^\/(get-a-quote|privacy|terms|thank)/.test(location.pathname);
   try { if (localStorage.getItem(KEY)) autoShow = false; } catch (e) { autoShow = false; }
 
   function mailto(subject, body) {
@@ -2848,7 +2849,7 @@
    "View Offers" opens the offers popup; the close button hides it for the season.
    Set OFFERBAR_ON to false (or delete this block and its CSS) after the season. */
 (function () {
-  var OFFERBAR_ON = true;
+  var OFFERBAR_ON = false;
   var KEY = 'rr_offerbar_ny2027_closed';
   if (!OFFERBAR_ON || /^\/(get-a-quote|privacy|terms|thank)/.test(location.pathname)) return;
   try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
@@ -2906,7 +2907,7 @@
    Confetti keeps falling; 3 firework bursts play once after each page load.
    Set NY_ON to false (or delete this block and its CSS) after the season. */
 (function () {
-  var NY_ON = true;
+  var NY_ON = false;
   if (!NY_ON) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var colours = ['#C9A84C', '#E8C030', '#B08D57', '#1B2A47', '#C0392B', '#D8C29B'];
